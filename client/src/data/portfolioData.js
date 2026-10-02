@@ -326,40 +326,80 @@ export const tools = [
 
 export const projects = [
   {
+    name: "Keythm",
     title:
       "Keychron meets typing test — every key has its own sound, every stat tracked",
+    description:
+      "A typing test where every key has its own sound, with per-key mechanical audio, multiple test modes, and detailed performance tracking.",
+    highlights: [
+      "Per-key mechanical audio decoded once and sliced per keystroke",
+      "Timed, word-count, quotes, and zen modes with live WPM and accuracy",
+      "Bot-pattern detection, offline-first storage, and installable PWA",
+    ],
     tags: ["Next.js", "TypeScript", "Web Audio"],
     color: "#FB64B6",
     shade: "#2a0f1f",
     type: "keys",
   },
   {
+    name: "Learnspace",
     title:
       "A monorepo-powered learning platform with real payments, real auth, and real content delivery",
+    description:
+      "A learning platform built around guided courses, secure accounts, and a production-ready content and payment workflow.",
+    highlights: [
+      "Shared packages organized in a Turborepo monorepo",
+      "Course access connected to real payment and authentication flows",
+      "Structured content delivery for guided learning paths",
+    ],
     tags: ["Turborepo", "Stripe", "Prisma"],
     color: "#1447E6",
     shade: "#0A1233",
     type: "learn",
   },
   {
+    name: "Pitchly",
     title:
       "Where founders pitch ideas, get instant AI feedback, and get discovered by investors",
+    description:
+      "A founder-focused platform for sharing startup ideas, receiving AI-assisted feedback, and getting in front of investors.",
+    highlights: [
+      "Guided startup pitch submission",
+      "AI-generated feedback to help founders refine their ideas",
+      "Investor discovery backed by a PostgreSQL data layer",
+    ],
     tags: ["Next.js", "OpenAI", "Postgres"],
     color: "#46ECD5",
     shade: "#0B1F1D",
     type: "pitch",
   },
   {
+    name: "Pocket",
     title:
       "An intuitive mobile companion for organizing your digital wallets and analyzing your financial health",
+    description:
+      "A mobile finance companion that brings wallet balances, spending, and financial trends into one clear view.",
+    highlights: [
+      "A consolidated view of digital wallets and balances",
+      "At-a-glance income and expense breakdowns",
+      "Mobile-first interaction patterns built with React Native and Expo",
+    ],
     tags: ["React Native", "Expo", "Charts"],
     color: "#FFBB3D",
     shade: "#261A05",
     type: "wallet",
   },
   {
+    name: "Canvas AI",
     title:
       "A sleek AI SaaS landing page with a user-friendly design that enhances engagement",
+    description:
+      "A focused landing experience for an AI product, designed to make the product's value clear and help visitors get started.",
+    highlights: [
+      "Clear product messaging and a direct signup path",
+      "Motion-led details that support, rather than distract from, the content",
+      "Responsive presentation for desktop and mobile screens",
+    ],
     tags: ["Next.js", "Framer Motion", "GSAP"],
     color: "#FDA5D5",
     shade: "#26121D",
