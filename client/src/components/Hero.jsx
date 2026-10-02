@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDownToLine, ArrowRight } from "lucide-react";
 import {
   galleryItems,
   personalInfo,
+  socialLinks,
   statusItems,
 } from "../data/portfolioData.js";
 import CircularGallery from "../react-bits/CircularGallery.jsx";
 import BentoGrid from "./BentoGrid.jsx";
+import { SocialIcon } from "./Visuals.jsx";
 
 export default function Hero() {
   const [entered, setEntered] = useState(false);
@@ -16,57 +18,233 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative pt-[clamp(120px,16vw,170px)]">
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <div className="grid grid-cols-1 items-start gap-[30px] min-[861px]:grid-cols-[1.15fr_.85fr]">
-          <div>
-            <h1 className="text-[clamp(3.6rem,10.5vw,8.6rem)] font-normal leading-[.92] tracking-[-.035em]">
-              <span className="block overflow-hidden pb-[.06em]">
-                <span className="inline-block translate-y-[110%] animate-rise motion-reduce:translate-y-0">
-                  Full stack
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-[.06em]">
-                <span className="inline-block translate-y-[110%] animate-rise bg-accent bg-clip-text pr-[.08em] font-serif text-[1.12em] italic text-transparent [animation-delay:.12s] motion-reduce:translate-y-0">
-                  engineer
-                </span>
-              </span>
-            </h1>
-            <p className="mt-[22px] font-mono text-[.72rem] uppercase tracking-[.18em] text-muted animate-fadein motion-reduce:opacity-100">
-              {personalInfo.availability}
-            </p>
-          </div>
+    <section id="home" className="relative pt-24 sm:pt-28">
+      <div className="relative mx-auto flex w-[min(100%-40px,1180px)] flex-col items-center text-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden select-none min-[1200px]:block"
+        >
           <div
-            className={`order-3 flex flex-col items-start gap-7 text-left opacity-0 min-[861px]:order-none min-[861px]:items-end min-[861px]:text-right ${entered ? "animate-[fadein_.9s_.5s_forwards]" : ""} motion-reduce:opacity-100`}
+            className="absolute left-[3%] top-[9%] w-[165px] animate-bob text-left"
+            style={{ "--rr": "-1deg", "--d": "6s" }}
           >
-            <a
-              href="#work"
-              className="inline-flex items-center gap-[10px] rounded-full border border-line2 bg-surface px-[14px] py-2 text-[.85rem]"
-            >
-              <span className="h-[7px] w-[7px] animate-pingSoft rounded-full bg-teal" />
-              <span>
-                <span className="block font-mono text-[.62rem] uppercase tracking-[.18em] text-muted">
-                  New launch
-                </span>
-                <b className="font-medium">{personalInfo.launch}</b>
-              </span>
-            </a>
-            <p className="max-w-[14ch] font-serif text-[clamp(1.3rem,2.3vw,1.8rem)] leading-[1.2] text-muted">
-              {personalInfo.tagline}
-            </p>
-            <div
-              aria-label={personalInfo.name}
-              className="-mt-1 font-script text-[clamp(4rem,9vw,7rem)] leading-[.8] text-ink"
-            >
-              Yash
+            <p className="font-script text-[1.75rem] leading-[.9] text-muted">
+              Turning ideas ✨
               <br />
-              Tupkar
-            </div>
+              into real products
+            </p>
+            <svg
+              className="ml-24 mt-2 h-8 w-8 text-pinksoft"
+              viewBox="0 0 42 42"
+              fill="none"
+            >
+              <path
+                d="m21 3 2.5 14.5L39 21l-15.5 2.5L21 39l-2.5-15.5L3 21l15.5-3.5L21 3Z"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
+
+          <div
+            className="absolute left-[6%] top-[64%] w-[175px] animate-bob text-left"
+            style={{ "--rr": "1deg", "--d": "6.5s", "--dl": "1s" }}
+          >
+            <svg
+              className="h-[76px] w-[104px] text-pinksoft"
+              viewBox="0 0 124 86"
+              fill="none"
+            >
+              <rect
+                x="12"
+                y="10"
+                width="70"
+                height="48"
+                rx="5"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <path
+                d="M5 65h84l-9 9H14l-9-9Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="m35 26-8 8 8 7m22-15-8 16m14-9 8-7-8-8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <p className="ml-3 mt-1 font-script text-[1.45rem] leading-[.95] text-muted">
+              Build · ship · repeat 🚀
+            </p>
+          </div>
+
+          <div
+            className="absolute right-[4%] top-[18%] w-[165px] animate-bob text-right"
+            style={{ "--rr": "1deg", "--d": "5.8s", "--dl": ".5s" }}
+          >
+            <p className="font-script text-[1.65rem] leading-[.9] text-muted">
+              Building,
+              <br />
+              solving problems,
+              <br />
+              learning always... 💡
+            </p>
+            <svg
+              className="ml-auto mr-1 mt-2 h-7 w-8 text-pink"
+              viewBox="0 0 35 30"
+              fill="none"
+            >
+              <path
+                d="M17.5 26C14 22 4 16 4 9c0-5 6-7 9.5-3 1.5 1.5 2.5 3 4 5 1.5-2 2.5-3.5 4-5 3.5-4 9.5-2 9.5 3 0 7-10 13-13.5 17Z"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div
+            className="absolute right-[7%] top-[61%] flex w-[165px] animate-bob flex-col items-end text-right"
+            style={{ "--rr": "-1deg", "--d": "6.2s", "--dl": "1.5s" }}
+          >
+            <svg
+              className="mr-5 h-[62px] w-[56px] text-pinksoft"
+              viewBox="0 0 56 62"
+              fill="none"
+            >
+              <path
+                d="M28 8a15 15 0 0 0-9 27c3 2 4 5 4 8h10c0-3 1-6 4-8a15 15 0 0 0-9-27Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M23 48h10m-9 5h8m-6 5h4M28 1V0m-22 9-3-3m47 3 3-3M1 30h-1m56 0h-1"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="m24 17 4 5 4-5m-4 5v9"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <p className="font-script text-[1.55rem] leading-[.9] text-muted">
+              Always curious
+              <br />
+              for what’s next? 🔭
+            </p>
+          </div>
+        </div>
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-line2 bg-surface px-3 py-1.5 font-mono text-[.6rem] uppercase tracking-[.1em] text-muted">
+          <span className="h-[7px] w-[7px] animate-pingSoft rounded-full bg-teal" />
+          {personalInfo.availability}
+        </div>
+        <h1 className="max-w-[900px] font-normal leading-tight">
+          <span className="block text-2xl sm:text-3xl lg:text-4xl">
+            Hi 👋, I’m a Full Stack Developer
+          </span>
+          <span className="relative mt-1 inline-flex flex-col items-center">
+            <span className="bg-accent bg-clip-text font-serif text-4xl italic text-transparent sm:text-5xl lg:text-6xl">
+              Yash Tupkar
+            </span>
+            <svg
+              className="-mt-1 h-[20px] w-[min(430px,85vw)] text-pink"
+              viewBox="0 0 430 35"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 21c67-7 134 5 197-2s130 3 217-7"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M18 27c74-7 132 4 200-3s130 3 192-5"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeLinecap="round"
+                opacity=".35"
+              />
+            </svg>
+            <svg
+              className="absolute -right-7 top-0 hidden h-7 w-7 text-pink sm:block"
+              viewBox="0 0 42 42"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="m21 3 2.5 14.5L39 21l-15.5 2.5L21 39l-2.5-15.5L3 21l15.5-3.5L21 3Z"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </h1>
+        <p className="mt-2 max-w-[560px] font-serif text-lg italic leading-6 text-muted sm:text-xl">
+          {personalInfo.tagline}
+        </p>
+        <div
+          className={`mt-4 flex flex-wrap items-center justify-center gap-3 opacity-0 ${entered ? "animate-[fadein_.9s_.5s_forwards]" : ""} motion-reduce:opacity-100`}
+        >
+          <a
+            href="#work"
+            className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-page transition-transform hover:-translate-y-0.5"
+          >
+            Explore my work
+            <ArrowRight
+              size={16}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </a>
+          <a
+            href="/assets/Yash-Tupkar-Resume.pdf"
+            download="Yash-Tupkar-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-line2 bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-pink hover:text-ink"
+          >
+            <ArrowDownToLine size={16} aria-hidden="true" />
+            Download resume
+          </a>
+        </div>
+        <div
+          className="mt-3 flex items-center justify-center gap-2"
+          aria-label="Social links"
+        >
+          {socialLinks.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              aria-label={social.label}
+              title={social.label}
+              className={`grid h-9 w-9 place-items-center rounded-full border border-line2 bg-surface transition-all hover:-translate-y-1 ${
+                social.icon === "instagram"
+                  ? "border-transparent bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5] text-white"
+                  : social.icon === "linkedin"
+                    ? "text-[#0A66C2] hover:border-[#0A66C2]"
+                    : social.icon === "github"
+                      ? "text-ink hover:border-ink"
+                      : "text-ink hover:border-line2"
+              }`}
+            >
+              <SocialIcon icon={social.icon} size={18} />
+            </a>
+          ))}
         </div>
       </div>
 
-      <div className="relative mt-9 h-[600px] w-full overflow-hidden max-[1024px]:h-[480px] max-[640px]:h-[360px]">
+      <div className="relative mx-auto mt-6 h-[250px] w-full max-w-[1440px] overflow-hidden sm:mt-8 sm:h-[320px] lg:h-[360px]">
         <CircularGallery
           items={galleryItems}
           showLabels={false}
@@ -81,50 +259,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <div className="mt-[60px] grid grid-cols-1 overflow-hidden rounded-portfolio border border-line bg-surface min-[481px]:grid-cols-2 min-[861px]:grid-cols-4">
-          {statusItems.map((item, index) => {
-            const gridBorders =
-              index === 0
-                ? "min-[481px]:border-r min-[861px]:border-r"
-                : index === 1
-                  ? "min-[481px]:border-r-0 min-[861px]:border-r"
-                  : index === 2
-                    ? "min-[481px]:border-r min-[481px]:border-b-0 min-[861px]:border-r"
-                    : "min-[481px]:border-r-0 min-[481px]:border-b-0 min-[861px]:border-r-0";
-            return (
-              <div
-                key={item.label}
-                className={`flex flex-col gap-1.5 border-b border-line p-5 min-[861px]:border-b-0 ${gridBorders} ${index === 3 ? "justify-center" : ""}`}
-              >
-                {index < 3 ? (
-                  <>
-                    <span className="flex items-center gap-2 font-mono text-[.68rem] uppercase tracking-[.14em] text-muted">
-                      <i
-                        className="h-[7px] w-[7px] rounded-full"
-                        style={{ backgroundColor: item.color }}
-                      />
-                      {item.label}
-                    </span>
-                    <b className="text-base font-medium">{item.title}</b>
-                    <small className="text-[.85rem] text-muted">
-                      {item.detail}
-                    </small>
-                  </>
-                ) : (
-                  <a
-                    href="#contact"
-                    className="group flex items-center justify-between gap-3 rounded-full border border-line2 bg-surface2 py-1.5 pl-[22px] pr-1.5 text-[.95rem] transition-colors hover:border-pink"
-                  >
-                    Start a conversation
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-page transition-transform group-hover:-rotate-45">
-                      <ArrowRight size={16} />
-                    </span>
-                  </a>
-                )}
-              </div>
-            );
-          })}
-        </div>
+       
         <BentoGrid />
       </div>
     </section>

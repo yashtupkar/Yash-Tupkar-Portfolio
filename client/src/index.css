@@ -16,6 +16,48 @@
   transform-origin: center;
 }
 
+html[data-theme="dark"] .brand-icon-invert {
+  filter: invert(1);
+}
+
+.project-card-frame {
+  background: linear-gradient(
+    180deg,
+    rgba(235, 238, 243, 0.34) 0%,
+    rgba(112, 118, 128, 0.34) 2%,
+    rgba(34, 36, 41, 0.96) 13%,
+    rgba(19, 20, 23, 0.98) 100%
+  );
+  box-shadow:
+    0 22px 42px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.project-card-frame--active {
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="light"] .project-card-frame {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(156, 163, 175, 0.38) 2%,
+    rgba(229, 231, 235, 0.84) 13%,
+    rgba(243, 244, 246, 0.94) 100%
+  );
+  box-shadow:
+    0 22px 42px rgba(23, 23, 23, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .project-card-frame--active {
+  box-shadow:
+    0 34px 80px rgba(23, 23, 23, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
 @layer base {
   .theme {
     --font-heading: var(--font-sans);
@@ -96,5 +138,49 @@
   }
   html {
     @apply font-sans;
+  }
+  .testimonial-card {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .testimonial-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 6px;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(235, 238, 243, 0.34) 0%,
+      rgba(112, 118, 128, 0.34) 2%,
+      rgba(34, 36, 41, 0.96) 13%,
+      rgba(19, 20, 23, 0.98) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  html[data-theme="light"] .testimonial-card {
+    box-shadow:
+      0 12px 30px rgba(23, 23, 23, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  html[data-theme="light"] .testimonial-card::before {
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(82, 88, 97, 0.14) 12%,
+      rgba(82, 88, 97, 0.06) 100%
+    );
   }
 }

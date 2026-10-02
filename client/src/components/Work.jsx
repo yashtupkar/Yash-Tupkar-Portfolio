@@ -145,7 +145,14 @@ function MiniRow({ left, right, color }) {
   );
 }
 
-function ProjectCard({ project, index, activeIndex, activeKey, onSelect }) {
+function ProjectCard({
+  project,
+  index,
+  activeIndex,
+  activeKey,
+  onSelect,
+  compact = false,
+}) {
   const [point, setPoint] = useState({ x: "50%", y: "0%" });
   const distance = Math.abs(index - activeIndex);
   const isActive = index === activeIndex;
@@ -162,19 +169,19 @@ function ProjectCard({ project, index, activeIndex, activeKey, onSelect }) {
           y: `${((event.clientY - rect.top) / rect.height) * 100}%`,
         });
       }}
-      className="group sticky block w-full appearance-none rounded-[28px] border-0 p-[2px] text-left shadow-deep transition-[filter,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+      className={`project-card-frame group ${compact ? "" : "sticky"} ${isActive ? "project-card-frame--active" : ""} block w-full appearance-none rounded-[28px] border border-line2 p-2 text-left shadow-deep transition-[filter,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink`}
       style={{
-        top: `calc((100vh - clamp(360px, 48vw, 500px)) / 2 + ${index * 24}px)`,
-        zIndex: index + 1,
-        filter: isActive ? "none" : "brightness(.88)",
-        boxShadow: isActive
-          ? "0 34px 80px rgba(0,0,0,.48)"
-          : "0 22px 42px rgba(0,0,0,.34)",
-        background: `linear-gradient(160deg, ${project.shade}, ${project.color})`,
+        ...(compact
+          ? {}
+          : {
+              top: `calc((100vh - clamp(360px, 48vw, 500px)) / 2 + ${index * 24}px)`,
+              zIndex: index + 1,
+            }),
+        filter: compact || isActive ? "none" : "brightness(.88)",
       }}
     >
       <div
-        className="relative flex min-h-[clamp(360px,48vw,500px)] flex-col overflow-hidden rounded-[26px] bg-[linear-gradient(175deg,var(--project-shade)_35%,var(--project-color))] px-7 pt-[26px]"
+        className={`relative flex ${compact ? "min-h-[calc(clamp(280px,75vw,360px)-16px)] min-[900px]:min-h-[calc(clamp(360px,48vw,500px)-16px)]" : "min-h-[calc(clamp(360px,48vw,500px)-16px)]"} flex-col overflow-hidden rounded-[20px] bg-[linear-gradient(145deg,var(--project-shade)_0%,var(--project-color)_78%,var(--project-color))] px-7 pt-[26px]`}
         style={{
           "--project-shade": project.shade,
           "--project-color": project.color,
@@ -196,7 +203,7 @@ function ProjectCard({ project, index, activeIndex, activeKey, onSelect }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-white/20 bg-black/30 px-[10px] py-[3px] text-[.72rem] text-white"
+              className="rounded-full border border-white/30 bg-white/15 px-[10px] py-[3px] text-[.72rem] text-white"
             >
               {tag}
             </span>
@@ -282,28 +289,38 @@ export default function Work() {
                 }}
                 data-project-index={index}
                 aria-current={activeIndex === index ? "step" : undefined}
-                className="flex min-h-[72vh] flex-col justify-center border-t border-white/10 py-12 first:border-t-0 min-[900px]:min-h-[calc(var(--project-card-height)+28px)] min-[900px]:py-10"
+                className="flex flex-col justify-center border-t border-line py-12 first:border-t-0 min-[900px]:min-h-[calc(var(--project-card-height)+28px)] min-[900px]:py-10"
               >
-                <div className="mb-4 flex items-center gap-3 text-[.72rem] font-medium uppercase tracking-[.16em] text-white/45">
+                <div className="mb-6 min-[900px]:mb-4 min-[900px]:hidden">
+                  <ProjectCard
+                    project={project}
+                    index={index}
+                    activeIndex={activeIndex}
+                    activeKey={activeKey}
+                    compact
+                    onSelect={() => setActiveIndex(index)}
+                  />
+                </div>
+                <div className="mb-4 flex items-center gap-3 text-[.72rem] font-medium uppercase tracking-[.16em] text-muted">
                   <span
                     className="h-[2px] w-7"
                     style={{ backgroundColor: project.color }}
                   />
                   <span>Project {String(index + 1).padStart(2, "0")}</span>
-                  <span className="text-white/20">/</span>
+                  <span className="text-faint">/</span>
                   <span>{project.tags[0]}</span>
                 </div>
-                <h3 className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-white min-[900px]:text-[clamp(2rem,3vw,2.6rem)]">
+                <h3 className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-ink min-[900px]:text-[clamp(2rem,3vw,2.6rem)]">
                   {project.name}
                 </h3>
-                <p className="mt-3 text-[clamp(1rem,1.35vw,1.13rem)] leading-[1.65] text-white/65 min-[900px]:text-[.94rem] min-[900px]:leading-[1.5]">
+                <p className="mt-3 text-[clamp(1rem,1.35vw,1.13rem)] leading-[1.65] text-muted min-[900px]:text-[.94rem] min-[900px]:leading-[1.5]">
                   {project.description}
                 </p>
                 <ul className="mt-5 space-y-2 min-[900px]:mt-4 min-[900px]:space-y-1.5">
                   {project.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex gap-3 text-[.94rem] leading-[1.6] text-white/80 min-[900px]:text-[.84rem] min-[900px]:leading-[1.4]"
+                      className="flex gap-3 text-[.94rem] leading-[1.6] text-ink min-[900px]:text-[.84rem] min-[900px]:leading-[1.4]"
                     >
                       <span
                         className="mt-[.63em] h-1.5 w-1.5 shrink-0 rounded-full"
@@ -317,13 +334,13 @@ export default function Work() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 font-mono text-[.68rem] uppercase text-white/65"
+                      className="rounded-full border border-line2 bg-surface2 px-3 py-1.5 font-mono text-[.68rem] uppercase text-muted"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <div className="relative mt-6 h-px w-full bg-white/10 min-[900px]:mt-4">
+                <div className="relative mt-6 h-px w-full bg-line min-[900px]:mt-4">
                   <span
                     className="absolute inset-y-0 left-0 transition-[width] duration-500"
                     style={{
@@ -332,7 +349,7 @@ export default function Work() {
                     }}
                   />
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[.65rem] text-white/35">
+                <div className="mt-2 flex justify-between font-mono text-[.65rem] text-faint">
                   <span>{project.name}</span>
                   <span>
                     {String(index + 1).padStart(2, "0")} /{" "}
@@ -356,7 +373,7 @@ export default function Work() {
                         block: "center",
                       });
                     }}
-                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm text-white/80 transition-colors hover:border-pink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink min-[900px]:min-h-10 min-[900px]:px-4 min-[900px]:text-[.82rem]"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line2 px-5 text-sm text-ink transition-colors hover:border-pink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink min-[900px]:min-h-10 min-[900px]:px-4 min-[900px]:text-[.82rem]"
                   >
                     {index === projects.length - 1
                       ? "Back to first project"
@@ -366,9 +383,6 @@ export default function Work() {
                       className="transition-transform group-hover:translate-x-1"
                     />
                   </button>
-                </div>
-                <div className="relative mt-8 h-[210px] overflow-hidden rounded-[18px] border border-white/10 min-[900px]:hidden">
-                  <ProjectMock project={project} activeKey={activeKey} />
                 </div>
               </article>
             ))}

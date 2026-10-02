@@ -23,13 +23,14 @@ function FloatingTool({ tool, index, position, compact = false }) {
 }
 
 function StackChip({ item }) {
+  const monochrome = ["nextdotjs", "github", "vercel"].includes(item.icon);
   return (
     <span className="flex h-[42px] shrink-0 items-center gap-2 rounded-[12px] border border-line bg-surface2 px-3 text-[.82rem] whitespace-nowrap text-ink">
       <img
         src={item.icon}
         alt=""
         loading="lazy"
-        className="h-[18px] w-[18px] object-contain"
+        className={`h-[18px] w-[18px] object-contain ${monochrome ? "brand-icon-invert" : ""}`}
       />
       {item.name}
     </span>

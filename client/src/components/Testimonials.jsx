@@ -2,7 +2,7 @@ import { testimonials } from "../data/portfolioData.js";
 
 function QuoteCard({ item }) {
   return (
-    <article className="flex w-[340px] shrink-0 flex-col gap-[18px] rounded-portfolio border border-line bg-gradient-to-br from-surface2 to-surface p-6">
+    <article className="testimonial-card relative isolate flex w-[340px] shrink-0 flex-col gap-[18px] rounded-portfolio border border-line bg-gradient-to-br from-surface2 to-surface p-6">
       <h3 className="text-[1.02rem] font-medium leading-[1.3]">
         {item.heading}
       </h3>

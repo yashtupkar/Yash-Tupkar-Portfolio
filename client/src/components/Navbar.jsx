@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Menu, Moon, Sun, X, ChevronDown } from "lucide-react";
-import { navigation, moreNavigation } from "../data/portfolioData.js";
+import {
+  navigation,
+  moreNavigation,
+  socialLinks,
+} from "../data/portfolioData.js";
+import { SocialIcon } from "./Visuals.jsx";
 
 export default function Navbar({ theme, onToggleTheme, activeSection }) {
   const [open, setOpen] = useState(false);
@@ -67,6 +72,22 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
           <Sun size={17} aria-hidden="true" />
         )}
       </button>
+      <div
+        className={`items-center gap-0.5 border-l border-line2 pl-1 ${open ? "flex max-[720px]:flex" : "hidden"} min-[901px]:flex`}
+        aria-label="Social links"
+      >
+        {socialLinks.map((social) => (
+          <a
+            key={social.label}
+            href={social.href}
+            aria-label={social.label}
+            title={social.label}
+            className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-line hover:text-ink"
+          >
+            <SocialIcon icon={social.icon} size={16} />
+          </a>
+        ))}
+      </div>
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}

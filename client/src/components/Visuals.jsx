@@ -1,5 +1,12 @@
 import { useId } from "react";
-import { ArrowRight, Github, Linkedin, Send } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { siGithub, siInstagram, siX } from "simple-icons";
+
+const brandIcons = {
+  github: siGithub,
+  instagram: siInstagram,
+  x: siX,
+};
 
 export function ArrowLink({ children, href = "#", className = "" }) {
   return (
@@ -104,15 +111,34 @@ export function BrandMark({ className = "" }) {
 }
 
 export function SocialIcon({ icon, size = 19 }) {
-  if (icon === "github") return <Github size={size} aria-hidden="true" />;
-  if (icon === "linkedin") return <Linkedin size={size} aria-hidden="true" />;
-  if (icon === "x")
+  if (icon === "linkedin") {
     return (
-      <span aria-hidden="true" className="font-semibold leading-none">
-        𝕏
-      </span>
+      <svg
+        aria-hidden="true"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.89 20.452H3.79V9h3.1v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
     );
-  return <Send size={size} aria-hidden="true" />;
+  }
+
+  const brandIcon = brandIcons[icon];
+  if (!brandIcon) return null;
+
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d={brandIcon.path} />
+    </svg>
+  );
 }
 
 export function PortraitCard({ hues, className = "" }) {

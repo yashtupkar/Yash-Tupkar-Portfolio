@@ -302,7 +302,7 @@ export const portfolioBentoCards = [
 
 export const stack = [
   { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
+  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/ffffff" },
   { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript/3178C6" },
   { name: "Tailwind", icon: "https://cdn.simpleicons.org/tailwindcss/06B6D4" },
   { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/5FA04E" },
@@ -311,8 +311,8 @@ export const stack = [
   { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql/4169E1" },
   { name: "Prisma", icon: "https://cdn.simpleicons.org/prisma/2D3748" },
   { name: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" },
-  { name: "GitHub", icon: "https://cdn.simpleicons.org/github/FFFFFF" },
-  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/FFFFFF" },
+  { name: "GitHub", icon: "https://cdn.simpleicons.org/github/ffffff" },
+  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/ffffff" },
   { name: "Figma", icon: "https://cdn.simpleicons.org/figma/F24E1E" },
 ];
 
@@ -338,7 +338,7 @@ export const projects = [
     ],
     tags: ["Next.js", "TypeScript", "Web Audio"],
     color: "#FB64B6",
-    shade: "#2a0f1f",
+    shade: "#A82466",
     type: "keys",
   },
   {
@@ -354,7 +354,7 @@ export const projects = [
     ],
     tags: ["Turborepo", "Stripe", "Prisma"],
     color: "#1447E6",
-    shade: "#0A1233",
+    shade: "#0E7490",
     type: "learn",
   },
   {
@@ -370,7 +370,7 @@ export const projects = [
     ],
     tags: ["Next.js", "OpenAI", "Postgres"],
     color: "#46ECD5",
-    shade: "#0B1F1D",
+    shade: "#0F766E",
     type: "pitch",
   },
   {
@@ -386,7 +386,7 @@ export const projects = [
     ],
     tags: ["React Native", "Expo", "Charts"],
     color: "#FFBB3D",
-    shade: "#261A05",
+    shade: "#C2410C",
     type: "wallet",
   },
   {
@@ -402,7 +402,7 @@ export const projects = [
     ],
     tags: ["Next.js", "Framer Motion", "GSAP"],
     color: "#FDA5D5",
-    shade: "#26121D",
+    shade: "#BE185D",
     type: "saas",
   },
 ];
@@ -483,6 +483,7 @@ export const testimonials = [
 ];
 
 export const socialLinks = [
+  { label: "Instagram", href: "#", icon: "instagram" },
   { label: "GitHub", href: "#", icon: "github" },
   { label: "LinkedIn", href: "#", icon: "linkedin" },
   { label: "X", href: "#", icon: "x" },
