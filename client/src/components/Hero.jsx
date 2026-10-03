@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowDownToLine, ArrowRight } from "lucide-react";
 import {
   galleryItems,
@@ -151,7 +152,7 @@ export default function Hero() {
           {personalInfo.availability}
         </div>
         <h1 className="max-w-[900px] font-normal leading-tight">
-          <span className="block text-2xl sm:text-3xl lg:text-4xl">
+          <span className="block text-2xl font-serif sm:text-3xl lg:text-4xl">
             Hi 👋, I’m a Full Stack Developer
           </span>
           <span className="relative mt-1 inline-flex flex-col items-center">
@@ -199,8 +200,8 @@ export default function Hero() {
         <div
           className={`mt-4 flex flex-wrap items-center justify-center gap-3 opacity-0 ${entered ? "animate-[fadein_.9s_.5s_forwards]" : ""} motion-reduce:opacity-100`}
         >
-          <a
-            href="#work"
+          <Link
+            to="/projects"
             className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-page transition-transform hover:-translate-y-0.5"
           >
             Explore my work
@@ -208,7 +209,7 @@ export default function Hero() {
               size={16}
               className="transition-transform group-hover:translate-x-1"
             />
-          </a>
+          </Link>
           <a
             href="/assets/Yash-Tupkar-Resume.pdf"
             download="Yash-Tupkar-Resume.pdf"
@@ -258,9 +259,18 @@ export default function Hero() {
         />
       </div>
 
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
-       
-        <BentoGrid />
+      <div className="relative mx-auto mt-6 w-[min(100%-24px,1320px)] border-x-0 border-line2 sm:w-[min(100%-48px,1320px)] sm:border-x">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
+        />
+        <div className="mx-auto w-[min(100%-40px,1180px)]">
+          <BentoGrid />
+        </div>
       </div>
     </section>
   );

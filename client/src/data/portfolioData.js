@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Yash Tupkar",
   profileImage:
-    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=900&q=90",
+    "/assets/yash.jpg",
   title: "Full Stack Engineer",
   availability: "Remote from India · 2+ years building",
   launch: "Keythm",
@@ -15,6 +15,8 @@ export const personalInfo = {
   ],
   belief: "I believe in waking up each day eager to make a difference.",
 };
+
+export const githubUsername = "yashtupkar";
 
 export const pageCopy = {
   heroAction: "Start a conversation",
@@ -93,7 +95,7 @@ export const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
-  { label: "Blog", href: "#blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const moreNavigation = [
@@ -327,6 +329,7 @@ export const tools = [
 export const projects = [
   {
     name: "Keythm",
+    slug: "keythm",
     title:
       "Keychron meets typing test — every key has its own sound, every stat tracked",
     description:
@@ -343,6 +346,7 @@ export const projects = [
   },
   {
     name: "Learnspace",
+    slug: "learnspace",
     title:
       "A monorepo-powered learning platform with real payments, real auth, and real content delivery",
     description:
@@ -359,6 +363,7 @@ export const projects = [
   },
   {
     name: "Pitchly",
+    slug: "pitchly",
     title:
       "Where founders pitch ideas, get instant AI feedback, and get discovered by investors",
     description:
@@ -375,6 +380,7 @@ export const projects = [
   },
   {
     name: "Pocket",
+    slug: "pocket",
     title:
       "An intuitive mobile companion for organizing your digital wallets and analyzing your financial health",
     description:
@@ -391,6 +397,7 @@ export const projects = [
   },
   {
     name: "Canvas AI",
+    slug: "canvas-ai",
     title:
       "A sleek AI SaaS landing page with a user-friendly design that enhances engagement",
     description:
@@ -484,7 +491,11 @@ export const testimonials = [
 
 export const socialLinks = [
   { label: "Instagram", href: "#", icon: "instagram" },
-  { label: "GitHub", href: "#", icon: "github" },
+  {
+    label: "GitHub",
+    href: `https://github.com/${githubUsername}`,
+    icon: "github",
+  },
   { label: "LinkedIn", href: "#", icon: "linkedin" },
   { label: "X", href: "#", icon: "x" },
 ];

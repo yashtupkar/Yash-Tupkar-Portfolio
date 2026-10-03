@@ -7,72 +7,17 @@ import About from "../components/About.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import Explore from "../components/Explore.jsx";
 import Contact from "../components/Contact.jsx";
+import ContactForm from "../components/ContactForm.jsx";
 import Footer from "../components/Footer.jsx";
+import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import Oneko from "react-cursor-cat";
-
-const themes = {
-  dark: {
-    "--bg": "#0D0D0F",
-    "--bg-2": "#0D0D0F",
-    "--surface": "#171717",
-    "--surface-2": "#262626",
-    "--line": "rgba(229,229,229,.08)",
-    "--line-2": "rgba(229,229,229,.16)",
-    "--text": "#FAFAFA",
-    "--muted": "#A1A1A1",
-    "--faint": "#737373",
-    "--accent-grad":
-      "linear-gradient(100deg,#FDA5D5 0%,#FB64B6 50%,#46ECD5 100%)",
-    "--glow": "rgba(251,100,182,.22)",
-    "--nav-bg": "rgba(23,23,23,.72)",
-  },
-  light: {
-    "--bg": "#FAFAFA",
-    "--bg-2": "#F5F5F5",
-    "--surface": "#FFFFFF",
-    "--surface-2": "#F5F5F5",
-    "--line": "rgba(23,23,23,.1)",
-    "--line-2": "rgba(23,23,23,.18)",
-    "--text": "#171717",
-    "--muted": "#737373",
-    "--faint": "#A1A1A1",
-    "--accent-grad": "linear-gradient(100deg,#FB64B6 0%,#1447E6 100%)",
-    "--glow": "rgba(251,100,182,.15)",
-    "--nav-bg": "rgba(255,255,255,.8)",
-  },
-};
-
-function getInitialTheme() {
-  try {
-    const saved = window.localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    /* Storage may be unavailable in private browsing. */
-  }
-  return window.matchMedia("(prefers-color-scheme: light)").matches
-    ? "light"
-    : "dark";
-}
+import GitHubContributions from "@/components/GitHubContributions.jsx";
 
 export default function Home() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = usePortfolioTheme();
   const [activeSection, setActiveSection] = useState("home");
   const progress = useRef(null);
   const spot = useRef(null);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-    Object.entries(themes[theme]).forEach(([key, value]) =>
-      root.style.setProperty(key, value),
-    );
-    try {
-      window.localStorage.setItem("theme", theme);
-    } catch {
-      /* Storage is optional. */
-    }
-  }, [theme]);
 
   useEffect(() => {
     const sections = ["home", "about", "work", "blog"]
@@ -130,14 +75,26 @@ export default function Home() {
       />
       <main className="relative z-10">
         <Hero />
-        <Work />
-        <Blog />
-        <About />
-        <Testimonials />
-        <Explore />
-        <Contact />
+        <div className="relative mx-auto w-[min(100%-24px,1320px)] border-x-0 border-line2 sm:w-[min(100%-48px,1320px)] sm:border-x">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
+          />
+          <About />
+          <GitHubContributions />
+          <Work />
+
+          <Testimonials />
+          <Explore />
+          <ContactForm />
+          <Contact />
+          <Footer />
+        </div>
       </main>
-      <Footer />
     </div>
   );
 }
