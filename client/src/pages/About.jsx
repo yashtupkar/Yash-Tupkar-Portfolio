@@ -110,15 +110,14 @@ function ExperienceTimeline() {
         if (!timeline) return;
 
         const bounds = timeline.getBoundingClientRect();
-        const progress = Math.min(
-          1,
-          Math.max(0, (window.innerHeight * 0.72 - bounds.top) / bounds.height),
-        );
+        const centerY = window.innerHeight * 0.5;
+        const avatarOffset = Math.max(0, Math.min(bounds.height, centerY - bounds.top));
+        const progress = avatarOffset / bounds.height;
+        
         if (progressFillRef.current) {
           progressFillRef.current.style.transform = `scaleY(${progress})`;
         }
         if (avatarRef.current) {
-          const avatarOffset = progress * bounds.height;
           avatarRef.current.style.transform = `translate3d(-50%, ${avatarOffset}px, 0)`;
         }
         animationFrame = 0;
@@ -150,7 +149,7 @@ function ExperienceTimeline() {
         <div ref={timelineRef} className="relative mx-auto max-w-[1180px]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-[11px] z-0 w-px bg-line2 md:left-[324px]"
+            className="pointer-events-none absolute inset-y-0 left-[11px] z-0 w-[3px] -translate-x-1/2 bg-line2 md:left-[324px]"
           >
             <span
               ref={progressFillRef}

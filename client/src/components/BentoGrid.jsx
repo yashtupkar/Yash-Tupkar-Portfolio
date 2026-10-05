@@ -1,41 +1,12 @@
 import { useEffect, useState } from "react";
-import { orbitingPortraits, stack, tools } from "../data/portfolioData.js";
+import { orbitingPortraits, stack, tools, personalInfo } from "../data/portfolioData.js";
 import { ArrowLink, PortraitArt } from "./Visuals.jsx";
+import TechBadge from "./TechBadge.jsx";
 import MagicBento, { MagicBentoCard } from "../react-bits/MagicBento.jsx";
 
-function FloatingTool({ tool, index, position, compact = false }) {
-  return (
-    <span
-      className={`absolute grid place-items-center rounded-2xl font-semibold shadow-[0_12px_30px_rgba(0,0,0,.35)] animate-bob ${compact ? "h-12 w-12 text-sm" : "h-14 w-14 text-base"}`}
-      style={{
-        backgroundColor: tool[1],
-        color: tool[2],
-        left: position[0],
-        top: position[1],
-        "--d": `${4 + index * 0.6}s`,
-        "--dl": `${-index * 0.8}s`,
-        "--rr": `${index % 2 ? -6 : 6}deg`,
-      }}
-    >
-      {tool[0]}
-    </span>
-  );
-}
+import { Icon } from "@iconify/react";
 
-function StackChip({ item }) {
-  const monochrome = ["nextdotjs", "github", "vercel"].includes(item.icon);
-  return (
-    <span className="flex h-[42px] shrink-0 items-center gap-2 rounded-[12px] border border-line bg-surface2 px-3 text-[.82rem] whitespace-nowrap text-ink">
-      <img
-        src={item.icon}
-        alt=""
-        loading="lazy"
-        className={`h-[18px] w-[18px] object-contain ${monochrome ? "brand-icon-invert" : ""}`}
-      />
-      {item.name}
-    </span>
-  );
-}
+
 
 function TechMarquee({ items, duration, reverse = false }) {
   return (
@@ -44,8 +15,8 @@ function TechMarquee({ items, duration, reverse = false }) {
         className={`flex w-max gap-[10px] animate-scroll motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`}
         style={{ "--dur": duration }}
       >
-        {[...items, ...items].map((item, index) => (
-          <StackChip item={item} key={`${item.name}-${index}`} />
+        {[...items, ...items, ...items, ...items].map((item, index) => (
+          <TechBadge name={item.name} key={`${item.name}-${index}`} className="flex h-[42px] shrink-0 items-center gap-2 rounded-[12px] border border-line bg-surface2 px-3 text-[.82rem] whitespace-nowrap text-ink" />
         ))}
       </div>
     </div>
@@ -205,9 +176,9 @@ function Globe() {
       <svg viewBox="0 0 420 420" className="h-full w-full overflow-visible">
         <defs>
           <radialGradient id="globe-gradient" cx="41%" cy="28%">
-            <stop offset="0%" stopColor="#19191d" />
-            <stop offset="68%" stopColor="#09090b" />
-            <stop offset="100%" stopColor="#020203" />
+            <stop offset="0%" stopColor="var(--surface-2)" />
+            <stop offset="68%" stopColor="var(--bg)" />
+            <stop offset="100%" stopColor="var(--bg-2)" />
           </radialGradient>
           <clipPath id="globe-clip">
             <circle cx="210" cy="210" r="184" />
@@ -218,7 +189,7 @@ function Globe() {
           cy="210"
           r="184"
           fill="url(#globe-gradient)"
-          stroke="rgba(235,238,255,.74)"
+          stroke="var(--line-2)"
           strokeWidth="1.5"
         />
         <circle
@@ -226,102 +197,105 @@ function Globe() {
           cy="210"
           r="181"
           fill="none"
-          stroke="rgba(255,255,255,.12)"
+          stroke="var(--line)"
           strokeWidth="5"
         />
-        <g clipPath="url(#globe-clip)" fill="#dce0ed" fillOpacity=".82">
-          {globeDots.map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="1.15" />
-          ))}
-        </g>
-        <g fill="none" stroke="#8197ff" strokeWidth="1.4" opacity=".92">
-          <path d="M292 176 Q250 92 137 71" />
-          <path d="M292 176 Q278 158 263 164" />
-          <path d="M292 176 Q329 126 353 130" />
-        </g>
-        <g fill="#46ECD5">
-          <circle r="2.5">
-            <animateMotion
-              dur="5.4s"
-              repeatCount="indefinite"
-              path="M292 176 Q250 92 137 71"
+        <g clipPath="url(#globe-clip)">
+          <g className="origin-center animate-[drift_20s_ease-in-out_infinite_alternate]">
+            <g fill="var(--faint)" fillOpacity=".82">
+              {globeDots.map(([x, y]) => (
+                <circle key={`${x}-${y}`} cx={x} cy={y} r="1.15" />
+              ))}
+            </g>
+            <g fill="none" stroke="var(--line-2)" strokeWidth="1.4" opacity=".92">
+              <path d="M292 176 Q250 92 137 71" />
+              <path d="M292 176 Q278 158 263 164" />
+              <path d="M292 176 Q329 126 353 130" />
+            </g>
+            <g fill="#46ECD5">
+              <circle r="2.5">
+                <animateMotion
+                  dur="5.4s"
+                  repeatCount="indefinite"
+                  path="M292 176 Q250 92 137 71"
+                />
+              </circle>
+              <circle r="2.5">
+                <animateMotion
+                  dur="3.6s"
+                  begin="-1.2s"
+                  repeatCount="indefinite"
+                  path="M292 176 Q278 158 263 164"
+                />
+              </circle>
+              <circle r="2.5">
+                <animateMotion
+                  dur="4.6s"
+                  begin="-2.1s"
+                  repeatCount="indefinite"
+                  path="M292 176 Q329 126 353 130"
+                />
+              </circle>
+            </g>
+            <g fill="var(--text)" opacity=".8">
+              <circle cx="137" cy="71" r="3.2" />
+              <circle cx="263" cy="164" r="3.2" />
+              <circle cx="292" cy="176" r="4" />
+              <circle cx="353" cy="130" r="3.2" />
+            </g>
+            <g
+              fontFamily="JetBrains Mono,monospace"
+              fontSize="7"
+              fontWeight="500"
+            >
+              <rect x="117" y="48" width="43" height="18" rx="1" fill="var(--text)" />
+              <text x="122" y="60" fill="var(--bg)">
+                LONDON
+              </text>
+              <rect x="238" y="144" width="43" height="18" rx="1" fill="var(--text)" />
+              <text x="243" y="156" fill="var(--bg)">
+                DUBAI
+              </text>
+              <rect x="294" y="181" width="43" height="18" rx="1" fill="var(--text)" />
+              <text x="299" y="193" fill="var(--bg)">
+                INDIA
+              </text>
+              <rect x="344" y="107" width="42" height="18" rx="1" fill="var(--text)" />
+              <text x="349" y="119" fill="var(--bg)">
+                TOKYO
+              </text>
+            </g>
+            <circle
+              cx="292"
+              cy="176"
+              r="7"
+              fill="none"
+              stroke="#46ECD5"
+              strokeOpacity=".75"
+            >
+              <animate
+                attributeName="r"
+                values="7;14;7"
+                dur="2.5s"
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="stroke-opacity"
+                values=".8;0;.8"
+                dur="2.5s"
+                repeatCount="indefinite"
+              />
+            </circle>
+            <circle
+              cx="292"
+              cy="176"
+              r="5"
+              fill="#46ECD5"
+              stroke="var(--bg)"
+              strokeWidth="2"
             />
-          </circle>
-          <circle r="2.5">
-            <animateMotion
-              dur="3.6s"
-              begin="-1.2s"
-              repeatCount="indefinite"
-              path="M292 176 Q278 158 263 164"
-            />
-          </circle>
-          <circle r="2.5">
-            <animateMotion
-              dur="4.6s"
-              begin="-2.1s"
-              repeatCount="indefinite"
-              path="M292 176 Q329 126 353 130"
-            />
-          </circle>
+          </g>
         </g>
-        <g fill="#8fa4ff">
-          <circle cx="137" cy="71" r="3.2" />
-          <circle cx="263" cy="164" r="3.2" />
-          <circle cx="292" cy="176" r="4" />
-          <circle cx="353" cy="130" r="3.2" />
-        </g>
-        <g
-          fontFamily="JetBrains Mono,monospace"
-          fontSize="7"
-          fontWeight="500"
-          fill="#38383e"
-        >
-          <rect x="117" y="48" width="43" height="18" rx="1" fill="#f8f8fa" />
-          <text x="122" y="60">
-            LONDON
-          </text>
-          <rect x="238" y="144" width="43" height="18" rx="1" fill="#f8f8fa" />
-          <text x="243" y="156">
-            DUBAI
-          </text>
-          <rect x="294" y="181" width="43" height="18" rx="1" fill="#f8f8fa" />
-          <text x="299" y="193">
-            INDIA
-          </text>
-          <rect x="344" y="107" width="42" height="18" rx="1" fill="#f8f8fa" />
-          <text x="349" y="119">
-            TOKYO
-          </text>
-        </g>
-        <circle
-          cx="292"
-          cy="176"
-          r="7"
-          fill="none"
-          stroke="#46ECD5"
-          strokeOpacity=".75"
-        >
-          <animate
-            attributeName="r"
-            values="7;14;7"
-            dur="2.5s"
-            repeatCount="indefinite"
-          />
-          <animate
-            attributeName="stroke-opacity"
-            values=".8;0;.8"
-            dur="2.5s"
-            repeatCount="indefinite"
-          />
-        </circle>
-        <circle
-          cx="292"
-          cy="176"
-          r="5"
-          fill="#46ECD5"
-          stroke="#07110f"
-          strokeWidth="2"
-        />
       </svg>
     </div>
   );
@@ -335,7 +309,7 @@ const orbitSettings = {
     duration: "22s",
     opacity: "opacity-100",
     blur: "",
-    line: "border-white/20",
+    line: "border-white/50",
     reverse: false,
   },
   middle: {
@@ -345,7 +319,7 @@ const orbitSettings = {
     duration: "34s",
     opacity: "opacity-75",
     blur: "blur-[.5px]",
-    line: "border-white/15",
+    line: "border-white/40",
     reverse: true,
   },
   outer: {
@@ -355,7 +329,7 @@ const orbitSettings = {
     duration: "48s",
     opacity: "opacity-40",
     blur: "blur-[2px]",
-    line: "border-white/10",
+    line: "border-white/20",
     reverse: false,
   },
 };
@@ -398,7 +372,7 @@ function OrbitPortraits() {
                     key={portrait.image}
                     className="absolute left-1/2 top-1/2"
                     style={{
-                      transform: `translate(-50%, -50%) rotate(${portrait.angle}deg) translateX(${settings.radius}px)`,
+                      transform: `translate(-50%, -50%) rotate(${portrait.angle}deg) translateX(${settings.radius}px) rotate(-${portrait.angle}deg)`,
                     }}
                   >
                     <span
@@ -426,9 +400,13 @@ function OrbitPortraits() {
             </div>
           );
         })}
-        <span className="absolute left-1/2 top-1/2 grid h-[96px] w-[96px] -translate-x-1/2 -translate-y-1/2 place-items-center overflow-hidden rounded-full border-2 border-[#8991ff] bg-[#0d0d10] p-[6px] shadow-[0_0_0_8px_rgba(103,111,255,.13),0_0_36px_rgba(87,99,255,.3)]">
+        <span className="absolute left-1/2 top-1/2 grid h-[72px] w-[72px] sm:h-[96px] sm:w-[96px] -translate-x-1/2 -translate-y-1/2 place-items-center overflow-hidden rounded-full border-2 border-[#8991ff] bg-[#0d0d10] p-[4px] sm:p-[6px] shadow-[0_0_0_8px_rgba(103,111,255,.13),0_0_36px_rgba(87,99,255,.3)]">
           <span className="h-full w-full overflow-hidden rounded-full">
-            <PortraitArt hues={[327, 340]} />
+            <img
+              src={personalInfo.profileImage}
+              alt={personalInfo.name}
+              className="h-full w-full object-cover"
+            />
           </span>
         </span>
       </div>
@@ -474,18 +452,11 @@ export default function BentoGrid() {
   }, []);
   const firstRow = stack.slice(0, 7);
   const secondRow = stack.slice(6);
-  const toolPositions = [
-    ["8%", 14],
-    ["78%", 4],
-    ["42%", 44],
-    ["8%", 82],
-    ["75%", 70],
-  ];
   const reveal = `transition-[opacity,transform] duration-700 ${revealed ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`;
 
   return (
     <MagicBento className={`mt-4 ${reveal}`} glowColor="251, 100, 182">
-      <MagicBentoCard className="magic-bento-card--wide flex min-h-[340px] flex-col items-center justify-end p-[26px] text-center">
+      <MagicBentoCard className="magic-bento-card--wide flex min-h-[280px] sm:min-h-[340px] flex-col items-center justify-end p-[26px] text-center">
         <OrbitPortraits />
         <BentoHeading
           label="How I work"
@@ -528,17 +499,20 @@ export default function BentoGrid() {
       </MagicBentoCard>
       <MagicBentoCard className="magic-bento-card--last min-h-[300px] p-[26px]">
         <BentoHeading label="Uses">Check my favorite tools</BentoHeading>
-        <div aria-hidden="true" className="relative mt-[10px] h-[150px]">
-          {tools.map((tool, index) => (
-            <FloatingTool
-              key={tool[0]}
-              tool={tool}
-              index={index}
-              position={toolPositions[index]}
-            />
+        <div className="mt-6 grid grid-cols-3 gap-3">
+          {tools.map((tool) => (
+            <div
+              key={tool.name}
+              className="flex flex-col items-center justify-center gap-2 rounded-xl border border-line2 bg-surface2 p-3 text-center transition-colors hover:border-pink"
+            >
+              <Icon icon={tool.icon} className="h-7 w-7 text-ink" />
+              <span className="text-[.68rem] font-medium text-muted whitespace-nowrap">
+                {tool.name}
+              </span>
+            </div>
           ))}
         </div>
-        <ArrowLink href="#explore" className="mt-2">
+        <ArrowLink href="#explore" className="mt-4">
           See the full list
         </ArrowLink>
       </MagicBentoCard>

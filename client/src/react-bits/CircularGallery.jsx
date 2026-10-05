@@ -563,15 +563,30 @@ class App {
     this.isDown = true;
     this.scroll.position = this.scroll.current;
     this.start = e.touches ? e.touches[0].clientX : e.clientX;
+    this.startY = e.touches ? e.touches[0].clientY : e.clientY;
+    this.touchAxis = null;
   }
   onTouchMove(e) {
     if (!this.isDown) return;
-    const x = e.touches ? e.touches[0].clientX : e.clientX;
+    const point = e.touches
+      ? e.touches[0]
+      : { clientX: e.clientX, clientY: e.clientY };
+    const x = point.clientX;
+    const y = point.clientY;
+    if (!this.touchAxis) {
+      const deltaX = Math.abs(x - this.start);
+      const deltaY = Math.abs(y - this.startY);
+      if (deltaX < 4 && deltaY < 4) return;
+      this.touchAxis = deltaX >= deltaY ? "horizontal" : "vertical";
+    }
+    if (this.touchAxis !== "horizontal") return;
+    if (e.cancelable) e.preventDefault();
     const distance = (this.start - x) * (this.scrollSpeed * 0.025);
     this.scroll.target = this.scroll.position + distance;
   }
   onTouchUp() {
     this.isDown = false;
+    this.touchAxis = null;
     this.onCheck();
   }
   onWheel(e) {
@@ -659,9 +674,13 @@ class App {
     window.addEventListener("mousedown", this.boundOnTouchDown);
     window.addEventListener("mousemove", this.boundOnTouchMove);
     window.addEventListener("mouseup", this.boundOnTouchUp);
-    window.addEventListener("touchstart", this.boundOnTouchDown);
-    window.addEventListener("touchmove", this.boundOnTouchMove);
-    window.addEventListener("touchend", this.boundOnTouchUp);
+    this.container.addEventListener("touchstart", this.boundOnTouchDown, {
+      passive: true,
+    });
+    this.container.addEventListener("touchmove", this.boundOnTouchMove, {
+      passive: false,
+    });
+    this.container.addEventListener("touchend", this.boundOnTouchUp);
 
     this.container?.addEventListener("keydown", this.boundOnKeyDown);
   }
@@ -673,9 +692,9 @@ class App {
     window.removeEventListener("mousedown", this.boundOnTouchDown);
     window.removeEventListener("mousemove", this.boundOnTouchMove);
     window.removeEventListener("mouseup", this.boundOnTouchUp);
-    window.removeEventListener("touchstart", this.boundOnTouchDown);
-    window.removeEventListener("touchmove", this.boundOnTouchMove);
-    window.removeEventListener("touchend", this.boundOnTouchUp);
+    this.container.removeEventListener("touchstart", this.boundOnTouchDown);
+    this.container.removeEventListener("touchmove", this.boundOnTouchMove);
+    this.container.removeEventListener("touchend", this.boundOnTouchUp);
     if (
       this.renderer &&
       this.renderer.gl &&

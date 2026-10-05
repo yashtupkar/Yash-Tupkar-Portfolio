@@ -319,17 +319,19 @@ export const stack = [
 ];
 
 export const tools = [
-  ["VS", "#1447E6", "#FAFAFA"],
-  ["Fg", "#FB64B6", "#0D0D0F"],
-  ["Nv", "#46ECD5", "#0D0D0F"],
-  ["Ar", "#FFBB3D", "#0D0D0F"],
-  ["Gh", "#262626", "#FAFAFA"],
+  { name: "VS Code", icon: "logos:visual-studio-code" },
+  { name: "ChatGPT", icon: "logos:openai-icon" },
+  { name: "Claude", icon: "logos:claude-icon" },
+  { name: "Figma", icon: "logos:figma" },
+  { name: "GitHub", icon: "mdi:github" },
 ];
 
 export const projects = [
   {
     name: "Keythm",
     slug: "keythm",
+    image:
+      "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=1600&q=85",
     title:
       "Keychron meets typing test — every key has its own sound, every stat tracked",
     description:
@@ -347,6 +349,8 @@ export const projects = [
   {
     name: "Learnspace",
     slug: "learnspace",
+    image:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85",
     title:
       "A monorepo-powered learning platform with real payments, real auth, and real content delivery",
     description:
@@ -364,6 +368,8 @@ export const projects = [
   {
     name: "Pitchly",
     slug: "pitchly",
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=85",
     title:
       "Where founders pitch ideas, get instant AI feedback, and get discovered by investors",
     description:
@@ -381,6 +387,8 @@ export const projects = [
   {
     name: "Pocket",
     slug: "pocket",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85",
     title:
       "An intuitive mobile companion for organizing your digital wallets and analyzing your financial health",
     description:
@@ -398,6 +406,8 @@ export const projects = [
   {
     name: "Canvas AI",
     slug: "canvas-ai",
+    image:
+      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=85",
     title:
       "A sleek AI SaaS landing page with a user-friendly design that enhances engagement",
     description:

@@ -68,8 +68,8 @@ export default function Home() {
       />
       <Navbar
         theme={theme}
-        onToggleTheme={() =>
-          setTheme((current) => (current === "light" ? "dark" : "light"))
+        onToggleTheme={(nextTheme) =>
+          setTheme(nextTheme ?? (theme === "light" ? "dark" : "light"))
         }
         activeSection={activeSection}
       />

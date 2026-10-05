@@ -1,68 +1,48 @@
-import { Bot, Code2, Waves } from "lucide-react";
-import {
-  siChartdotjs,
-  siExpo,
-  siFramer,
-  siGsap,
-  siNextdotjs,
-  siPostgresql,
-  siPrisma,
-  siReact,
-  siStripe,
-  siTurborepo,
-  siTypescript,
-} from "simple-icons";
+import { Icon } from "@iconify/react";
 
-const brandIcons = {
-  "Next.js": siNextdotjs,
-  TypeScript: siTypescript,
-  Turborepo: siTurborepo,
-  Stripe: siStripe,
-  Prisma: siPrisma,
-  Postgres: siPostgresql,
-  "React Native": siReact,
-  Expo: siExpo,
-  Charts: siChartdotjs,
-  "Framer Motion": siFramer,
-  GSAP: siGsap,
+const iconMap = {
+  "Next.js": "logos:nextjs",
+  TypeScript: "logos:typescript-icon",
+  Turborepo: "logos:turborepo-icon",
+  Stripe: "logos:stripe",
+  Prisma: "logos:prisma",
+  Postgres: "logos:postgresql",
+  "React Native": "logos:react",
+  React: "logos:react",
+  Expo: "logos:expo-icon",
+  Charts: "logos:chartjs",
+  "Framer Motion": "logos:framer",
+  GSAP: "logos:gsap",
+  "Web Audio": "logos:webaudio",
+  OpenAI: "logos:openai-icon",
+  "Tailwind CSS": "logos:tailwindcss-icon",
+  Tailwind: "logos:tailwindcss-icon",
+  "Drizzle ORM": "logos:drizzle-icon",
+  "Motion.dev": "logos:motion-icon",
+  "Shadcn UI": "simple-icons:shadcnui",
+  Serwist: "logos:serwist",
+  Zod: "logos:zod",
+  Recharts: "logos:recharts",
+  Node: "logos:nodejs-icon",
+  "Node.js": "logos:nodejs-icon",
+  Supabase: "logos:supabase-icon",
+  Vite: "logos:vitejs",
+  MongoDB: "logos:mongodb-icon",
+  PostgreSQL: "logos:postgresql",
+  Docker: "logos:docker-icon",
+  GitHub: "mdi:github",
+  Vercel: "logos:vercel-icon",
+  Figma: "logos:figma",
 };
-
-const fallbackIcons = {
-  "Web Audio": Waves,
-  OpenAI: Bot,
-};
-
-const neutralBrands = new Set(["Next.js", "Prisma"]);
 
 export default function TechBadge({ name, className = "" }) {
-  const brandIcon = brandIcons[name];
-  const FallbackIcon = fallbackIcons[name] || Code2;
+  const iconName = iconMap[name] || "lucide:code-2";
 
   return (
     <span
       className={`inline-flex min-w-0 max-w-full shrink items-center gap-1.5 whitespace-nowrap ${className}`}
     >
-      {brandIcon ? (
-        <svg
-          aria-hidden="true"
-          viewBox={brandIcon.viewBox}
-          className="h-3.5 w-3.5 shrink-0 fill-current"
-          style={{
-            color: neutralBrands.has(name)
-              ? "currentColor"
-              : `#${brandIcon.hex}`,
-          }}
-        >
-          <path d={brandIcon.path} />
-        </svg>
-      ) : (
-        <FallbackIcon
-          aria-hidden="true"
-          size={14}
-          strokeWidth={1.8}
-          className="shrink-0"
-        />
-      )}
+      <Icon icon={iconName} className="h-3.5 w-3.5 shrink-0" />
       <span className="min-w-0 truncate">{name}</span>
     </span>
   );

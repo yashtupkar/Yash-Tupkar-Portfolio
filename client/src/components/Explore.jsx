@@ -53,7 +53,7 @@ const destinations = [
 function ExploreCard({ item }) {
   const Icon = item.icon;
   const className =
-    "group flex min-h-[220px] min-w-0 flex-col justify-between rounded-lg border border-line bg-surface p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-accent)] sm:min-h-[240px] sm:p-6";
+    "explore-card group relative isolate flex min-h-[220px] min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-accent)] sm:min-h-[240px] sm:p-6";
   const cardContents = (
     <>
       <div className="flex items-center justify-between">

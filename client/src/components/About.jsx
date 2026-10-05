@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { personalInfo, socialLinks } from "../data/portfolioData.js";
-import DecayCard from "../react-bits/DecayCard.jsx";
 import ScrollReveal from "./ScrollReveal.jsx";
 import { SocialIcon } from "./Visuals.jsx";
+import DecayCard from "../react-bits/DecayCard.jsx";
 
 export default function About() {
   const firstName = personalInfo.name.split(" ")[0];
@@ -14,7 +14,7 @@ export default function About() {
     >
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_45%,rgba(70,236,213,.08),transparent_46%)]" />
       <div className="mx-auto grid w-[min(100%-40px,1180px)] items-center gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(380px,.95fr)] min-[900px]:gap-14">
-        <ScrollReveal className="max-w-[620px]">
+        <ScrollReveal className="max-w-[620px] max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
           <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
             More about me
           </span>
@@ -33,7 +33,7 @@ export default function About() {
           <p className="max-w-[58ch] text-[1.02rem] leading-[1.8] text-ink">
             {personalInfo.belief}
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 max-[900px]:justify-center">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -56,19 +56,30 @@ export default function About() {
             </a>
           </div>
         </ScrollReveal>
-        <div className="relative grid min-h-[420px] place-items-center">
-          <DecayCard
-            width={500}
-            height={600}
-            image={personalInfo.profileImage}
-            baseFrequency={0.015}
-            numOctaves={5}
-            seed={4}
-            maxDisplacement={240}
-            movementBound={32}
-          >
-          
-          </DecayCard>
+        <div className="relative grid min-h-[460px] place-items-center sm:min-h-[420px]">
+          <div className="relative w-full max-w-[460px] px-4 sm:px-0">
+           
+            <div className="hidden min-[900px]:block">
+              <DecayCard image={personalInfo.profileImage} width={460} height={550} />
+            </div>
+            
+            <div className="absolute inset-5 rounded-[2rem] border border-teal/30 motion-safe:animate-spinSlow min-[900px]:hidden" />
+            <div className="absolute -inset-2 rounded-[2.5rem] border border-pink/20 min-[900px]:hidden" />
+            
+           
+
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line2 bg-surface shadow-[0_24px_70px_rgba(0,0,0,.28)] motion-safe:animate-float min-[900px]:hidden">
+              <img
+                src={personalInfo.profileImage}
+                alt={`${personalInfo.name} portrait`}
+                className="h-full w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d0f]/45 via-transparent to-white/10"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

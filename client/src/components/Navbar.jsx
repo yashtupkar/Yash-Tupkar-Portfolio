@@ -403,10 +403,11 @@
 // }
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Download, Menu, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, Download, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { socialLinks } from "../data/portfolioData.js";
+import { socialLinks, personalInfo } from "../data/portfolioData.js";
 import { SocialIcon } from "./Visuals.jsx";
+import { ToggleTheme } from "./lightswind/toggle-theme";
 
 // Primary links shown directly in the pill.
 const primaryLinks = [
@@ -518,34 +519,30 @@ export default function Navbar({ theme, onToggleTheme }) {
     "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line2 bg-[var(--nav-bg)] text-muted shadow-nav backdrop-blur-[16px] transition-colors hover:bg-line hover:text-ink";
 
   return (
-    <header className="fixed left-1/2 top-[calc(14px+env(safe-area-inset-top,0px))] z-[90] w-[calc(100%-24px)] max-w-fit -translate-x-1/2 sm:w-auto">
+    <header className="fixed left-1/2 top-[calc(14px+env(safe-area-inset-top,0px))] z-[90] w-auto max-w-[calc(100%-24px)] -translate-x-1/2">
       <div className="flex items-center justify-center gap-2.5">
         <nav
           aria-label="Main"
-          className={`relative flex items-center gap-1 border border-line2 bg-[var(--nav-bg)] p-1.5 shadow-nav backdrop-blur-[16px] [backdrop-filter:saturate(1.4)_blur(16px)] ${
+          className={`relative flex min-[901px]:flex-row min-[901px]:items-center gap-1 border border-line2 bg-[var(--nav-bg)] shadow-nav backdrop-blur-[16px] [backdrop-filter:saturate(1.4)_blur(16px)] transition-all overflow-hidden ${
             open
-              ? "w-full flex-col items-stretch rounded-[28px]"
-              : "rounded-full"
-          }`}
+              ? "w-[240px] flex-col items-stretch rounded-[28px] p-2"
+              : "w-[220px] flex-col rounded-full p-1.5"
+          } min-[901px]:w-auto min-[901px]:rounded-full min-[901px]:p-1.5 min-[901px]:overflow-visible`}
         >
           {/* Mobile header row */}
-          <div className="flex items-center justify-between min-[901px]:hidden">
-            <span className="pl-3.5 text-[.84rem] font-medium text-ink">
-              Menu
+          <div
+            className="flex items-center justify-between min-[901px]:hidden px-3 py-1 cursor-pointer select-none"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <div className="flex items-center">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="text-ink">
+                <path d="M12 6L4 26H7.5L12 13.5L14 18H9.5L10.5 21H15.5L17.5 26H21.5L13 6H12Z" />
+                <path d="M18 6V26H23C27.5 26 29 23 29 19.5C29 17.5 28 16 26.5 15.5C28 15 28.5 13.5 28.5 11.5C28.5 8 26 6 22 6H18ZM21 9.5H22.5C24.5 9.5 25 10.5 25 11.5C25 12.5 24.5 13.5 22.5 13.5H21V9.5ZM21 16.5H23C25 16.5 25.5 17.5 25.5 19.5C25.5 21 24.5 22.5 22.5 22.5H21V16.5Z" />
+              </svg>
+            </div>
+            <span className="text-[1.1rem] font-semibold tracking-tight text-ink">
+              {personalInfo.name.split(" ")[0].toLowerCase()}
             </span>
-            <button
-              type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-              className="grid h-[34px] w-[34px] place-items-center rounded-full text-muted transition-colors hover:bg-line hover:text-ink"
-            >
-              {open ? (
-                <X size={18} aria-hidden="true" />
-              ) : (
-                <Menu size={18} aria-hidden="true" />
-              )}
-            </button>
           </div>
 
           {/* Links */}
@@ -653,19 +650,14 @@ export default function Navbar({ theme, onToggleTheme }) {
           </div>
         </nav>
 
-        {/* Separate round button (theme toggle) */}
-        <button
-          type="button"
+        {/* Theme toggle — lightswind ToggleTheme with diag-down-right transition */}
+        <ToggleTheme
+          duration={700}
+          animationType="circle-spread"
+          onToggle={(dark) => onToggleTheme(dark ? "dark" : "light")}
           aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-          onClick={onToggleTheme}
           className={circleBtn}
-        >
-          {theme === "light" ? (
-            <Moon size={18} aria-hidden="true" />
-          ) : (
-            <Sun size={18} aria-hidden="true" />
-          )}
-        </button>
+        />
       </div>
     </header>
   );
