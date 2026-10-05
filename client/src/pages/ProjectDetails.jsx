@@ -8,6 +8,7 @@ import Navbar from "../components/Navbar.jsx";
 import TechBadge from "../components/TechBadge.jsx";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import { projects } from "../data/portfolioData.js";
+import PageFrame from "../components/PageFrame.jsx";
 
 const caseStudies = {
   keys: {
@@ -201,15 +202,7 @@ function ProjectDetails() {
         activeSection="work"
       />
       <main className="relative z-10 pb-10 pt-24 sm:pt-28">
-        <div className="relative mx-auto w-[min(100%-24px,1320px)] border-x-0 border-line2 sm:w-[min(100%-48px,1320px)] sm:border-x">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-          />
+        <PageFrame>
 
           <header className="border-b border-line px-6 pb-10 pt-4 sm:px-10 sm:pb-14 min-[1000px]:px-12">
             <nav
@@ -467,7 +460,7 @@ function ProjectDetails() {
               <ArrowLeft size={15} /> Back to all projects
             </Link>
           </section>
-        </div>
+        </PageFrame>
         <div
           id="contact"
           className="mx-auto w-[min(100%-24px,1320px)] sm:w-[min(100%-48px,1320px)]"

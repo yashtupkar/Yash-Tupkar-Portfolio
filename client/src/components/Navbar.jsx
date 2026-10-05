@@ -403,11 +403,10 @@
 // }
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Download, Menu, X } from "lucide-react";
+import { ChevronDown, Download, Menu, Moon, Sun, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { socialLinks, personalInfo } from "../data/portfolioData.js";
 import { SocialIcon } from "./Visuals.jsx";
-import { ToggleTheme } from "./lightswind/toggle-theme";
 
 // Primary links shown directly in the pill.
 const primaryLinks = [
@@ -650,14 +649,18 @@ export default function Navbar({ theme, onToggleTheme }) {
           </div>
         </nav>
 
-        {/* Theme toggle — lightswind ToggleTheme with diag-down-right transition */}
-        <ToggleTheme
-          duration={700}
-          animationType="circle-spread"
-          onToggle={(dark) => onToggleTheme(dark ? "dark" : "light")}
+        <button
+          type="button"
           aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+          onClick={() => onToggleTheme()}
           className={circleBtn}
-        />
+        >
+          {theme === "light" ? (
+            <Moon size={18} aria-hidden="true" />
+          ) : (
+            <Sun size={18} aria-hidden="true" />
+          )}
+        </button>
       </div>
     </header>
   );

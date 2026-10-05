@@ -259,19 +259,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto mt-6 w-[min(100%-24px,1320px)] border-x-0 border-line2 sm:w-[min(100%-48px,1320px)] sm:border-x">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
-        <div className="mx-auto w-[min(100%-40px,1180px)]">
-          <BentoGrid />
-        </div>
-      </div>
+  
     </section>
   );
 }

@@ -48,14 +48,15 @@ export default function usePortfolioTheme() {
   const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
+    const activeTheme = theme === "light" ? "light" : "dark";
     const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-    Object.entries(themes[theme]).forEach(([key, value]) =>
+    root.dataset.theme = activeTheme;
+    root.style.colorScheme = activeTheme;
+    Object.entries(themes[activeTheme]).forEach(([key, value]) =>
       root.style.setProperty(key, value),
     );
     try {
-      window.localStorage.setItem("theme", theme);
+      window.localStorage.setItem("theme", activeTheme);
     } catch {
       /* Storage is optional. */
     }

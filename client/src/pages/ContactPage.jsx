@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar.jsx";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import Explore from "@/components/Explore.jsx";
 import Contact from "@/components/Contact.jsx";
+import PageFrame from "../components/PageFrame.jsx";
 
 export default function ContactPage() {
   const [theme, setTheme] = usePortfolioTheme();
@@ -28,22 +29,14 @@ export default function ContactPage() {
         }
         activeSection="contact"
       />
-      <div className="relative mx-auto w-[min(100%-24px,1320px)] border-x-0 border-line2 pt-24 sm:w-[min(100%-48px,1320px)] sm:border-x sm:pt-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
+      <PageFrame className="pt-24 sm:pt-28">
         <main className="relative z-10">
           <ContactForm />
               </main>
               <Explore />
               <Contact />
         <Footer />
-      </div>
+      </PageFrame>
     </div>
   );
 }

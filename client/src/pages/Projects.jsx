@@ -5,6 +5,7 @@ import Footer from "../components/Footer.jsx";
 import Navbar from "../components/Navbar.jsx";
 import Work from "../components/Work.jsx";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
+import PageFrame from "../components/PageFrame.jsx";
 
 export default function Projects() {
   const [theme, setTheme] = usePortfolioTheme();
@@ -27,21 +28,13 @@ export default function Projects() {
         }
         activeSection="work"
       />
-      <div className="relative mx-auto w-[min(100%-24px,1320px)] border-x-0 border-line2 sm:w-[min(100%-48px,1320px)] sm:border-x">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
+      <PageFrame>
         <main className="relative z-10">
           <Work variant="gallery" />
           <Contact />
         </main>
         <Footer />
-      </div>
+      </PageFrame>
     </div>
   );
 }

@@ -11,6 +11,7 @@ import ScrollReveal from "../components/ScrollReveal.jsx";
 import { personalInfo, stack } from "../data/portfolioData.js";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import { SectionTitle } from "../components/Visuals.jsx";
+import PageFrame from "../components/PageFrame.jsx";
 
 const experienceItems = [
   {
@@ -327,15 +328,7 @@ export default function AboutPage() {
         }
         activeSection="about"
       />
-      <div className="relative mx-auto w-[min(100%-24px,1320px)] border-x-0 border-line2 sm:w-[min(100%-48px,1320px)] sm:border-x">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10px] -translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10px] translate-x-full [background:repeating-linear-gradient(135deg,transparent_0_3px,var(--line-2)_3px_4px)] min-[1380px]:block"
-        />
+      <PageFrame>
         <main className="relative z-10">
           <About />
           <ExperienceTimeline />
@@ -345,7 +338,7 @@ export default function AboutPage() {
           <Contact />
         </main>
         <Footer />
-      </div>
+      </PageFrame>
     </div>
   );
 }
