@@ -229,15 +229,7 @@ export default function Hero() {
               href={social.href}
               aria-label={social.label}
               title={social.label}
-              className={`grid h-9 w-9 place-items-center rounded-full border border-line2 bg-surface transition-all hover:-translate-y-1 ${
-                social.icon === "instagram"
-                  ? "border-transparent bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5] text-white"
-                  : social.icon === "linkedin"
-                    ? "text-[#0A66C2] hover:border-[#0A66C2]"
-                    : social.icon === "github"
-                      ? "text-ink hover:border-ink"
-                      : "text-ink hover:border-line2"
-              }`}
+              className="grid h-9 w-9 place-items-center transition-transform hover:-translate-y-1"
             >
               <SocialIcon icon={social.icon} size={18} />
             </a>

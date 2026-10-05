@@ -39,7 +39,7 @@ export default function About() {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-line2 text-muted transition-all hover:-translate-y-0.5 hover:border-pink hover:bg-pink hover:text-[#0D0D0F]"
+                className="grid h-10 w-10 place-items-center transition-transform hover:-translate-y-0.5"
               >
                 <SocialIcon icon={social.icon} />
               </a>
