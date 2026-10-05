@@ -76,9 +76,9 @@ export default function Home() {
         activeSection={activeSection}
       />
       <main className="relative z-10">
-        <Hero />
         <PageFrame>
-          <BentoGrid/>
+          <Hero />
+          <BentoGrid />
           <About />
           <GitHubContributions />
           <Work />

@@ -168,41 +168,39 @@ html[data-theme="light"] .project-card-frame--active {
     z-index: 1;
   }
 
-  @media (max-width: 639px) {
-    .explore-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      padding: 6px;
-      border-radius: inherit;
-      background: linear-gradient(
-        180deg,
-        rgba(235, 238, 243, 0.34) 0%,
-        rgba(112, 118, 128, 0.34) 2%,
-        rgba(34, 36, 41, 0.96) 13%,
-        rgba(19, 20, 23, 0.98) 100%
-      );
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 1;
-    }
+  .explore-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 6px;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(235, 238, 243, 0.34) 0%,
+      rgba(112, 118, 128, 0.34) 2%,
+      rgba(34, 36, 41, 0.96) 13%,
+      rgba(19, 20, 23, 0.98) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
 
-    html[data-theme="light"] .explore-card::before {
-      padding: 1px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.92) 0%,
-        rgba(82, 88, 97, 0.14) 12%,
-        rgba(82, 88, 97, 0.06) 100%
-      );
-    }
+  html[data-theme="light"] .explore-card::before {
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(82, 88, 97, 0.14) 12%,
+      rgba(82, 88, 97, 0.06) 100%
+    );
   }
 
   html[data-theme="light"] .testimonial-card {
