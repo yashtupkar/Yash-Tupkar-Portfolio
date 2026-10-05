@@ -492,7 +492,7 @@ const MagicBento = ({
   children,
   className = "",
   textAutoHide = true,
-  enableStars = true,
+  enableStars = false,
   enableSpotlight = true,
   enableBorderGlow = true,
   disableAnimations = false,

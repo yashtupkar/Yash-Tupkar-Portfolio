@@ -4,9 +4,9 @@ export const personalInfo = {
     "/assets/yash.jpg",
   title: "Full Stack Engineer",
   availability: "Remote from India · 2+ years building",
-  launch: "Keythm",
+  launch: "PlaceMateAI",
   tagline: "Engineering with taste. Built to scale.",
-  email: "hello@example.com",
+  email: "yashtupkar6@gmail.com",
   summary:
     "I'm Yash — a full-stack developer, freelancer & problem solver. Thanks for checking out my site!",
   about: [
@@ -16,6 +16,86 @@ export const personalInfo = {
   belief: "I believe in waking up each day eager to make a difference.",
 };
 
+export const experienceItems = [
+  {
+    period: "Jul 2025 — Mar 2026",
+    organization: "Devplex Technologies Pvt. Limited",
+    role: "Software Developer Intern",
+    location: "Bangaluru, Karnataka",
+    arrangement: "Full-time · Remote",
+    mark: "D",
+    points: [
+      {
+        title: "Architected headless systems",
+        detail:
+          "Designed reusable Sanity and Contentful page-builder blocks and data models. Optimized GROQ queries, improving content delivery speed by 25% across 7+ production sites.",
+      },
+      {
+        title: "AI-native development and AEO",
+        detail:
+          "Accelerated delivery with agentic tools including Claude Code and MCP. Implemented Next.js SSG/ISR with a focus on answer engine optimization and SEO, boosting user engagement by 25%.",
+      },
+      {
+        title: "Scalable infrastructure",
+        detail:
+          "Managed multi-repository environments with Turborepo and TypeScript. Established type-safe standards and CLI automation to reduce production defects by 15%.",
+      },
+      {
+        title: "Accessibility and engineering standards",
+        detail:
+          "Shipped WCAG 2.1 AA interfaces for UK and US clients while maintaining 99% compliance across accessibility reviews.",
+      },
+    ],
+    technologies: [
+      "React",
+      "JavaScript",
+      "Express.js",
+      "Node.js",
+      "MongoDB",
+      "REST Apis",
+      "OpenRouter",
+       "Tailwind",
+      "WebContainer",
+      "Git",
+      "GitHub",
+      "SEO",
+      "Agile",
+    ],
+  },
+  {
+    period: "Nov 2024 — Present",
+    organization: "GitHub",
+    role: "Open Source Developer",
+    location: "Self-employed",
+    arrangement: "Remote",
+    mark: "github",
+    points: [
+      {
+        title: "Open-source infrastructure",
+        detail:
+          "Develop and maintain repositories focused on modern web infrastructure and developer productivity, with 70+ stars across flagship projects.",
+      },
+      {
+        title: "Reusable React tooling",
+        detail:
+          "Built UI components and technical documentation for the React ecosystem, improving accessibility and developer experience for downstream users.",
+      },
+      {
+        title: "Engineering with the community",
+        detail:
+          "Collaborate with maintainers on typed APIs, rendering patterns, documentation, and performance-focused architecture.",
+      },
+    ],
+    technologies: [
+      "Open Source",
+      "React",
+      "TypeScript",
+      "Accessibility",
+      "Documentation",
+      "Web Infrastructure",
+    ],
+  },
+];
 export const githubUsername = "yashtupkar";
 
 export const pageCopy = {
@@ -108,7 +188,7 @@ export const statusItems = [
   {
     label: "Now",
     title: "Frontend Engineer",
-    detail: "Robotic Studio · Remote",
+    detail: "Freelancing",
     color: "#46ECD5",
   },
   {
@@ -303,24 +383,54 @@ export const portfolioBentoCards = [
 ];
 
 export const stack = [
-  { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/ffffff" },
-  { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript/3178C6" },
-  { name: "Tailwind", icon: "https://cdn.simpleicons.org/tailwindcss/06B6D4" },
-  { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/5FA04E" },
-  { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb/47A248" },
-  { name: "Drizzle ORM", icon: "https://cdn.simpleicons.org/drizzle/C5F74F" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql/4169E1" },
-  { name: "Prisma", icon: "https://cdn.simpleicons.org/prisma/2D3748" },
-  { name: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" },
-  { name: "GitHub", icon: "https://cdn.simpleicons.org/github/ffffff" },
-  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/ffffff" },
-  { name: "Figma", icon: "https://cdn.simpleicons.org/figma/F24E1E" },
+  { name: "React", icon: "logos:react" },
+  { name: "Next.js", icon: "simple-icons:nextdotjs" },
+  { name: "TypeScript", icon: "logos:typescript-icon" },
+  { name: "JavaScript", icon: "logos:javascript" },
+  { name: "HTML5", icon: "material-icon-theme:html" },
+  { name: "CSS", icon: "devicon:css" },
+  { name: "Tailwind", icon: "logos:tailwindcss-icon" },
+  { name: "Shadcn UI", icon: "simple-icons:shadcnui" },
+  { name: "React Native", icon: "logos:react" },
+  { name: "Expo", icon: "vscode-icons:file-type-light-expo" },
+  { name: "Node.js", icon: "logos:nodejs-icon" },
+  { name: "Express.js", icon: "skill-icons:expressjs-dark" },
+  { name: "Redis", icon: "logos:redis" },
+  { name: "MongoDB", icon: "logos:mongodb-icon" },
+  { name: "PostgreSQL", icon: "devicon:postgresql" },
+  { name: "Prisma", icon: "logos:prisma" },
+  { name: "Drizzle ORM", icon: "logos:drizzle-icon" },
+  { name: "Supabase", icon: "logos:supabase-icon" },
+  { name: "Docker", icon: "logos:docker-icon" },
+  { name: "AWS", icon: "logos:aws" },
+  { name: "GitHub", icon: "mdi:github" },
+  { name: "GitHub Actions", icon: "simple-icons:githubactions" },
+  { name: "Git", icon: "logos:git-icon" },
+  { name: "Vercel", icon: "skill-icons:vercel-light" },
+  { name: "Vite", icon: "logos:vitejs" },
+  { name: "pnpm", icon: "logos:pnpm" },
+  { name: "Turborepo", icon: "logos:turborepo-icon" },
+  { name: "OpenRouter", icon: "simple-icons:openrouter" },
+  { name: "Deepgram", icon: "thesvg-color:deepgram" },
+  { name: "ElevenLabs", icon: "ant-design:eleven-labs-filled" },
+  { name: "Fish Audio", icon: "thesvg:fish-audio" },
+  { name: "Twilio", icon: "devicon:twilio" },
+  { name: "Cloudflare", icon: "devicon:cloudflare" },
+
+  { name: "Clerk", icon: "logos:clerk-icon" },
+  { name: "Stripe", icon: "selfhst:stripe" },
+  { name: "Razorpay", icon: "thesvg-color:razorpay" },
+  { name: "OpenAI", icon: "simple-icons:openai" },
+  { name: "Framer Motion", icon: "streamline-logos:framer-logo-block" },
+  { name: "GSAP", icon: "thesvg-color:gsap" },
+  { name: "Charts", icon: "logos:chartjs" },
+
+  { name: "Figma", icon: "logos:figma" },
 ];
 
 export const tools = [
   { name: "VS Code", icon: "logos:visual-studio-code" },
-  { name: "ChatGPT", icon: "logos:openai-icon" },
+  { name: "ChatGPT", icon: "simple-icons:openai" },
   { name: "Claude", icon: "logos:claude-icon" },
   { name: "Figma", icon: "logos:figma" },
   { name: "GitHub", icon: "mdi:github" },
@@ -341,7 +451,7 @@ export const projects = [
       "Timed, word-count, quotes, and zen modes with live WPM and accuracy",
       "Bot-pattern detection, offline-first storage, and installable PWA",
     ],
-    tags: ["Next.js", "TypeScript", "Web Audio"],
+    tags: ["React", "JavaScript", "Tailwind", "Node.js", "Express.js","Redis","pnpm", "Web Audio"],
     color: "#FB64B6",
     shade: "#A82466",
     type: "keys",
@@ -500,14 +610,21 @@ export const testimonials = [
 ];
 
 export const socialLinks = [
-  { label: "Instagram", href: "#", icon: "instagram" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/_yash_tupkar_/",
+    icon: "instagram",
+  },
   {
     label: "GitHub",
     href: `https://github.com/${githubUsername}`,
     icon: "github",
   },
-  { label: "LinkedIn", href: "#", icon: "linkedin" },
-  { label: "X", href: "#", icon: "x" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/yash-tupkar/",
+    icon: "linkedin",
+  },
 ];
 
 export const footerGroups = [
@@ -517,7 +634,7 @@ export const footerGroups = [
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
       { label: "Projects", href: "#work" },
-      { label: "Blog", href: "#blog" },
+   
     ],
   },
   {

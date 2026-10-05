@@ -1,49 +1,28 @@
 import { Icon } from "@iconify/react";
+import { stack } from "../data/portfolioData.js";
 
-const iconMap = {
-  "Next.js": "logos:nextjs",
-  TypeScript: "logos:typescript-icon",
-  Turborepo: "logos:turborepo-icon",
-  Stripe: "logos:stripe",
-  Prisma: "logos:prisma",
-  Postgres: "logos:postgresql",
-  "React Native": "logos:react",
-  React: "logos:react",
-  Expo: "logos:expo-icon",
-  Charts: "logos:chartjs",
-  "Framer Motion": "logos:framer",
-  GSAP: "logos:gsap",
-  "Web Audio": "logos:webaudio",
-  OpenAI: "logos:openai-icon",
-  "Tailwind CSS": "logos:tailwindcss-icon",
-  Tailwind: "logos:tailwindcss-icon",
-  "Drizzle ORM": "logos:drizzle-icon",
-  "Motion.dev": "logos:motion-icon",
-  "Shadcn UI": "simple-icons:shadcnui",
-  Serwist: "logos:serwist",
-  Zod: "logos:zod",
-  Recharts: "logos:recharts",
-  Node: "logos:nodejs-icon",
-  "Node.js": "logos:nodejs-icon",
-  Supabase: "logos:supabase-icon",
-  Vite: "logos:vitejs",
-  MongoDB: "logos:mongodb-icon",
-  PostgreSQL: "logos:postgresql",
-  Docker: "logos:docker-icon",
-  GitHub: "mdi:github",
-  Vercel: "logos:vercel-icon",
-  Figma: "logos:figma",
-};
 
-export default function TechBadge({ name, className = "" }) {
-  const iconName = iconMap[name] || "lucide:code-2";
+
+export default function TechBadge({
+  name,
+  icon,
+  className = "",
+  iconClassName = "h-[16px] w-[16px]",
+  labelClassName = "",
+}) {
+  const stackIcon = stack.find((item) => item.name === name)?.icon;
+  const iconName = icon || stackIcon || "lucide:code-2";
 
   return (
     <span
-      className={`inline-flex min-w-0 max-w-full shrink items-center gap-1.5 whitespace-nowrap ${className}`}
+      className={`inline-flex h-8 min-w-0 max-w-full shrink items-center gap-2 rounded-[9px] border border-line2 bg-white dark:bg-black/50 px-3 font-mono text-[.72rem] font-medium tracking-[.01em] text-ink whitespace-nowrap transition-colors hover:border-pink ${className}`}
     >
-      <Icon icon={iconName} className="h-3.5 w-3.5 shrink-0" />
-      <span className="min-w-0 truncate">{name}</span>
+      <Icon
+        icon={iconName}
+        color="currentColor"
+        className={`shrink-0 ${iconClassName}`}
+      />
+      <span className={`min-w-0 truncate ${labelClassName}`}>{name}</span>
     </span>
   );
 }

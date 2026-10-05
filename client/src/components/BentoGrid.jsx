@@ -16,7 +16,7 @@ function TechMarquee({ items, duration, reverse = false }) {
         style={{ "--dur": duration }}
       >
         {[...items, ...items, ...items, ...items].map((item, index) => (
-          <TechBadge name={item.name} key={`${item.name}-${index}`} className="flex h-[42px] shrink-0 items-center gap-2 rounded-[12px] border border-line bg-surface2 px-3 text-[.82rem] whitespace-nowrap text-ink" />
+          <TechBadge name={item.name} icon={item.icon} key={`${item.name}-${index}`} className="flex shrink-0 items-center gap-2 rounded-[12px] border border-line bg-surface2 px-3 text-[.82rem] whitespace-nowrap text-ink" />
         ))}
       </div>
     </div>
@@ -470,10 +470,10 @@ export default function BentoGrid() {
         <BentoHeading label="Tech stack">
           The stack behind everything I ship
         </BentoHeading>
-        <div className="mt-7 flex flex-col gap-6">
-          <TechMarquee items={firstRow} duration="36s" />
-          <TechMarquee items={secondRow} duration="42s" reverse />
-          <TechMarquee items={stack} duration="32s" />
+        <div className="mt-7 h-full justify-around flex flex-col  gap-6">
+          <TechMarquee items={firstRow} duration="96s" />
+          <TechMarquee items={secondRow} duration="92s" reverse />
+          <TechMarquee items={stack} duration="98s" />
         </div>
       </MagicBentoCard>
       <MagicBentoCard className="magic-bento-card--small min-h-[300px] p-[26px]">

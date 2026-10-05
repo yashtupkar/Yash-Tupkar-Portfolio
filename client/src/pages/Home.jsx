@@ -84,8 +84,9 @@ export default function Home() {
           <Work />
 
           <Testimonials />
-          <Explore />
+
           <ContactForm />
+          <Explore />
           <Contact />
           <Footer />
         </PageFrame>

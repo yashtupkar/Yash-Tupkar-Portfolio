@@ -8,93 +8,15 @@ import Footer from "../components/Footer.jsx";
 import GitHubContributions from "../components/GitHubContributions.jsx";
 import Navbar from "../components/Navbar.jsx";
 import ScrollReveal from "../components/ScrollReveal.jsx";
-import { personalInfo, stack } from "../data/portfolioData.js";
+import { personalInfo, stack, experienceItems } from "../data/portfolioData.js";
+import { Icon } from "@iconify/react";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import { SectionTitle } from "../components/Visuals.jsx";
 import PageFrame from "../components/PageFrame.jsx";
+import TechBadge from "@/components/TechBadge.jsx";
 
-const experienceItems = [
-  {
-    period: "Jan 2025 — Present",
-    organization: "Roboto Studio",
-    role: "Frontend Engineer",
-    location: "London Area, United Kingdom",
-    arrangement: "Full-time · Remote",
-    mark: "R",
-    points: [
-      {
-        title: "Architected headless systems",
-        detail:
-          "Designed reusable Sanity and Contentful page-builder blocks and data models. Optimized GROQ queries, improving content delivery speed by 25% across 7+ production sites.",
-      },
-      {
-        title: "AI-native development and AEO",
-        detail:
-          "Accelerated delivery with agentic tools including Claude Code and MCP. Implemented Next.js SSG/ISR with a focus on answer engine optimization and SEO, boosting user engagement by 25%.",
-      },
-      {
-        title: "Scalable infrastructure",
-        detail:
-          "Managed multi-repository environments with Turborepo and TypeScript. Established type-safe standards and CLI automation to reduce production defects by 15%.",
-      },
-      {
-        title: "Accessibility and engineering standards",
-        detail:
-          "Shipped WCAG 2.1 AA interfaces for UK and US clients while maintaining 99% compliance across accessibility reviews.",
-      },
-    ],
-    technologies: [
-      "Next.js",
-      "Sanity CMS",
-      "TypeScript",
-      "Model Context Protocol",
-      "Data Modeling",
-      "Agentic Workflows",
-      "Contentful CMS",
-      "TanStack Query",
-      "Monorepos and Turborepo",
-      "Tailwind CSS",
-      "SSG and ISR",
-      "Answer Engine Optimization",
-      "SEO",
-      "WCAG 2.1",
-      "Agile",
-    ],
-  },
-  {
-    period: "Nov 2024 — Present",
-    organization: "GitHub",
-    role: "Open Source Developer",
-    location: "Self-employed",
-    arrangement: "Remote",
-    mark: "github",
-    points: [
-      {
-        title: "Open-source infrastructure",
-        detail:
-          "Develop and maintain repositories focused on modern web infrastructure and developer productivity, with 70+ stars across flagship projects.",
-      },
-      {
-        title: "Reusable React tooling",
-        detail:
-          "Built UI components and technical documentation for the React ecosystem, improving accessibility and developer experience for downstream users.",
-      },
-      {
-        title: "Engineering with the community",
-        detail:
-          "Collaborate with maintainers on typed APIs, rendering patterns, documentation, and performance-focused architecture.",
-      },
-    ],
-    technologies: [
-      "Open Source",
-      "React",
-      "TypeScript",
-      "Accessibility",
-      "Documentation",
-      "Web Infrastructure",
-    ],
-  },
-];
+
+
 
 function ExperienceTimeline() {
   const timelineRef = useRef(null);
@@ -252,12 +174,12 @@ function ExperienceTimeline() {
                 </ul>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {item.technologies.map((technology) => (
-                    <span
+                    <TechBadge
                       key={technology}
-                      className="rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-[.63rem] uppercase leading-relaxed text-muted"
-                    >
-                      {technology}
-                    </span>
+                      name={technology}
+                      iconClassName="h-4 w-4"
+                      labelClassName="text-[12px]"
+                    />
                   ))}
                 </div>
               </div>
@@ -290,12 +212,11 @@ function StackShowcase() {
                 key={item.name}
                 className="flex min-h-12 items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-sm text-ink"
               >
-                <img
-                  src={item.icon}
-                  alt=""
+                <Icon
+                  icon={item.icon}
                   aria-hidden="true"
-                  loading="lazy"
-                  className="h-4 w-4 shrink-0 object-contain"
+                  color="currentColor"
+                  className="h-5 w-5 shrink-0 object-contain"
                 />
                 <span className="min-w-0 truncate">{item.name}</span>
               </li>

@@ -11,16 +11,23 @@ function ProjectMock({ project }) {
       <div
         className="absolute bottom-0 left-1/2 h-[calc(100%-20px)] w-[min(calc(100%-32px),780px)] -translate-x-1/2 overflow-hidden rounded-t-[14px] border border-b-0 border-white/15 bg-[#0A0A0A] shadow-[0_-20px_60px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-translate-y-[10px]"
       >
-        <img
-          src={project.image}
-          alt={`${project.name} project preview`}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-          loading="lazy"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-white/10"
-        />
+        <div className="flex h-8 items-center gap-2 border-b border-white/10 bg-black/35 px-3 ">
+          <span className="h-2 w-2 rounded-full bg-[#ff5f57]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-[#febc2e]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-[#28c840]" aria-hidden="true" />
+          <span className="ml-2 min-w-0 flex-1 truncate rounded-md border border-white/10 bg-white/[.08] px-2 py-1 font-mono text-[.52rem] text-white/55">
+            {project.slug}.app
+          </span>
+        </div>
+        <div className="relative h-[calc(100%-32px)] overflow-hidden">
+          <img
+            src={project.image}
+            alt={`${project.name} project preview`}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            loading="lazy"
+          />
+      
+        </div>
       </div>
     );
   }
@@ -89,7 +96,8 @@ function GalleryProjectCard({ project, index, activeKey }) {
           <TechBadge
             key={tag}
             name={tag}
-            className="rounded-xl border border-white/10 bg-white/[.035] px-3 py-2 font-mono text-[.62rem] uppercase tracking-[.06em] text-white/75"
+            iconClassName="h-4 w-4"
+            labelClassName="text-[10px]"
           />
         ))}
       </div>
@@ -171,9 +179,9 @@ function ProjectCard({
         ...(compact
           ? {}
           : {
-            top: `calc((100vh - clamp(360px, 48vw, 500px)) / 2 + ${index * 24}px)`,
-            zIndex: index + 1,
-          }),
+              top: `calc((100vh - clamp(360px, 48vw, 500px)) / 2 + ${index * 24}px)`,
+              zIndex: index + 1,
+            }),
         filter: compact || isActive ? "none" : "brightness(.88)",
       }}
     >
@@ -196,15 +204,7 @@ function ProjectCard({
         <h3 className="relative z-[2] max-w-[34ch] pr-12 text-[clamp(1.05rem,1.8vw,1.35rem)] font-normal text-white">
           {project.title}
         </h3>
-        <div className="relative z-[2] mt-3 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <TechBadge
-              key={tag}
-              name={tag}
-              className="rounded-full border border-white/30 bg-white/15 px-[10px] py-[3px] text-[.72rem] text-white"
-            />
-          ))}
-        </div>
+     
         <div className="relative z-[1] mt-[26px] flex-1">
           <ProjectMock project={project} activeKey={activeKey} />
         </div>
@@ -332,9 +332,33 @@ export default function Work({ variant = "showcase" }) {
                       <TechBadge
                         key={tag}
                         name={tag}
-                        className="rounded-full border border-line2 bg-surface2 px-3 py-1.5 font-mono text-[.72rem] uppercase text-muted"
+                        iconClassName="h-4 w-4"
+                        labelClassName="text-[10px]"
                       />
                     ))}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-2 min-[900px]:mt-5">
+                    <Link
+                      to={`/project/${project.slug}`}
+                      className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-page transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+                    >
+                      View more
+                      <ArrowUpRight
+                        size={15}
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </Link>
+                    <a
+                      href="https://github.com/yashtupkar"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-line2 bg-surface2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+                    >
+                      <Github size={15} aria-hidden="true" />
+                      GitHub
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
               </article>

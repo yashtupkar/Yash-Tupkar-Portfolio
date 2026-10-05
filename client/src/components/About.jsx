@@ -38,6 +38,8 @@ export default function About() {
               <a
                 key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={social.label}
                 className="grid h-10 w-10 place-items-center transition-transform hover:-translate-y-0.5"
               >

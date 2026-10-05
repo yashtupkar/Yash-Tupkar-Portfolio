@@ -107,7 +107,7 @@ function ExploreCard({ item }) {
 
 export default function Explore() {
   return (
-    <section id="explore" className="py-[clamp(70px,10vw,130px)]">
+    <section id="explore" className="pb-20">
       <div className="mx-auto w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Explore">
           Find your way{" "}

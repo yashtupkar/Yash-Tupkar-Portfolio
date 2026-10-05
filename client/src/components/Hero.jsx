@@ -227,6 +227,8 @@ export default function Hero() {
             <a
               key={social.label}
               href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={social.label}
               title={social.label}
               className="grid h-9 w-9 place-items-center transition-transform hover:-translate-y-1"
