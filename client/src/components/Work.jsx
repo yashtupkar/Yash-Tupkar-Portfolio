@@ -91,8 +91,8 @@ function GalleryProjectCard({ project, index, activeKey }) {
           </div>
         </Link>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
+      <div className="mt-4 flex  flex-wrap gap-2 overflow-hidden">
+        {project.tags.slice(0, 8).map((tag) => (
           <TechBadge
             key={tag}
             name={tag}
@@ -304,8 +304,7 @@ export default function Work({ variant = "showcase" }) {
                       style={{ backgroundColor: project.color }}
                     />
                     <span>Project {String(index + 1).padStart(2, "0")}</span>
-                    <span className="text-faint">/</span>
-                    <span>{project.tags[0]}</span>
+                   
                   </div>
                   <h3 className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-ink min-[900px]:text-[clamp(2rem,3vw,2.6rem)]">
                     {project.name}
@@ -328,7 +327,7 @@ export default function Work({ variant = "showcase" }) {
                     ))}
                   </ul>
                   <div className="mt-5 flex flex-wrap gap-2 min-[900px]:mt-4">
-                    {project.tags.map((tag) => (
+                    {project.tags.slice(0, 8).map((tag) => (
                       <TechBadge
                         key={tag}
                         name={tag}

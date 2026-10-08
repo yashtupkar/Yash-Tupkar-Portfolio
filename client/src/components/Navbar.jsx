@@ -337,10 +337,11 @@
 // }
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Download, Moon, Sun } from "lucide-react";
+import { Download, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { socialLinks, personalInfo } from "../data/portfolioData.js";
 import { SocialIcon } from "./Visuals.jsx";
+import { isSoundMuted, toggleSoundMute } from "../lib/soundManager.js";
 
 // Primary links shown directly in the pill.
 const primaryLinks = [
@@ -361,11 +362,17 @@ export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false); // mobile panel
   const [highlight, setHighlight] = useState(null); // { x, y, w, h, visible }
   const [animate, setAnimate] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(isSoundMuted);
   const location = useLocation();
   const linksRef = useRef(null);
   const linkRefs = useRef(new Map());
   const measureRef = useRef(() => {});
   const path = location.pathname;
+
+  const handleToggleSound = () => {
+    const isMutedNow = toggleSoundMute();
+    setSoundMuted(isMutedNow);
+  };
 
   function isActive(label) {
     switch (label) {
@@ -622,18 +629,36 @@ export default function Navbar({ theme, onToggleTheme }) {
           </div>
         </nav>
 
-        <button
-          type="button"
-          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-          onClick={() => onToggleTheme()}
-          className={circleBtn}
-        >
-          {theme === "light" ? (
-            <Moon size={18} aria-hidden="true" />
-          ) : (
-            <Sun size={18} aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            aria-label={soundMuted ? "Unmute sound effects" : "Mute sound effects"}
+            title={soundMuted ? "Unmute sound effects" : "Mute sound effects"}
+            onClick={handleToggleSound}
+            data-sound="none"
+            className={circleBtn}
+          >
+            {soundMuted ? (
+              <VolumeX size={18} aria-hidden="true" className="text-muted/60" />
+            ) : (
+              <Volume2 size={18} aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+            onClick={() => onToggleTheme()}
+            data-sound="toggle"
+            className={circleBtn}
+          >
+            {theme === "light" ? (
+              <Moon size={18} aria-hidden="true" />
+            ) : (
+              <Sun size={18} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { personalInfo } from "../data/portfolioData.js";
+import { playSound } from "../lib/soundManager.js";
 
 export default function ContactForm({ id = "contact-form" }) {
   function handleSubmit(event) {
     event.preventDefault();
+    playSound("success");
     const formData = new FormData(event.currentTarget);
     const name = formData.get("name");
     const email = formData.get("email");

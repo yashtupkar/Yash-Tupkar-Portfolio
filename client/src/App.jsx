@@ -1,11 +1,18 @@
+import { useEffect } from "react";
 import Home from "./pages/Home.jsx";
 import AboutPage from "./pages/About.jsx";
 import Projects from "./pages/Projects.jsx";
 import ProjectDetails from "./pages/ProjectDetails.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { setupInteractionSounds } from "./lib/soundManager.js";
 
 export default function App() {
+  useEffect(() => {
+    const cleanup = setupInteractionSounds();
+    return () => cleanup();
+  }, []);
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -18,3 +25,4 @@ export default function App() {
     </Routes>
   );
 }
+
