@@ -10,134 +10,6 @@ import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import { projects } from "../data/portfolioData.js";
 import PageFrame from "../components/PageFrame.jsx";
 
-const caseStudies = {
-  keys: {
-    label: "A study in rhythm",
-    image:
-      "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=2200&q=90",
-    detailImage:
-      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1800&q=90",
-    why: "Typing tests often reduce the experience to a timer and a number. Keythm makes the keyboard itself part of the feedback loop: sound, pace, and accuracy all belong to the same interaction.",
-    how: "Each keystroke is measured as it happens. Audio is prepared once and sliced per key, while the test modes keep the experience useful for a quick warm-up or a longer practice session.",
-    decisions: [
-      [
-        "Audio belongs in the interaction",
-        "Per-key mechanical sounds make each press feel intentional without putting audio work on the critical path.",
-      ],
-      [
-        "Useful feedback, not just a score",
-        "Live WPM and accuracy give immediate context, while the different test modes let people choose how they want to practice.",
-      ],
-      [
-        "Practice should survive the network",
-        "Offline-first storage and an installable PWA keep the core experience close at hand.",
-      ],
-    ],
-    lesson:
-      "A tiny interaction can carry a lot of product character. Making sound, measurement, and responsive input feel like one system was the real design challenge.",
-  },
-  learn: {
-    label: "Learning by building",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2200&q=90",
-    detailImage:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=90",
-    why: "A useful learning platform needs more than a library of lessons. Learnspace is shaped around the complete journey: finding a path, creating an account, and getting access to paid learning content.",
-    how: "The product brings course discovery, authentication, and payment-backed access into one flow. Shared packages keep the frontend and backend-facing pieces aligned as the platform grows.",
-    decisions: [
-      [
-        "One repo, shared foundations",
-        "A Turborepo monorepo keeps related apps and packages together while making shared code explicit.",
-      ],
-      [
-        "Access is part of the product",
-        "Stripe and Prisma support the real account and course-access workflow instead of leaving checkout as a disconnected demo.",
-      ],
-      [
-        "Content needs a clear path",
-        "Guided courses organize learning into a sequence learners can follow and return to.",
-      ],
-    ],
-    lesson:
-      "The important work in a learning product happens between the lesson screens. Account state, payment, and content access need to feel like one dependable experience.",
-  },
-  pitch: {
-    label: "From idea to signal",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2200&q=90",
-    detailImage:
-      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=90",
-    why: "Early founders need useful feedback before a pitch reaches an investor. Pitchly gives them a place to share an idea, get a first pass of AI-assisted guidance, and make that idea discoverable.",
-    how: "A founder submits a structured pitch, receives generated feedback, and can present the startup to an investor-facing discovery experience. The product connects each step instead of treating evaluation and discovery as separate tools.",
-    decisions: [
-      [
-        "Start with a guided submission",
-        "A clear pitch flow helps founders communicate the idea before asking the model to evaluate it.",
-      ],
-      [
-        "AI should move the work forward",
-        "Feedback is positioned as a practical next step for refining a pitch, not a replacement for founder judgment.",
-      ],
-      [
-        "Discovery needs durable data",
-        "Postgres provides a structured foundation for the startup information investors browse.",
-      ],
-    ],
-    lesson:
-      "AI features work best when they have a specific job in a larger user journey. The value is not the generated response by itself; it is what a founder can do next.",
-  },
-  wallet: {
-    label: "Clarity for everyday money",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2200&q=90",
-    detailImage:
-      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1800&q=90",
-    why: "Money can be spread across wallets and services, making a person's overall picture hard to read. Pocket brings balances and spending into one mobile-first place.",
-    how: "A consolidated wallet view gives balances a clear home, with income and expenses surfaced as a quick read on financial activity. The interface is designed around small-screen interactions first.",
-    decisions: [
-      [
-        "Put the overview first",
-        "A combined balance gives the experience an immediate point of orientation before the user explores individual wallets.",
-      ],
-      [
-        "Make trends legible",
-        "Income and expense summaries help turn raw transactions into a more useful snapshot.",
-      ],
-      [
-        "Design for the hand",
-        "React Native and Expo support a mobile-first experience built for frequent, short check-ins.",
-      ],
-    ],
-    lesson:
-      "Financial interfaces earn trust through calm hierarchy. The most useful information should be easy to scan without making every number compete for attention.",
-  },
-  saas: {
-    label: "A canvas for creative work",
-    image:
-      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=2200&q=90",
-    detailImage:
-      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1800&q=90",
-    why: "New tools are easy to ignore when their value is hard to understand. Canvas AI uses a focused landing experience to make the product's promise clear and give curious visitors a direct next step.",
-    how: "The page moves from a concise product message into a straightforward signup path. Motion adds texture to the experience while keeping the core message and call to action in focus.",
-    decisions: [
-      [
-        "Lead with the product value",
-        "A clear opening message helps visitors understand the offer before they meet supporting details.",
-      ],
-      [
-        "Keep the next step visible",
-        "The signup path stays direct so the story has somewhere useful to lead.",
-      ],
-      [
-        "Use motion with purpose",
-        "Framer Motion and GSAP bring energy to the page without asking animation to carry the whole experience.",
-      ],
-    ],
-    lesson:
-      "For a product landing page, every visual moment has to earn its place. A strong impression matters, but clarity is what turns attention into intent.",
-  },
-};
-
 function SectionHeading({ number, label, title }) {
   return (
     <header className="border-b border-line pb-5 min-[860px]:border-b-0 min-[860px]:pb-0">
@@ -167,7 +39,7 @@ function ProjectDetails() {
   const [theme, setTheme] = usePortfolioTheme();
   const [copied, setCopied] = useState(false);
   const project = projects.find((item) => item.slug === projectSlug);
-  const story = project ? caseStudies[project.type] : null;
+  const story = project ? project.caseStudy : null;
   const projectIndex = project ? projects.indexOf(project) : -1;
   const nextProject = projects[(projectIndex + 1) % projects.length];
 
@@ -201,8 +73,9 @@ function ProjectDetails() {
         }
         activeSection="work"
       />
+       <PageFrame>
       <main className="relative z-10 pb-10 pt-24 sm:pt-28">
-        <PageFrame>
+       
 
           <header className="border-b border-line px-6 pb-10 pt-4 sm:px-10 sm:pb-14 min-[1000px]:px-12">
             <nav
@@ -460,15 +333,17 @@ function ProjectDetails() {
               <ArrowLeft size={15} /> Back to all projects
             </Link>
           </section>
-        </PageFrame>
+        
         <div
           id="contact"
           className="mx-auto w-[min(100%-24px,1320px)] sm:w-[min(100%-48px,1320px)]"
         >
           <Contact />
         </div>
-      </main>
-      <Footer />
+        </main>
+     
+        <Footer />
+      </PageFrame>
     </div>
   );
 }

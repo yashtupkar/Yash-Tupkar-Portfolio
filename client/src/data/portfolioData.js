@@ -389,6 +389,10 @@ export const stack = [
   { name: "JavaScript", icon: "logos:javascript" },
   { name: "HTML5", icon: "material-icon-theme:html" },
   { name: "CSS", icon: "devicon:css" },
+  { name: "Redux", icon: "skill-icons:redux" },
+  { name: "TensorFlow", icon: "devicon:tensorflow" },
+
+  { name: "Leaflet Map", icon: "thesvg-color:leaflet" },
   { name: "Tailwind", icon: "logos:tailwindcss-icon" },
   { name: "Shadcn UI", icon: "simple-icons:shadcnui" },
   { name: "React Native", icon: "logos:react" },
@@ -398,6 +402,7 @@ export const stack = [
   { name: "Redis", icon: "logos:redis" },
   { name: "MongoDB", icon: "logos:mongodb-icon" },
   { name: "PostgreSQL", icon: "devicon:postgresql" },
+  { name: "Pgvector", icon: "devicon:postgresql" },
   { name: "Prisma", icon: "logos:prisma" },
   { name: "Drizzle ORM", icon: "logos:drizzle-icon" },
   { name: "Supabase", icon: "logos:supabase-icon" },
@@ -438,100 +443,395 @@ export const tools = [
 
 export const projects = [
   {
-    name: "Keythm",
-    slug: "keythm",
+    name: "Callify",
+    slug: "callify",
     image:
-      "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=1600&q=85",
     title:
-      "Keychron meets typing test — every key has its own sound, every stat tracked",
+      "Real-time AI voice service integrated with WhatsApp and telecommunications",
     description:
-      "A typing test where every key has its own sound, with per-key mechanical audio, multiple test modes, and detailed performance tracking.",
+      "A complete real-time voice and communication platform, leveraging AI models for natural conversation via WhatsApp, telephony, and web interfaces.",
     highlights: [
-      "Per-key mechanical audio decoded once and sliced per keystroke",
-      "Timed, word-count, quotes, and zen modes with live WPM and accuracy",
-      "Bot-pattern detection, offline-first storage, and installable PWA",
+      "Low-latency real-time voice processing using Deepgram and ElevenLabs",
+      "Automated conversational agents connected via WhatsApp and Telnyx",
+      "Full-stack robust architecture with React, Node.js, and Postgres via Prisma",
     ],
-    tags: ["React", "JavaScript", "Tailwind", "Node.js", "Express.js","Redis","pnpm", "Web Audio"],
+    tags: ["React", "JavaScript", "HTML5", "CSS", "Tailwind", "Shadcn UI", "Node.js", "Express.js", "Redis", "PostgreSQL", "Prisma", "Vite", "OpenRouter", "Deepgram", "ElevenLabs", "Fish Audio"],
     color: "#FB64B6",
     shade: "#A82466",
-    type: "keys",
+    type: "voice",
+    caseStudy: {
+      label: "AI-driven communication",
+      image: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=2200&q=90",
+      detailImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=90",
+      why: "Traditional voice and text bots are rigid and unnatural. Callify brings real-time, low-latency conversational AI to the channels where users already are, like WhatsApp and phone calls.",
+      how: "By orchestrating multiple AI services—OpenAI for reasoning, Deepgram for transcription, and ElevenLabs for voice—Callify creates a fluid interaction loop. The backend manages WebSockets and telephony integrations to ensure minimal latency.",
+      decisions: [
+        [
+          "Bring AI to the user's channel",
+          "Integrating with WhatsApp and telephony means users don't need a new app to interact.",
+        ],
+        [
+          "Optimize for low latency",
+          "Connecting ASR (Deepgram) and TTS (ElevenLabs) in a tight streaming loop ensures the conversation feels natural and responsive.",
+        ],
+        [
+          "Durable data architecture",
+          "Using PostgreSQL with Prisma guarantees that conversation history and user settings are reliably stored and easily queried.",
+        ],
+      ],
+      lesson: "Real-time AI is an orchestration challenge as much as a machine learning one. Minimizing latency across multiple external APIs is the key to a convincing conversational experience.",
+    },
   },
   {
-    name: "Learnspace",
-    slug: "learnspace",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85",
-    title:
-      "A monorepo-powered learning platform with real payments, real auth, and real content delivery",
-    description:
-      "A learning platform built around guided courses, secure accounts, and a production-ready content and payment workflow.",
-    highlights: [
-      "Shared packages organized in a Turborepo monorepo",
-      "Course access connected to real payment and authentication flows",
-      "Structured content delivery for guided learning paths",
-    ],
-    tags: ["Turborepo", "Stripe", "Prisma"],
-    color: "#1447E6",
-    shade: "#0E7490",
-    type: "learn",
-  },
-  {
-    name: "Pitchly",
-    slug: "pitchly",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=85",
-    title:
-      "Where founders pitch ideas, get instant AI feedback, and get discovered by investors",
-    description:
-      "A founder-focused platform for sharing startup ideas, receiving AI-assisted feedback, and getting in front of investors.",
-    highlights: [
-      "Guided startup pitch submission",
-      "AI-generated feedback to help founders refine their ideas",
-      "Investor discovery backed by a PostgreSQL data layer",
-    ],
-    tags: ["Next.js", "OpenAI", "Postgres"],
-    color: "#46ECD5",
+  "name": "Sequential AI",
+  "slug": "sequential-ai",
+  "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85",
+  "title": "Parallel web-research API platform built for AI agents",
+  "description": "Fan a single research query out across a pool of parallel workers—each independently searching and extracting content—then synthesize everything into a single cited answer.",
+  "highlights": [
+    "Task API for high-throughput, fan-out search and content extraction across parallel workers",
+    "Monitor API providing a real-time trace of every task step via Server-Sent Events (SSE)",
+    "Robust Monorepo setup including an Express API, a React dashboard, and a published SDK"
+  ],
+  "tags": [
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Pgvector",
+    "Redis",
+    "BullMQ",
+    "React",
+    "Tailwind",
+    "Shadcn UI",
+    "Clerk",
+    "Playwright",
+    "OpenAI",
+    "Turborepo"
+  ],
+  color: "#46ECD5",
     shade: "#0F766E",
-    type: "pitch",
-  },
-  {
-    name: "Pocket",
-    slug: "pocket",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85",
-    title:
-      "An intuitive mobile companion for organizing your digital wallets and analyzing your financial health",
-    description:
-      "A mobile finance companion that brings wallet balances, spending, and financial trends into one clear view.",
-    highlights: [
-      "A consolidated view of digital wallets and balances",
-      "At-a-glance income and expense breakdowns",
-      "Mobile-first interaction patterns built with React Native and Expo",
+  "type": "infrastructure",
+  "caseStudy": {
+    "label": "Solving the sequential bottleneck",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=90",
+    "detailImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=90",
+    "why": "Current AI agents research the web one URL at a time, resulting in high latency, coverage gaps (like JS-rendered SPAs), and opaque operations. Sequential AI overcomes this bottleneck by parallelizing the research process.",
+    "how": "Using a Node.js/Express server backed by BullMQ and Redis, Sequential fans out search (Serper API) and scrape (Playwright) jobs to a worker pool. An LLM synthesizes the gathered data into a single cited response, while users track the progress live over an SSE stream.",
+    "decisions": [
+      [
+        "Unified database approach",
+        "Utilizing PostgreSQL with the pgvector extension allowed for storing both relational data and vector embeddings in one place, avoiding the complexity of managing a separate vector database."
+      ],
+      [
+        "Dual authentication architecture",
+        "Implemented Clerk for robust dashboard user sessions, while building a custom, Postgres-backed API key system for SDK and agent access, keeping platform usage secure and measurable."
+      ],
+      [
+        "Monorepo orchestration",
+        "Leveraging pnpm workspaces and Turborepo enabled seamless type sharing between the API and the published SDK, allowing for parallel builds and a streamlined developer experience."
+      ]
     ],
-    tags: ["React Native", "Expo", "Charts"],
-    color: "#FFBB3D",
-    shade: "#C2410C",
-    type: "wallet",
+    "lesson": "Managing massive parallel fan-out tasks across distributed workers requires highly reliable queueing (BullMQ) and clean separation of concerns, ensuring high throughput without compromising real-time observability for the end user."
+  }
   },
-  {
-    name: "Canvas AI",
-    slug: "canvas-ai",
-    image:
-      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=85",
-    title:
-      "A sleek AI SaaS landing page with a user-friendly design that enhances engagement",
-    description:
-      "A focused landing experience for an AI product, designed to make the product's value clear and help visitors get started.",
-    highlights: [
-      "Clear product messaging and a direct signup path",
-      "Motion-led details that support, rather than distract from, the content",
-      "Responsive presentation for desktop and mobile screens",
-    ],
-    tags: ["Next.js", "Framer Motion", "GSAP"],
-    color: "#FDA5D5",
+{
+  "name": "Devplex AI",
+  "slug": "devplex-ai",
+  "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85",
+  "title": "AI-powered full-stack application and website generator platform",
+  "description": "An intelligent MVP generator platform that builds production-ready full-stack applications and websites in under 60 seconds using streaming LLMs, live in-browser WebContainer previews, and real-time Monaco editor orchestration.",
+  "highlights": [
+    "Instant full-stack app generation streaming from Claude 3.7 Sonnet & Gemini Pro via OpenRouter",
+    "In-browser live preview execution using WebContainers, Sandpack, and Xterm terminal integration",
+    "Complete authentication suite with Google/GitHub OAuth, token-based usage metering, and Cloudinary storage"
+  ],
+  "tags": [
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Vite",
+    "Tailwind",
+    "Redux",
+    "WebContainers",
+    "Monaco Editor",
+    "OpenRouter",
+    "Google AI",
+    "Puppeteer",
+    "Firecrawl",
+    "JWT",
+    "OAuth",
+    "Cloudinary",
+    "Redis"
+  ],
+  color: "#FDA5D5",
     shade: "#BE185D",
-    type: "saas",
+  "type": "ai-platform",
+  "caseStudy": {
+    "label": "Instant MVP generation at scale",
+    "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2200&q=90",
+    "detailImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1800&q=90",
+    "why": "Building custom full-stack web applications from scratch is a time-consuming process for developers and startup teams. Devplex AI collapses the prompt-to-production lifecycle into under 60 seconds by generating frontend code, API endpoints, database schemas, and running them live in the browser.",
+    "how": "Devplex AI utilizes a modern MERN architecture integrated with OpenRouter for multi-model AI inference. The React frontend combines WebContainers, Sandpack, and Monaco Editor for real-time live preview and editing. The Express/MongoDB backend handles prompt processing, web scraping website cloning, user token accounting, and multi-gateway payments.",
+    "decisions": [
+      [
+        "In-Browser Live Execution with WebContainers & Monaco",
+        "Integrated WebContainers (@webcontainer/api) alongside Monaco Editor to allow users to run Node.js code and preview web applications live in the browser with no local setup required."
+      ],
+      [
+        "Multi-Model Streaming Architecture",
+        "Utilized OpenRouter to dynamically route code generation prompts across Claude 3.7 Sonnet and Gemini Pro, streaming responses to the frontend for low-latency feedback."
+      ],
+      [
+        "Token Metering & Multi-Gateway Auth",
+        "Built custom token metering in MongoDB backed by Redis rate-limiting, supporting dual Google/GitHub OAuth and multi-gateway billing (PhonePe, Razorpay, Stripe)."
+      ]
+    ],
+    "lesson": "Orchestrating live code generation alongside in-browser runtime execution requires real-time streaming state management and robust sandboxing to deliver a seamless, zero-config IDE experience."
+  }
+},
+ {
+  "name": "PlaceMate AI",
+  "slug": "placemate-ai",
+  "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85",
+  "title": "Your ultimate AI companion for interview preparation and assessment",
+  "description": "An AI-powered interview preparation platform offering realistic voice interviews, ATS resume parsing, collaborative group discussions, and live AI proctoring.",
+  "highlights": [
+    "Realistic voice and video interviews powered by Vapi and OpenAI",
+    "Live client-side proctoring using TensorFlow.js and MediaPipe for face/object detection",
+    "Comprehensive prep suite: ATS scoring, Monaco-powered coding challenges, and group discussions"
+  ],
+  "tags": [
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Vite",
+    "Tailwind",
+    "Redux",
+    "WebSockets",
+    "OpenRouter",
+    "TensorFlow",
+    "Deepgram",
+    "ElevenLabs",
+    "Fish Audio",
+    "Clerk",
+  ],
+  "color": "#4F46E5",
+  "shade": "#3730A3",
+  "type": "education",
+  "caseStudy": {
+    "label": "Mastering the interview",
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2200&q=90",
+    "detailImage": "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1800&q=90",
+    "why": "Preparing for interviews often lacks realistic feedback and environment simulation. PlaceMate AI bridges this gap by providing an immersive, AI-driven environment that evaluates both technical skills and behavioral responses.",
+    "how": "Using a robust Node.js backend integrated with OpenAI for conversational intelligence, and a React frontend utilizing TensorFlow.js for live proctoring, it delivers real-time, actionable feedback across multiple interview formats.",
+    "decisions": [
+      [
+        "Real-time voice interactions",
+        "Integrating Vapi.ai and WebSockets ensures latency-free, human-like voice conversations, making practice sessions feel like actual interviews."
+      ],
+      [
+        "Comprehensive candidate evaluation",
+        "Incorporating ATS resume parsing and live coding editors alongside standard Q&A gives a holistic view of a candidate's readiness."
+      ],
+      [
+        "Ensuring integrity with AI proctoring",
+        "Utilizing client-side ML models allows for privacy-preserving, real-time proctoring to simulate strict assessment conditions and detect behavioral flags."
+      ]
+    ],
+    "lesson": "Combining multiple AI modalities (voice, vision, text) into a seamless user experience requires careful orchestration of real-time socket events and robust state management to maintain the illusion of a live interviewer."
+  }
+},
+
+{
+  "name": "EVSync",
+  "slug": "evsync",
+  "image": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=85",
+  "title": "EV Charging Station Locator & Slot Booking System",
+  "description": "A comprehensive mobility application to locate nearby EV charging stations, check real-time availability, book charging slots, and plan trips with optimal charging stops.",
+  "highlights": [
+    "Interactive map integration for station discovery and trip route planning",
+    "Slot booking backend engine to reserve time slots and prevent double-booking",
+    "Real-time charger status updates (Available/In-use/Offline) via WebSockets"
+  ],
+  "tags": [
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "React",
+    "Vite",
+    "Tailwind",
+    "WebSockets",
+    "Leaflet Map",
+    "JWT",
+    "Google OAuth",
+    "Cloudinary"
+  ],
+  "color": "#10B981",
+  "shade": "#064E3B",
+  "type": "application",
+  "caseStudy": {
+    "label": "Streamlining EV charging infrastructure",
+    "image": "https://images.unsplash.com/photo-1620804473855-4672e399583b?auto=format&fit=crop&w=2200&q=90",
+    "detailImage": "https://images.unsplash.com/photo-1560790671-b76ca4de55ef?auto=format&fit=crop&w=1800&q=90",
+    "why": "EV owners frequently experience 'range anxiety' and unpredictable waiting times at charging stations. A unified platform is necessary to discover stations, verify real-time availability, and secure charging slots in advance to optimize the travel experience.",
+    "how": "EVSync leverages a modern MERN stack architecture with React and Vite on the frontend, and Node.js with Express on the backend. It integrates Leaflet for interactive mapping and trip routing, and uses Socket.io for pushing real-time hardware status updates to users.",
+    "decisions": [
+      [
+        "Real-time status tracking",
+        "Implemented WebSockets (Socket.io) to instantly push live charger status updates to the client without requiring page reloads, simulating real-world IoT hardware integration."
+      ],
+      [
+        "Interactive mapping",
+        "Chose Leaflet and React-Leaflet for a highly responsive, customizable map interface to handle station discovery and complex trip planning."
+      ],
+      [
+        "Flexible authentication",
+        "Utilized a combination of JWT-based secure login and Google OAuth to provide robust role-based access control (Admin vs. User) while maintaining user convenience."
+      ]
+    ],
+    "lesson": "Building a reliable smart mobility assistant requires tight synergy between real-time data streaming, intuitive mapping interfaces, and secure booking engines to effectively alleviate user range anxiety."
+  }
   },
+{
+  "name": "Learnexa",
+  "slug": "learnexa",
+  "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85",
+  "title": "AI-Powered Quiz & Learning Platform",
+  "description": "An intelligent learning management platform that dynamically generates quizzes from PDF documents using AI, supports interactive coding challenges, and tracks user progress.",
+  "highlights": [
+    "Automated quiz generation from uploaded PDF documents using OCR and AI",
+    "Integrated code editor for programming-based assessments",
+    "Comprehensive user authentication and dashboard with progress tracking"
+  ],
+  "tags": [
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Redis",
+    "React",
+    "Vite",
+    "Tailwind",
+    "Redux ",
+    "OpenRouter",
+    "Framer Motion",
+    "JWT",
+    "Google OAuth",
+    "Cloudinary"
+  ],
+   color: "#FFBB3D",
+    shade: "#C2410C",
+  "type": "application",
+  "caseStudy": {
+    "label": "Revolutionizing learning with AI",
+    "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2200&q=90",
+    "detailImage": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=90",
+    "why": "Creating effective assessments from study materials is often a time-consuming manual process for educators and students. A platform that can automatically analyze content and generate relevant questions accelerates learning and improves retention.",
+    "how": "Learnexa utilizes a MERN stack architecture, employing React and Vite on the frontend alongside Framer Motion for a fluid UI. The backend integrates advanced document parsing tools (PDF-parse, Tesseract OCR) to extract text, which is then processed to dynamically generate interactive quizzes and coding challenges via the Monaco Editor.",
+    "decisions": [
+      [
+        "AI Document Parsing",
+        "Implemented a robust backend pipeline using multer for uploads and OCR tools to extract and process text from PDFs, enabling automated quiz generation."
+      ],
+      [
+        "Interactive Code Assessments",
+        "Integrated the Monaco Editor within the React frontend to support syntax-highlighted coding challenges, offering a realistic environment for programming tests."
+      ],
+      [
+        "Seamless State Management",
+        "Utilized Redux Toolkit for efficient global state management to handle complex user sessions, quiz progress, and real-time feedback across the application."
+      ]
+    ],
+    "lesson": "Combining document analysis with interactive assessment tools requires careful orchestration of backend file processing and highly responsive frontend components to deliver a frictionless learning experience."
+  }
+  },
+
+  
+
+  // {
+  //   name: "Pocket",
+  //   slug: "pocket",
+  //   image:
+  //     "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85",
+  //   title:
+  //     "An intuitive mobile companion for organizing your digital wallets and analyzing your financial health",
+  //   description:
+  //     "A mobile finance companion that brings wallet balances, spending, and financial trends into one clear view.",
+  //   highlights: [
+  //     "A consolidated view of digital wallets and balances",
+  //     "At-a-glance income and expense breakdowns",
+  //     "Mobile-first interaction patterns built with React Native and Expo",
+  //   ],
+  //   tags: ["React Native", "Expo", "Charts"],
+  //   color: "#FFBB3D",
+  //   shade: "#C2410C",
+  //   type: "wallet",
+  //   caseStudy: {
+  //     label: "Clarity for everyday money",
+  //     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2200&q=90",
+  //     detailImage: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1800&q=90",
+  //     why: "Money can be spread across wallets and services, making a person's overall picture hard to read. Pocket brings balances and spending into one mobile-first place.",
+  //     how: "A consolidated wallet view gives balances a clear home, with income and expenses surfaced as a quick read on financial activity. The interface is designed around small-screen interactions first.",
+  //     decisions: [
+  //       [
+  //         "Put the overview first",
+  //         "A combined balance gives the experience an immediate point of orientation before the user explores individual wallets.",
+  //       ],
+  //       [
+  //         "Make trends legible",
+  //         "Income and expense summaries help turn raw transactions into a more useful snapshot.",
+  //       ],
+  //       [
+  //         "Design for the hand",
+  //         "React Native and Expo support a mobile-first experience built for frequent, short check-ins.",
+  //       ],
+  //     ],
+  //     lesson: "Financial interfaces earn trust through calm hierarchy. The most useful information should be easy to scan without making every number compete for attention.",
+  //   },
+  // },
+  // {
+  //   name: "Canvas AI",
+  //   slug: "canvas-ai",
+  //   image:
+  //     "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=85",
+  //   title:
+  //     "A sleek AI SaaS landing page with a user-friendly design that enhances engagement",
+  //   description:
+  //     "A focused landing experience for an AI product, designed to make the product's value clear and help visitors get started.",
+  //   highlights: [
+  //     "Clear product messaging and a direct signup path",
+  //     "Motion-led details that support, rather than distract from, the content",
+  //     "Responsive presentation for desktop and mobile screens",
+  //   ],
+  //   tags: ["Next.js", "Framer Motion", "GSAP"],
+  //   color: "#FDA5D5",
+  //   shade: "#BE185D",
+  //   type: "saas",
+  //   caseStudy: {
+  //     label: "A canvas for creative work",
+  //     image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=2200&q=90",
+  //     detailImage: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1800&q=90",
+  //     why: "New tools are easy to ignore when their value is hard to understand. Canvas AI uses a focused landing experience to make the product's promise clear and give curious visitors a direct next step.",
+  //     how: "The page moves from a concise product message into a straightforward signup path. Motion adds texture to the experience while keeping the core message and call to action in focus.",
+  //     decisions: [
+  //       [
+  //         "Lead with the product value",
+  //         "A clear opening message helps visitors understand the offer before they meet supporting details.",
+  //       ],
+  //       [
+  //         "Keep the next step visible",
+  //         "The signup path stays direct so the story has somewhere useful to lead.",
+  //       ],
+  //       [
+  //         "Use motion with purpose",
+  //         "Framer Motion and GSAP bring energy to the page without asking animation to carry the whole experience.",
+  //       ],
+  //     ],
+  //     lesson: "For a product landing page, every visual moment has to earn its place. A strong impression matters, but clarity is what turns attention into intent.",
+  //   },
+  // },
 ];
 
 export const posts = [
