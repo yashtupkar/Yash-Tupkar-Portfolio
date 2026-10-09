@@ -248,7 +248,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             
 
               {/* Mobile Volume and Theme Toggle */}
-              <div className="mt-1 hidden flex items-center justify-around rounded-2xl ">
+              <div className="mt-1 flex items-center justify-around rounded-2xl ">
                 <button
                   type="button"
                   aria-label={soundMuted ? "Unmute sound effects" : "Mute sound effects"}
