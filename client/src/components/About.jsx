@@ -14,11 +14,11 @@ export default function About() {
     >
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_45%,rgba(70,236,213,.08),transparent_46%)]" />
       <div className="mx-auto grid w-[min(100%-40px,1180px)] items-center gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(380px,.95fr)] min-[900px]:gap-14">
-        <ScrollReveal direction="right-to-left" className="max-w-[620px] max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
+        <ScrollReveal direction="right-to-left" className="order-2 min-[900px]:order-1 max-w-[620px] max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
           <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
             More about me
           </span>
-          <h2 className="mb-6 mt-5 font-serif max-w-[19ch] text-5xl font-normal leading-[.98] sm:text-6xl lg:text-7xl">
+          <h2 className="mb-6 mt-5 font-serif max-w-[19ch] text-[clamp(2rem,5vw,4rem)] font-normal leading-[1.05]">
             <span className="block">I’m {firstName}, a</span>
             <span className="bg-accent bg-clip-text font-serif italic text-transparent">
               FullStack Developer
@@ -47,8 +47,8 @@ export default function About() {
             </a>
           </div>
         </ScrollReveal>
-        <div className="relative grid min-h-[460px] place-items-center sm:min-h-[420px]">
-          <div className="relative w-full max-w-[460px] px-4 sm:px-0">
+        <div className="relative order-1 mx-auto flex w-full max-w-[400px] justify-center sm:max-w-[460px] min-[900px]:order-2 min-[900px]:max-w-none">
+          <div className="relative w-full px-8 sm:px-0">
            
             <div className="hidden min-[900px]:block">
               <DecayCard image={personalInfo.profileImage} width={460} height={550} />
