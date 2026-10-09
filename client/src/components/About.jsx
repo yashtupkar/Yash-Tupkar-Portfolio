@@ -14,7 +14,7 @@ export default function About() {
     >
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_45%,rgba(70,236,213,.08),transparent_46%)]" />
       <div className="mx-auto grid w-[min(100%-40px,1180px)] items-center gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(380px,.95fr)] min-[900px]:gap-14">
-        <ScrollReveal className="max-w-[620px] max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
+        <ScrollReveal direction="right-to-left" className="max-w-[620px] max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
           <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
             More about me
           </span>

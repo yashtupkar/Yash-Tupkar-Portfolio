@@ -1,6 +1,8 @@
 import { useId } from "react";
 import { Icon } from "@iconify/react";
 import { ArrowRight } from "lucide-react";
+import ScrollReveal from "./ScrollReveal.jsx";
+import WordReveal from "./WordReveal.jsx";
 
 const brandIcons = {
   github: "simple-icons:github",
@@ -31,9 +33,9 @@ export function SectionTitle({ eyebrow, children, className = "" }) {
       <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
         {eyebrow}
       </span>
-      <h2 className="mt-[14px] font-serif text-[clamp(2.4rem,6vw,4.2rem)] font-normal leading-[1.05]">
+      <WordReveal as="h2" className="mt-[14px] font-serif text-[clamp(2.4rem,6vw,4.2rem)] font-normal leading-[1.05]">
         {children}
-      </h2>
+      </WordReveal>
     </header>
   );
 }

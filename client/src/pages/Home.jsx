@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar.jsx";
 import Hero from "../components/Hero.jsx";
 import Work from "../components/Work.jsx";
-import Blog from "../components/Blog.jsx";
+
 import About from "../components/About.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import Explore from "../components/Explore.jsx";

@@ -1,52 +1,28 @@
-import { footerGroups, personalInfo } from "../data/portfolioData.js";
-import { BrandMark } from "./Visuals.jsx";
-import SocialIcons from "./SocialIcons.jsx";
+import { personalInfo } from "../data/portfolioData.js";
 
 export default function Footer() {
+  const firstName = personalInfo.name.split(" ")[0].toUpperCase();
+
   return (
-    <footer className="mt-[70px] border-t border-line py-[60px] pb-10">
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <div className="grid grid-cols-2 gap-[30px] min-[761px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="col-span-2 flex max-w-[320px] flex-col gap-[14px] min-[761px]:col-span-1">
-            <BrandMark className="h-10 w-10" />
-            <p className="text-[.9rem] text-muted">{personalInfo.summary}</p>
-            <SocialIcons className="mt-2 justify-start" />
-          </div>
-          {footerGroups.map((group) => (
-            <div key={group.heading}>
-              <h2 className="mb-[14px] font-mono text-[.7rem] font-normal uppercase tracking-[.16em] text-faint">
-                {group.heading}
-              </h2>
-              <ul className="m-0 flex list-none flex-col gap-[9px] p-0">
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-[.92rem] text-muted transition-colors hover:text-ink"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="mt-[46px] flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-[.8rem] text-faint">
-          <span>© 2026 Yash Tupkar. All rights reserved.</span>
-          <nav aria-label="Legal" className="flex gap-4">
-            <a href="#" className="hover:text-ink">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-ink">
-              Terms of Use
-            </a>
-            <a href="#" className="hover:text-ink">
-              Sitemap
-            </a>
-          </nav>
+    <footer className="relative mt-[70px] border-t border-line flex flex-col justify-between overflow-hidden">
+      <div className="mx-auto flex w-[min(100%-40px,1180px)] flex-col gap-6 px-4 pt-8 pb-8  min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-between relative z-10">
+        <p className="text-[.95rem] text-muted">
+          Design & Developed by <b className="font-semibold text-ink">yashtupkar</b>
+        </p>
+        <div className="flex flex-wrap items-center gap-5 text-[.95rem] text-muted min-[761px]:gap-7">
+          <a href="https://github.com/yashtupkar" className="transition-colors hover:text-ink">GitHub</a>
+          <a href="https://linkedin.com/in/yashtupkar" className="transition-colors hover:text-ink">LinkedIn</a>
+          <a href={`mailto:${personalInfo.email}`} className="transition-colors hover:text-ink">Email</a>
+          <a href="/privacy" className="transition-colors hover:text-ink">Privacy Policy</a>
+          <a href="/terms" className="transition-colors hover:text-ink">Terms of Service</a>
+          <span>© 2026. All rights reserved.</span>
         </div>
       </div>
+      {/* <div className="pointer-events-none w-full text-center z-0 opacity-[0.08] select-none translate-y-[20%]">
+        <h1 className="text-[20vw] font-black leading-[0.75] tracking-tighter text-ink">
+          {firstName}
+        </h1>
+      </div> */}
     </footer>
   );
 }

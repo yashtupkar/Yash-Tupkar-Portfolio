@@ -445,6 +445,10 @@ export const projects = [
   {
     name: "Callify",
     slug: "callify",
+    year:"2026",
+    liveLink: "",
+    status:"in-progress",
+    githubLink: "https://github.com/yashtupkar/Callify.git",
     image:
       "/assets/projects/callify-img.png",
     title:
@@ -469,8 +473,8 @@ export const projects = [
   ],
     caseStudy: {
       label: "AI-driven communication",
-      image: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=2200&q=90",
-      detailImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=90",
+      image: "/assets/projects/callify-img.png",
+      detailImage: "/assets/projects/callify-img1.png",
       why: "Traditional voice and text bots are rigid and unnatural. Callify brings real-time, low-latency conversational AI to the channels where users already are, like WhatsApp and phone calls.",
       how: "By orchestrating multiple AI services—OpenAI for reasoning, Deepgram for transcription, and ElevenLabs for voice—Callify creates a fluid interaction loop. The backend manages WebSockets and telephony integrations to ensure minimal latency.",
       decisions: [
@@ -491,7 +495,11 @@ export const projects = [
     },
   },
   {
-  "name": "Sequential AI",
+    "name": "Sequential AI",
+    liveLink: "",
+    status:"in-progress",
+    githubLink: "https://github.com/sequential-ai/sequential.git",
+    year:"2026",
   "slug": "sequential-ai",
   "image": "/assets/projects/sequential-img.png",
   "title": "Parallel web-research API platform built for AI agents",
@@ -528,8 +536,8 @@ export const projects = [
   "type": "infrastructure",
   "caseStudy": {
     "label": "Solving the sequential bottleneck",
-    "image": "/assets/projects/sequential-img2.png",
-    "detailImage": "/assets/projects/sequential-img3.png",
+    "image": "/assets/projects/sequential.png",
+    "detailImage": "/assets/projects/sequential-img1.png",
     "why": "Current AI agents research the web one URL at a time, resulting in high latency, coverage gaps (like JS-rendered SPAs), and opaque operations. Sequential AI overcomes this bottleneck by parallelizing the research process.",
     "how": "Using a Node.js/Express server backed by BullMQ and Redis, Sequential fans out search (Serper API) and scrape (Playwright) jobs to a worker pool. An LLM synthesizes the gathered data into a single cited response, while users track the progress live over an SSE stream.",
     "decisions": [
@@ -552,6 +560,11 @@ export const projects = [
 {
   "name": "Devplex AI",
   "slug": "devplex-ai",
+  "year":"2025",
+    liveLink: "",
+    status:"completed",
+    githubLink: "https://github.com/devplex-ai/Devplex-AI.git",
+
   "image": "/assets/projects/devplex-img.png",
   "title": "AI-powered full-stack application and website generator platform",
   "description": "An intelligent MVP generator platform that builds production-ready full-stack applications and websites in under 60 seconds using streaming LLMs, live in-browser WebContainer previews, and real-time Monaco editor orchestration.",
@@ -590,8 +603,8 @@ export const projects = [
   "type": "ai-platform",
   "caseStudy": {
     "label": "Instant MVP generation at scale",
-    "image": "/assets/projects/devplex-img2.png",
-    "detailImage": "/assets/projects/devplex-img3.png",
+    "image": "/assets/projects/devplex-img.png",
+    "detailImage": "/assets/projects/devplex-img2.png",
     "why": "Building custom full-stack web applications from scratch is a time-consuming process for developers and startup teams. Devplex AI collapses the prompt-to-production lifecycle into under 60 seconds by generating frontend code, API endpoints, database schemas, and running them live in the browser.",
     "how": "Devplex AI utilizes a modern MERN architecture integrated with OpenRouter for multi-model AI inference. The React frontend combines WebContainers, Sandpack, and Monaco Editor for real-time live preview and editing. The Express/MongoDB backend handles prompt processing, web scraping website cloning, user token accounting, and multi-gateway payments.",
     "decisions": [
@@ -613,7 +626,12 @@ export const projects = [
 },
  {
   "name": "PlaceMate AI",
-  "slug": "placemate-ai",
+   "slug": "placemate-ai",
+   year:"2026",
+      liveLink: "https://placemateai.com",
+    status:"completed",
+    githubLink: "https://github.com/yashtupkar/InterviewMate.git",
+
   "image": "/assets/projects/placemateai-img.png",
   "title": "Your ultimate AI companion for interview preparation and assessment",
   "description": "An AI-powered interview preparation platform offering realistic voice interviews, ATS resume parsing, collaborative group discussions, and live AI proctoring.",
@@ -650,8 +668,8 @@ export const projects = [
   ],
   "caseStudy": {
     "label": "Mastering the interview",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2200&q=90",
-    "detailImage": "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1800&q=90",
+    "image": "/assets/projects/placemateai-img.png",
+    "detailImage": "/assets/projects/placemateai-img1.png",
     "why": "Preparing for interviews often lacks realistic feedback and environment simulation. PlaceMate AI bridges this gap by providing an immersive, AI-driven environment that evaluates both technical skills and behavioral responses.",
     "how": "Using a robust Node.js backend integrated with OpenAI for conversational intelligence, and a React frontend utilizing TensorFlow.js for live proctoring, it delivers real-time, actionable feedback across multiple interview formats.",
     "decisions": [
@@ -675,6 +693,10 @@ export const projects = [
 {
   "name": "EVSync",
   "slug": "evsync",
+  liveLink: "https://ev-sync.vercel.app/",
+    status:"completed",
+    githubLink: "https://github.com/yashtupkar/EVSync.git",
+
   "image": "/assets/projects/evsync-img1.png",
   "title": "EV Charging Station Locator & Slot Booking System",
   "description": "A comprehensive mobility application to locate nearby EV charging stations, check real-time availability, book charging slots, and plan trips with optimal charging stops.",
@@ -712,8 +734,8 @@ export const projects = [
   "type": "application",
   "caseStudy": {
     "label": "Streamlining EV charging infrastructure",
-    "image": "/assets/projects/evsync-img2.png",
-    "detailImage": "/assets/projects/evsync-img3.png",
+    "image": "/assets/projects/evsync-img.png",
+    "detailImage": "/assets/projects/evsync-img1.png",
     "why": "EV owners frequently experience 'range anxiety' and unpredictable waiting times at charging stations. A unified platform is necessary to discover stations, verify real-time availability, and secure charging slots in advance to optimize the travel experience.",
     "how": "EVSync leverages a modern MERN stack architecture with React and Vite on the frontend, and Node.js with Express on the backend. It integrates Leaflet for interactive mapping and trip routing, and uses Socket.io for pushing real-time hardware status updates to users.",
     "decisions": [
@@ -735,7 +757,11 @@ export const projects = [
   },
 {
   "name": "Learnexa",
-  "slug": "learnexa",
+  "slug": "learnexa", 
+  "year": "2025",
+      liveLink: "https://learnexa.xyz",
+  status: "completed",
+    githubLink:"https://github.com/yashtupkar/Learnexa-AI-Powered-Learning-Platform.git",
   "image": "/assets/projects/learnexa-img1.png",
   "title": "AI-Powered Quiz & Learning Platform",
   "description": "An intelligent learning management platform that dynamically generates quizzes from PDF documents using AI, supports interactive coding challenges, and tracks user progress.",
@@ -772,8 +798,8 @@ export const projects = [
   "type": "application",
   "caseStudy": {
     "label": "Revolutionizing learning with AI",
-    "image": "/assets/projects/learnexa-img2.png",
-    "detailImage": "/assets/projects/learnexa-img3.png",
+    "image": "/assets/projects/learnexa-img.png",
+    "detailImage": "/assets/projects/learnexa-img1.png",
     "why": "Creating effective assessments from study materials is often a time-consuming manual process for educators and students. A platform that can automatically analyze content and generate relevant questions accelerates learning and improves retention.",
     "how": "Learnexa utilizes a MERN stack architecture, employing React and Vite on the frontend alongside Framer Motion for a fluid UI. The backend integrates advanced document parsing tools (PDF-parse, Tesseract OCR) to extract text, which is then processed to dynamically generate interactive quizzes and coding challenges via the Monaco Editor.",
     "decisions": [
@@ -880,58 +906,33 @@ export const projects = [
   // },
 ];
 
-export const posts = [
-  {
-    title: "How to Optimise a Next.js App",
-    description:
-      "Practical techniques to fix your Next.js Lighthouse score — bundle analysis, caching strategies, React Compiler, and the new Turbopack.",
-    date: "Apr 14, 2026",
-    duration: "10 min read",
-    hues: [327, 345],
-  },
-  {
-    title: "Every Tool in My Terminal-First Setup",
-    description:
-      "Neovim, Wezterm, Tmux, and the rest — what survived two years of daily use and why I ended up with these tools.",
-    date: "Oct 10, 2025",
-    duration: "14 min read",
-    hues: [172, 200],
-  },
-  {
-    title: "Build a Blog with Next.js and MDX from Scratch",
-    description:
-      "File-based content, syntax highlighting, full control. A walkthrough of building a statically-generated blog with Next.js, MDX and zero lock-in.",
-    date: "Mar 10, 2026",
-    duration: "11 min read",
-    hues: [225, 250],
-  },
-];
+
 
 export const testimonials = [
   {
     heading: "We've shipped 4 projects together now",
     quote:
-      "First project was a simple landing page. Then he rebuilt our client portal, and we fixed our analytics dashboard. Every project arrived ahead of schedule. He's basically our dev teammate at this point.",
-    name: "Ryan H.",
-    role: "Founder, B2B agency",
+      "Great work on our portfolio website! It perfectly showcases our animations. Highly impressed with your creativity and dedication!",
+    name: "Rushab Kumeria",
+    role: "Founder, SnapNart Studio",
     color: "#FB64B6",
     ink: "#0D0D0F",
   },
   {
     heading: "Went from Figma to production in 11 days",
     quote:
-      "We'd been sitting on designs for two months because our dev kept getting questions. Yash had a working beta in 11 days and we were live in 15. The code is clean and easy to extend.",
-    name: "Marcus T.",
-    role: "Marketing Director, SaaS startup",
+      "The integration and responsive design are flawless. Yash delivered exactly what we envisioned, reducing our load times by over 60%",
+    name: "Rajkumar Choudhary",
+    role: "Software Developer",
     color: "#46ECD5",
     ink: "#0D0D0F",
   },
   {
     heading: "Finally a developer who actually listens",
     quote:
-      "I'm not technical at all, and past devs made me feel stupid for asking questions. Yash sent a Loom walkthrough of the checkout flow every Friday, so I always knew exactly where things stood.",
-    name: "Lauren K.",
-    role: "Founder, D2C skincare brand",
+      "Finally, a developer who actually understands design context! The aesthetic choices and fluid animations brought our project to life.",
+    name: "Bhumika Akotkar",
+    role: "Web Designer",
     color: "#1447E6",
     ink: "#FAFAFA",
   },

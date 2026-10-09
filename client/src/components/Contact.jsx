@@ -1,6 +1,8 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { personalInfo } from "../data/portfolioData.js";
 import SocialIcons from "./SocialIcons.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
+import WordReveal from "./WordReveal.jsx";
 
 
 
@@ -17,31 +19,28 @@ export default function Contact() {
             <i className="absolute -bottom-[25%] right-[-8%] h-[60%] w-1/2 animate-drift rounded-full bg-pink [animation-delay:-4s]" />
             <i className="absolute -bottom-[35%] left-[30%] h-1/2 w-[40%] animate-drift rounded-full bg-teal opacity-55 [animation-delay:-8s]" />
           </div>
-          <h2 className="text-[clamp(2rem,5.5vw,3.8rem)] font-light font-serif uppercase leading-[1.1] tracking-[-.01em] text-white">
-            From concept to <b className="font-semibold">creation</b>
+          <WordReveal as="h2" className="text-[clamp(2.5rem,6vw,4.5rem)] font-light font-serif leading-[1.05] tracking-[-.02em] text-white">
+            Have a project in mind?
             <br />
-            Let's make it <b className="font-semibold">happen!</b>
-          </h2>
-          <div className="mt-[30px] flex flex-wrap items-center justify-center gap-[18px]">
+            Let's <b className=" bg-accent bg-clip-text text-transparent">build it.</b>
+          </WordReveal>
+          <div className="mt-[40px] flex flex-wrap items-center justify-center gap-[18px]">
             <a
               href={`mailto:${personalInfo.email}`}
               className="group inline-flex items-center gap-[10px] rounded-full border border-white/25 bg-white/10 px-[22px] py-[13px] text-[.95rem] text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white hover:text-[#0D0D0F]"
             >
               Get in touch
               <ArrowRight
-                size={16}
+                size={18}
                 className="transition-transform group-hover:translate-x-1"
               />
             </a>
             <SocialIcons />
           </div>
-          <p className="mx-auto mb-1 mt-7 max-w-[46ch] text-[1.1rem] font-medium text-white/85">
+          <p className="mx-auto mb-1 mt-7  text-[1.1rem] font-medium text-white/85">
             I'm available for full-time roles &amp; freelance projects.
           </p>
-          <p className="mx-auto max-w-[44ch] text-[.95rem] text-white/55">
-            I thrive on crafting dynamic web applications, and delivering
-            seamless user experiences.
-          </p>
+      
         </div>
       </div>
     </section>

@@ -166,19 +166,23 @@ function ProjectDetails() {
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-3 flex-wrap">
-                <a
-                  href={project.liveLink || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-pink px-5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
-                >
-                  Live Link
-                  <ExternalLink
-                    size={16}
-                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </a>
-                <a
+                {project.liveLink ? (
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-pink px-5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+                  >
+                    Live Link
+                    <ExternalLink
+                      size={16}
+                      className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </a>
+                ) : (
+                  <p>In Progress</p>
+                )}
+                {project.githubLink && <a
                   href={project.githubLink || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -190,16 +194,7 @@ function ProjectDetails() {
                     className="transition-transform group-hover:scale-110"
                   />
                 </a>
-                <button
-                  type="button"
-                  onClick={copyUrl}
-                  aria-label={
-                    copied ? "Project URL copied" : "Copy project URL"
-                  }
-                  className="grid h-11 w-11 place-items-center rounded-full border border-line2 text-muted transition-colors hover:border-pink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
-                >
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
-                </button>
+                }
               </div>
             </div>
 

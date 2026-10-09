@@ -109,7 +109,7 @@ function GalleryProjectCard({ project, index, activeKey }) {
           <span>{category}</span>
         </div>
         <span className="shrink-0 rounded-full border border-white/10 bg-white/[.03] px-3 py-1.5 text-[.58rem] tracking-[.08em] text-white/65">
-          2026
+          {project.year || "2024"}
         </span>
       </div>
       <h3 className="mb-5 font-serif text-[clamp(2rem,8vw,2.65rem)] leading-[.98] text-white min-[900px]:text-ink">

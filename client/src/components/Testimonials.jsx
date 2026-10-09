@@ -1,4 +1,6 @@
 import { testimonials } from "../data/portfolioData.js";
+import ScrollReveal from "./ScrollReveal.jsx";
+import WordReveal from "./WordReveal.jsx";
 
 function QuoteCard({ item }) {
   return (
@@ -32,12 +34,12 @@ export default function Testimonials() {
         <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
           Voices
         </span>
-        <h2 className="mt-[14px] font-serif text-[clamp(2.4rem,6vw,4.2rem)] font-normal leading-[1.05]">
+        <WordReveal as="h2" className="mt-[14px] font-serif text-[clamp(2.4rem,6vw,4.2rem)] font-normal leading-[1.05]">
           Hear it from{" "}
           <span className="font-serif italic text-transparent bg-accent bg-clip-text">
             them
           </span>
-        </h2>
+        </WordReveal>
       </header>
       <div className="mt-[50px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         <div className="flex w-max gap-4 animate-scroll [--dur:70s] hover:[animation-play-state:paused]">
