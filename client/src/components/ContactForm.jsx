@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { personalInfo } from "../data/portfolioData.js";
 import { playSound } from "../lib/soundManager.js";
+import { SocialIcon } from "./Visuals.jsx";
+import SocialIcons from "./SocialIcons.jsx";
 
 export default function ContactForm({ id = "contact-form" }) {
   function handleSubmit(event) {
@@ -36,13 +38,7 @@ export default function ContactForm({ id = "contact-form" }) {
             Tell me a little about what you’re working on. I’ll get back to you
             as soon as I can.
           </p>
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="mt-7 inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-pink"
-          >
-            {personalInfo.email}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+         <SocialIcons className="mt-4 justify-start"/>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-7">

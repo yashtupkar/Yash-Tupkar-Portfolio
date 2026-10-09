@@ -1,5 +1,6 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { personalInfo } from "../data/portfolioData.js";
+import SocialIcons from "./SocialIcons.jsx";
 
 
 
@@ -32,7 +33,7 @@ export default function Contact() {
                 className="transition-transform group-hover:translate-x-1"
               />
             </a>
-       
+            <SocialIcons />
           </div>
           <p className="mx-auto mb-1 mt-7 max-w-[46ch] text-[1.1rem] font-medium text-white/85">
             I'm available for full-time roles &amp; freelance projects.

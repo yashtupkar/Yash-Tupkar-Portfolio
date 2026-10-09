@@ -9,7 +9,7 @@ import {
 } from "../data/portfolioData.js";
 import CircularGallery from "../react-bits/CircularGallery.jsx";
 import BentoGrid from "./BentoGrid.jsx";
-import { SocialIcon } from "./Visuals.jsx";
+import SocialIcons from "./SocialIcons.jsx";
 
 export default function Hero() {
   const [entered, setEntered] = useState(false);
@@ -200,24 +200,7 @@ export default function Hero() {
             Download resume
           </a>
         </div>
-        <div
-          className="mt-3 flex items-center justify-center gap-2"
-          aria-label="Social links"
-        >
-          {socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              title={social.label}
-              className="grid h-9 w-9 place-items-center transition-transform hover:-translate-y-1"
-            >
-              <SocialIcon icon={social.icon} size={18} />
-            </a>
-          ))}
-        </div>
+        <SocialIcons className="mt-3 justify-center" />
       </div>
 
       <div className="relative mx-auto mt-6 h-[250px] w-full max-w-[1440px] overflow-hidden sm:mt-8 sm:h-[320px] lg:h-[360px]">

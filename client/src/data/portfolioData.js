@@ -958,18 +958,33 @@ export const testimonials = [
 export const socialLinks = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/_yash_tupkar_/",
-    icon: "instagram",
-  },
-  {
-    label: "GitHub",
-    href: `https://github.com/${githubUsername}`,
-    icon: "github",
+    icon: "skill-icons:instagram.svg",
+    url: "https://www.instagram.com/_yash_tupkar_/?hl=en",
+    size: 22,
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/yash-tupkar/",
-    icon: "linkedin",
+    icon: "logos:linkedin-icon.svg",
+    url: "https://www.linkedin.com/in/yash-tupkar/",
+    size: 22,
+  },
+  {
+    label: "GitHub",
+    icon: "mdi:github.svg?color=white",
+    url: "https://github.com/yashtupkar",
+    size: 26,
+  },
+  {
+    label: "WhatsApp",
+    icon: "logos:whatsapp-icon.svg",
+    url: "https://wa.me/917898297769",
+    size: 22,
+  },
+  {
+    label: "Email",
+    icon: "logos:google-gmail.svg",
+    url: "mailto:yashtupkar6@gmail.com",
+    size: 22,
   },
 ];
 

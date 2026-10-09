@@ -1,5 +1,6 @@
 import { footerGroups, personalInfo } from "../data/portfolioData.js";
 import { BrandMark } from "./Visuals.jsx";
+import SocialIcons from "./SocialIcons.jsx";
 
 export default function Footer() {
   return (
@@ -9,6 +10,7 @@ export default function Footer() {
           <div className="col-span-2 flex max-w-[320px] flex-col gap-[14px] min-[761px]:col-span-1">
             <BrandMark className="h-10 w-10" />
             <p className="text-[.9rem] text-muted">{personalInfo.summary}</p>
+            <SocialIcons className="mt-2 justify-start" />
           </div>
           {footerGroups.map((group) => (
             <div key={group.heading}>

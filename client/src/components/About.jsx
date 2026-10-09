@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { personalInfo, socialLinks } from "../data/portfolioData.js";
 import ScrollReveal from "./ScrollReveal.jsx";
-import { SocialIcon } from "./Visuals.jsx";
+import SocialIcons from "./SocialIcons.jsx";
 import DecayCard from "../react-bits/DecayCard.jsx";
 
 export default function About() {
@@ -34,18 +34,7 @@ export default function About() {
             {personalInfo.belief}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3 max-[900px]:justify-center">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="grid h-10 w-10 place-items-center transition-transform hover:-translate-y-0.5"
-              >
-                <SocialIcon icon={social.icon} />
-              </a>
-            ))}
+            <SocialIcons className="max-[900px]:justify-center" />
             <a
               href="#work"
               className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-line2 px-4 text-sm text-ink transition-colors hover:border-pink"
