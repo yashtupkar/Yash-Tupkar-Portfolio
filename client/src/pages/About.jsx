@@ -345,7 +345,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-pink selection:text-[#0D0D0F]">
+    <div className="relative min-h-screen pt-10 md:pt-0 overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-pink selection:text-[#0D0D0F]">
       <Oneko />
       <div
         aria-hidden="true"

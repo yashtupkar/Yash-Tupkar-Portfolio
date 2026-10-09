@@ -8,11 +8,11 @@ import { ArrowLink, SectionTitle } from "./Visuals.jsx";
 function ProjectCarousel({ images }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
+useEffect(() => {
     if (!images || images.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 4000);
+    }, 5000);
     return () => clearInterval(interval);
   }, [images?.length]);
 
@@ -37,8 +37,9 @@ function ProjectCarousel({ images }) {
           key={i}
           src={img}
           alt={`Project preview ${i + 1}`}
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ease-in-out ${i === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"}`}
           loading="lazy"
+          decoding="async"
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ease-in-out ${i === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"}`}
         />
       ))}
       {images.length > 1 && (
@@ -80,6 +81,7 @@ function ProjectMock({ project }) {
         src={image}
         alt={`${project.name} preview`}
         loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover"
       />
     </div>
@@ -295,7 +297,7 @@ export default function Work({ variant = "showcase" }) {
       return undefined;
     const interval = window.setInterval(
       () => setActiveKey(Math.floor(Math.random() * 42)),
-      170,
+      500  // Reduced from 170ms to 500ms for better performance
     );
     return () => window.clearInterval(interval);
   }, []);

@@ -57,6 +57,8 @@ function ImageCarousel({ images }) {
           key={i}
           src={img}
           alt={`Carousel image ${i + 1}`}
+          loading="lazy"
+          decoding="async"
           className={`block w-full h-auto max-h-[600px] object-contain transition-opacity duration-700 ease-in-out ${i === currentIndex ? "opacity-100 relative z-10" : "opacity-0 absolute inset-0 z-0"}`}
           style={i !== currentIndex ? { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" } : {}}
         />
@@ -113,7 +115,7 @@ function ProjectDetails() {
   if (!project || !story) return <Navigate to="/projects" replace />;
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-pink selection:text-[#0D0D0F]">
+    <div className="relative min-h-screen pt-10 md:pt-0 overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-pink selection:text-[#0D0D0F]">
       <Oneko />
       <div
         aria-hidden="true"
@@ -237,6 +239,8 @@ function ProjectDetails() {
               <img
                 src={story.image}
                 alt={`${project.name} project atmosphere`}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 -z-20 h-full w-full object-cover opacity-55"
               />
               <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,10,.92)_0%,rgba(9,9,10,.66)_48%,rgba(9,9,10,.16)_100%),linear-gradient(0deg,rgba(9,9,10,.5),transparent_50%)]" />

@@ -260,6 +260,13 @@ export default function Hero() {
         @media (prefers-reduced-motion: reduce) {
           .hero-marquee-track { animation: none !important; }
         }
+        
+        /* Optimize bobbing animations */
+        .animate-bob {
+          will-change: transform;
+          backface-visibility: hidden;
+          perspective: 1000;
+        }
       `}</style>
 
       <div className="relative mx-auto flex w-[min(100%-40px,1180px)] flex-col items-center text-center">
@@ -355,18 +362,14 @@ export default function Hero() {
             className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-page transition-transform hover:-translate-y-0.5"
           >
             Explore my work
-            <ArrowRight
-              size={16}
-              className="transition-transform group-hover:translate-x-1"
-            />
+         
           </Link>
           <a
             href="/assets/resume/resume.pdf"
             download="Yash-Tupkar-Resume.pdf"
             className="inline-flex items-center gap-2 rounded-full border border-line2 bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-pink hover:text-ink"
           >
-            <ArrowDownToLine size={16} aria-hidden="true" />
-            Download resume
+            My Resume
           </a>
         </div>
 

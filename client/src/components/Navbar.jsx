@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { socialLinks, personalInfo } from "../data/portfolioData.js";
 import { SocialIcon } from "./Visuals.jsx";
 import { isSoundMuted, toggleSoundMute } from "../lib/soundManager.js";
+import SocialIcons from "./SocialIcons.jsx";
 
 // Primary links shown directly in the pill.
 const primaryLinks = [
@@ -169,18 +170,18 @@ export default function Navbar({ theme, onToggleTheme }) {
             className="flex items-center justify-between min-[901px]:hidden px-3 py-1 cursor-pointer select-none"
             onClick={() => setOpen((v) => !v)}
           >
-            <div className="flex items-center">
+            <div className="flex font-semibold  items-center">
              YT
             </div>
-            <span className="text-[1.1rem] font-semibold tracking-tight text-ink">
-              {personalInfo.name.split(" ")[0].toLowerCase()}
+            <span className="text-[1.1rem] font-semibold  tracking-tight text-ink">
+              Yash
             </span>
           </div>
 
           {/* Links */}
           <div
             ref={linksRef}
-            className={`absolute left-1/2 top-[calc(100%+8px)] w-[240px] -translate-x-1/2 flex-col gap-1 rounded-[28px] border border-line2  p-2 shadow-nav backdrop-blur-[16px] [backdrop-filter:saturate(1.4)_blur(16px)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top ${open ? "translate-y-0 opacity-100 pointer-events-auto flex scale-100" : "-translate-y-2 opacity-0 pointer-events-none flex scale-95"} min-[901px]:static min-[901px]:w-auto min-[901px]:translate-x-0 min-[901px]:translate-y-0 min-[901px]:scale-100 min-[901px]:flex min-[901px]:flex-row min-[901px]:items-center min-[901px]:gap-1 min-[901px]:rounded-none min-[901px]:border-none min-[901px]:bg-transparent min-[901px]:p-0 min-[901px]:shadow-none min-[901px]:backdrop-blur-none min-[901px]:opacity-100 min-[901px]:pointer-events-auto`}
+            className={`absolute left-1/2 top-[calc(100%+8px)] w-[240px] -translate-x-1/2 flex-col gap-1 rounded-[28px] border border-line2 bg-white dark:bg-zinc-900 p-2 shadow-nav transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top ${open ? "translate-y-0 opacity-100 pointer-events-auto flex scale-100" : "-translate-y-2 opacity-0 pointer-events-none flex scale-95"} min-[901px]:static min-[901px]:w-auto min-[901px]:translate-x-0 min-[901px]:translate-y-0 min-[901px]:scale-100 min-[901px]:flex min-[901px]:flex-row min-[901px]:items-center min-[901px]:gap-1 min-[901px]:rounded-none min-[901px]:border-none min-[901px]:bg-transparent min-[901px]:p-0 min-[901px]:shadow-none min-[901px]:backdrop-blur-none min-[901px]:opacity-100 min-[901px]:pointer-events-auto`}
           >
             {/* Sliding highlight pill (glow bar rides along with it) */}
             {highlight && (
@@ -232,7 +233,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             })}
 
             {/* Mobile-only: secondary links + socials inline */}
-            <div className="flex flex-col gap-1 min-[901px]:hidden">
+            <div className="flex flex-col justify-center gap-1 min-[901px]:hidden">
               {moreLinks.map((item) => (
                 <Link
                   key={item.label}
@@ -244,24 +245,10 @@ export default function Navbar({ theme, onToggleTheme }) {
                   {item.label}
                 </Link>
               ))}
-              <div className="flex items-center gap-0.5 px-2 pt-1">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    title={social.label}
-                    className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-line hover:text-ink"
-                  >
-                    <SocialIcon icon={social.icon} size={16} />
-                  </a>
-                ))}
-              </div>
+            
 
               {/* Mobile Volume and Theme Toggle */}
-              <div className="mt-1 flex items-center justify-around rounded-2xl border border-line2 bg-black/[0.02] p-1.5 dark:bg-white/[0.02]">
+              <div className="mt-1 hidden flex items-center justify-around rounded-2xl ">
                 <button
                   type="button"
                   aria-label={soundMuted ? "Unmute sound effects" : "Mute sound effects"}
@@ -289,6 +276,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                   )}
                 </button>
               </div>
+              <SocialIcons className="my-2"/>
             </div>
 
             {/* Resume download CTA */}

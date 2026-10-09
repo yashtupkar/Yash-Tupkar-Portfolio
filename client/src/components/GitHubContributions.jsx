@@ -600,6 +600,8 @@ export default function GitHubContributions() {
                 <img
                   src={profile.avatar_url}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   className="h-8 w-8 rounded-full border border-line2 object-cover"
                 />
               ) : (

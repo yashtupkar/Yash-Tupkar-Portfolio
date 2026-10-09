@@ -936,24 +936,7 @@ export const testimonials = [
     color: "#1447E6",
     ink: "#FAFAFA",
   },
-  {
-    heading: "Communication that never left me guessing",
-    quote:
-      "Daily async updates, honest estimates, and zero surprise invoices. He flagged a scope risk in week one and saved us a month of rework.",
-    name: "Dev P.",
-    role: "Product Lead, fintech",
-    color: "#FFBB3D",
-    ink: "#0D0D0F",
-  },
-  {
-    heading: "Fast, tasteful, and dependable",
-    quote:
-      "The animations are subtle and the performance numbers are excellent. Our conversion rate went up the week we launched the new site.",
-    name: "Sofia R.",
-    role: "Creative Director, studio",
-    color: "#FDA5D5",
-    ink: "#0D0D0F",
-  },
+
 ];
 
 export const socialLinks = [

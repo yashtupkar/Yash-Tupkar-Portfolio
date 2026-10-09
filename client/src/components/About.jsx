@@ -63,6 +63,8 @@ export default function About() {
               <img
                 src={personalInfo.profileImage}
                 alt={`${personalInfo.name} portrait`}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
               <div

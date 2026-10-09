@@ -20,7 +20,6 @@ export default function Home() {
   const [theme, setTheme] = usePortfolioTheme();
   const [activeSection, setActiveSection] = useState("home");
   const progress = useRef(null);
-  const spot = useRef(null);
 
   useEffect(() => {
     const sections = ["home", "about", "work", "blog"]
@@ -38,22 +37,15 @@ export default function Home() {
       });
       setActiveSection(current);
     };
-    const updateSpot = (event) => {
-      if (!spot.current) return;
-      spot.current.style.setProperty("--mx", `${event.clientX}px`);
-      spot.current.style.setProperty("--my", `${event.clientY}px`);
-    };
     window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("pointermove", updateSpot, { passive: true });
     updateScroll();
     return () => {
       window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("pointermove", updateSpot);
     };
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-pink selection:text-[#0D0D0F]">
+    <div className="relative min-h-screen pt-10 md:pt-0 overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-pink selection:text-[#0D0D0F]">
       <Oneko />
       <div
         ref={progress}
@@ -63,11 +55,6 @@ export default function Home() {
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 opacity-70 [background-image:radial-gradient(1000px_520px_at_50%_-8%,rgba(251,100,182,.12),transparent_70%),linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:auto,72px_72px,72px_72px] [mask-image:radial-gradient(ellipse_at_50%_20%,#000_20%,transparent_75%)]"
-      />
-      <div
-        ref={spot}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-[var(--mx,50%)] top-[var(--my,30%)] z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)] transition-[left,top] duration-300 ease-out"
       />
       <Navbar
         theme={theme}
@@ -83,7 +70,7 @@ export default function Home() {
           <About />
           <GitHubContributions />
           <Work />
-<StackShowcase/>
+          <StackShowcase/>
           <Testimonials />
 
           <ContactForm />

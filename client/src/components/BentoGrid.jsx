@@ -405,6 +405,8 @@ function OrbitPortraits() {
             <img
               src={personalInfo.profileImage}
               alt={personalInfo.name}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </span>
