@@ -159,26 +159,7 @@ export default function Hero() {
             <span className="bg-accent bg-clip-text font-serif text-4xl italic text-transparent sm:text-5xl lg:text-6xl">
               Yash Tupkar
             </span>
-            <svg
-              className="-mt-1 h-[20px] w-[min(430px,85vw)] text-pink"
-              viewBox="0 0 430 35"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M8 21c67-7 134 5 197-2s130 3 217-7"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M18 27c74-7 132 4 200-3s130 3 192-5"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                opacity=".35"
-              />
-            </svg>
+           
             <svg
               className="absolute -right-7 top-0 hidden h-7 w-7 text-pink sm:block"
               viewBox="0 0 42 42"
@@ -211,7 +192,7 @@ export default function Hero() {
             />
           </Link>
           <a
-            href="/assets/Yash-Tupkar-Resume.pdf"
+            href="/assets/resume/resume.pdf"
             download="Yash-Tupkar-Resume.pdf"
             className="inline-flex items-center gap-2 rounded-full border border-line2 bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-pink hover:text-ink"
           >

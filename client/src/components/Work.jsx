@@ -1,37 +1,89 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { useEffect, useRef, useState, Fragment } from "react";
+import { ArrowRight, ArrowUpRight, ExternalLink, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { projects } from "../data/portfolioData.js";
 import TechBadge from "./TechBadge.jsx";
 import { ArrowLink, SectionTitle } from "./Visuals.jsx";
 
+function ProjectCarousel({ images }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (!images || images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [images?.length]);
+
+  const prev = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const next = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  if (!images || images.length === 0) return null;
+
+  return (
+    <div className="relative h-full w-full group/carousel">
+      {images.map((img, i) => (
+        <img
+          key={i}
+          src={img}
+          alt={`Project preview ${i + 1}`}
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ease-in-out ${i === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"}`}
+          loading="lazy"
+        />
+      ))}
+      {images.length > 1 && (
+        <>
+          <div className="absolute inset-0 z-20 flex items-center justify-between p-2 opacity-0 transition-opacity duration-300 group-hover/carousel:opacity-100">
+            <button onClick={prev} aria-label="Previous image" className="grid h-8 w-8 place-items-center rounded-full bg-black/50 text-white/90 backdrop-blur transition-colors hover:bg-black/70 hover:text-white">
+              <ChevronLeft size={18} />
+            </button>
+            <button onClick={next} aria-label="Next image" className="grid h-8 w-8 place-items-center rounded-full bg-black/50 text-white/90 backdrop-blur transition-colors hover:bg-black/70 hover:text-white">
+              <ChevronRight size={18} />
+            </button>
+          </div>
+          <div className="absolute bottom-3 left-0 right-0 z-20 flex justify-center gap-1.5">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setCurrentIndex(i);
+                }}
+                aria-label={`Go to image ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${i === currentIndex ? "w-6 bg-pink" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function ProjectMock({ project }) {
-  if (project.image) {
-    return (
-      <div
-        className="absolute bottom-0 left-1/2 h-[calc(100%-20px)] w-[min(calc(100%-32px),780px)] -translate-x-1/2 overflow-hidden rounded-t-[14px] border border-b-0 border-white/15 bg-[#0A0A0A] shadow-[0_-20px_60px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-translate-y-[10px]"
-      >
-        <div className="flex h-8 items-center gap-2 border-b border-white/10 bg-black/35 px-3 ">
-          <span className="h-2 w-2 rounded-full bg-[#ff5f57]" aria-hidden="true" />
-          <span className="h-2 w-2 rounded-full bg-[#febc2e]" aria-hidden="true" />
-          <span className="h-2 w-2 rounded-full bg-[#28c840]" aria-hidden="true" />
-          <span className="ml-2 min-w-0 flex-1 truncate rounded-md border border-white/10 bg-white/[.08] px-2 py-1 font-mono text-[.52rem] text-white/55">
-            {project.slug}.app
-          </span>
-        </div>
-        <div className="relative h-[calc(100%-32px)] overflow-hidden">
-          <img
-            src={project.image}
-            alt={`${project.name} project preview`}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-            loading="lazy"
-          />
-      
-        </div>
-      </div>
-    );
-  }
-  return null;
+  const image = (project.carouselImages && project.carouselImages[0]) || project.image;
+  if (!image) return null;
+  return (
+    <div className="absolute bottom-0 left-1/2 w-full max-w-[740px] h-full -translate-x-1/2 overflow-hidden rounded-t-[10px] sm:rounded-t-[14px] border-2 border-b-0 border-white/70 shadow-[0_-8px_48px_6px_rgba(0,0,0,.55),0_30px_60px_-10px_rgba(0,0,0,.7)] ring-1 ring-white/10">
+      <img
+        src={image}
+        alt={`${project.name} preview`}
+        loading="lazy"
+        className="h-full w-full object-cover"
+      />
+    </div>
+  );
 }
 
 function MiniRow({ left, right, color }) {
@@ -78,16 +130,16 @@ function GalleryProjectCard({ project, index, activeKey }) {
             "--project-color": project.color,
           }}
         >
-          <div className="relative flex flex-col px-5 pt-5 sm:px-6 sm:pt-6">
+          <div className="relative flex h-full flex-col px-4 pt-4 sm:px-6 sm:pt-6">
             <p className="relative z-[2] max-w-[42ch] pr-8 text-[clamp(.95rem,3.5vw,1.15rem)] leading-[1.45] text-white/90">
               {project.title}
             </p>
             <span className="absolute right-5 top-5 z-[2] text-white/80 transition-transform group-hover/project:translate-x-1">
               <ArrowRight aria-hidden="true" size={15} />
             </span>
-          </div>
-          <div className="relative min-h-[250px] w-full flex-1 sm:min-h-[280px]">
-            <ProjectMock project={project} activeKey={activeKey} />
+            <div className="relative mt-6 min-h-[200px] w-full flex-1 sm:min-h-[340px]">
+              <ProjectMock project={project} activeKey={activeKey} />
+            </div>
           </div>
         </Link>
       </div>
@@ -109,10 +161,10 @@ function ProjectGallery({ activeKey }) {
   return (
     <section id="work" className="py-[clamp(70px,10vw,130px)]">
       <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <SectionTitle eyebrow="Case studies">
-          Curated{" "}
+        <SectionTitle eyebrow="Masterpieces">
+          Projects I'm deeply{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
-            work
+            proud of
           </span>
         </SectionTitle>
         <div className="flex flex-col gap-12 min-[900px]:hidden">
@@ -179,14 +231,14 @@ function ProjectCard({
         ...(compact
           ? {}
           : {
-              top: `calc((100vh - clamp(360px, 48vw, 500px)) / 2 + ${index * 24}px)`,
-              zIndex: index + 1,
-            }),
+            top: `calc((100vh - clamp(360px, 48vw, 500px)) / 2 + ${index * 24}px)`,
+            zIndex: index + 1,
+          }),
         filter: compact || isActive ? "none" : "brightness(.88)",
       }}
     >
       <div
-        className={`relative flex ${compact ? "min-h-[calc(clamp(280px,75vw,360px)-16px)] min-[900px]:min-h-[calc(clamp(360px,48vw,500px)-16px)]" : "min-h-[calc(clamp(360px,48vw,500px)-16px)]"} flex-col overflow-hidden rounded-[20px] bg-[linear-gradient(145deg,var(--project-shade)_0%,var(--project-color)_78%,var(--project-color))] px-7 pt-[26px]`}
+        className={`relative flex ${compact ? "min-h-[calc(clamp(280px,75vw,360px)-16px)] min-[900px]:min-h-[calc(clamp(360px,48vw,500px)-16px)]" : "min-h-[calc(clamp(360px,48vw,500px)-16px)]"} flex-col overflow-hidden rounded-[20px] bg-[linear-gradient(145deg,var(--project-shade)_0%,var(--project-color)_78%,var(--project-color))] px-6 pt-6`}
         style={{
           "--project-shade": project.shade,
           "--project-color": project.color,
@@ -201,11 +253,11 @@ function ProjectCard({
         <span className="absolute right-6 top-[22px] z-[3] grid h-[38px] w-[38px] place-items-center rounded-full bg-white/20 text-white transition-all group-hover:-rotate-45 group-hover:bg-white/30">
           <ArrowRight size={16} />
         </span>
-        <h3 className="relative z-[2] max-w-[34ch] pr-12 text-[clamp(1.05rem,1.8vw,1.35rem)] font-normal text-white">
+        <h3 className="relative z-[2] mb-4 max-w-[34ch] pr-12 text-[clamp(1.05rem,1.8vw,1.35rem)] leading-[1.45] text-white/90">
           {project.title}
         </h3>
-     
-        <div className="relative z-[1] mt-[26px] flex-1">
+
+        <div className="relative z-[1]  flex-1">
           <ProjectMock project={project} activeKey={activeKey} />
         </div>
       </div>
@@ -255,37 +307,48 @@ export default function Work({ variant = "showcase" }) {
   return (
     <section id="work" className="py-[clamp(70px,10vw,130px)]">
       <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <SectionTitle eyebrow="Case studies">
-          Curated{" "}
+        <SectionTitle eyebrow="Masterpieces">
+          Projects I'm deeply{" "}
           <span className="font-serif italic text-transparent bg-accent bg-clip-text">
-            work
+            proud of
           </span>
         </SectionTitle>
-        <div className="grid grid-cols-1 gap-10 min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(300px,.85fr)] min-[900px]:gap-[clamp(48px,7vw,110px)] min-[900px]:[--project-card-height:clamp(360px,48vw,500px)]">
-          <div className="hidden min-[900px]:block">
-            <div className="flex flex-col gap-7">
-              {projects.map((project, index) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  index={index}
-                  activeIndex={activeIndex}
-                  activeKey={activeKey}
-                  onSelect={() => navigate(`/project/${project.slug}`)}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="min-w-0">
-            {projects.map((project, index) => (
+        <div className="grid grid-cols-1 gap-10 min-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(280px,.75fr)] min-[900px]:gap-[clamp(44px,6vw,90px)] min-[900px]:[--project-card-height:clamp(360px,48vw,500px)]">
+          {projects.map((project, index) => (
+            <Fragment key={project.title}>
+              {/* Desktop Spacer to ensure row height fits card */}
+              <div
+                className="hidden min-[900px]:block min-[900px]:[grid-column:1]"
+                style={{ gridRow: index + 1 }}
+              >
+                <div className="h-[var(--project-card-height)]" />
+              </div>
+
+              {/* Desktop Sticky Wrapper */}
+              <div
+                className="hidden min-[900px]:block pointer-events-none min-[900px]:[grid-column:1]"
+                style={{ gridRow: `${index + 1} / span ${projects.length - index}` }}
+              >
+                <div className="pointer-events-auto h-full">
+                  <ProjectCard
+                    project={project}
+                    index={index}
+                    activeIndex={activeIndex}
+                    activeKey={activeKey}
+                    onSelect={() => navigate(`/project/${project.slug}`)}
+                  />
+                </div>
+              </div>
+
+              {/* Article (Mobile + Desktop) */}
               <article
-                key={project.title}
                 ref={(element) => {
                   detailRefs.current[index] = element;
                 }}
                 data-project-index={index}
                 aria-current={activeIndex === index ? "step" : undefined}
-                className="flex flex-col justify-center border-t border-line py-8 first:border-t-0 min-[900px]:min-h-[calc(var(--project-card-height)+28px)] min-[900px]:py-6"
+                className="flex flex-col justify-center border-t border-line py-8 first:border-t-0 min-[900px]:min-h-[calc(var(--project-card-height)+28px)] min-[900px]:py-6 min-[900px]:[grid-column:2]"
+                style={{ gridRow: index + 1 }}
               >
                 {/* Mobile View: Same as the image (GalleryProjectCard style) */}
                 <div className="block -mx-2 sm:-mx-4 min-[900px]:hidden">
@@ -304,7 +367,7 @@ export default function Work({ variant = "showcase" }) {
                       style={{ backgroundColor: project.color }}
                     />
                     <span>Project {String(index + 1).padStart(2, "0")}</span>
-                   
+
                   </div>
                   <h3 className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-ink min-[900px]:text-[clamp(2rem,3vw,2.6rem)]">
                     {project.name}
@@ -361,8 +424,8 @@ export default function Work({ variant = "showcase" }) {
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
+            </Fragment>
+          ))}
         </div>
         <div className="mt-[54px] text-center">
           <a

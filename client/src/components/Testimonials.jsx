@@ -30,12 +30,12 @@ export default function Testimonials() {
     <section id="testimonials" >
       <header className="mx-auto w-[min(100%-40px,1180px)] text-center">
         <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
-          Testimonials
+          Voices
         </span>
-        <h2 className="mt-[14px] text-[clamp(2.4rem,6vw,4.2rem)] font-normal leading-[1.05]">
-          Word on the street{" "}
+        <h2 className="mt-[14px] font-serif text-[clamp(2.4rem,6vw,4.2rem)] font-normal leading-[1.05]">
+          Hear it from{" "}
           <span className="font-serif italic text-transparent bg-accent bg-clip-text">
-            about me
+            them
           </span>
         </h2>
       </header>

@@ -580,10 +580,10 @@ export default function GitHubContributions() {
       className="border-y border-line py-[clamp(56px,7vw,88px)]"
     >
       <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <SectionTitle eyebrow="Open source">
-          Code &amp;{" "}
+        <SectionTitle eyebrow="Open Source">
+          Building in{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
-            Contributions
+            public
           </span>
         </SectionTitle>
 

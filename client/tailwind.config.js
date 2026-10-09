@@ -73,6 +73,10 @@ export default {
           "70%": { boxShadow: "0 0 0 9px rgba(70,236,213,0)" },
           "100%": { boxShadow: "0 0 0 0 rgba(70,236,213,0)" },
         },
+        springGradient: {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
       },
       animation: {
         rise: "rise 1s cubic-bezier(.2,.8,.2,1) forwards",
@@ -88,6 +92,7 @@ export default {
         bar: "bar 3.4s ease-in-out infinite",
         drift: "drift 14s ease-in-out infinite alternate",
         pingSoft: "pingSoft 2s infinite",
+        springGradient: "springGradient 8s ease-in-out infinite",
       },
     },
   },

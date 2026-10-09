@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight, Check, Copy, Github, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Oneko from "react-cursor-cat";
 import Contact from "../components/Contact.jsx";
@@ -31,6 +31,59 @@ function StorySection({ number, label, title, children }) {
         {children}
       </div>
     </section>
+  );
+}
+
+function ImageCarousel({ images }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (!images || images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [images?.length]);
+
+  const prev = () => setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  const next = () => setCurrentIndex((prev) => (prev + 1) % images.length);
+
+  if (!images || images.length === 0) return null;
+
+  return (
+    <div className="relative isolate overflow-hidden rounded-[18px] border border-line2 group w-full bg-black/5 dark:bg-white/5" style={{ minHeight: "260px" }}>
+      {images.map((img, i) => (
+        <img
+          key={i}
+          src={img}
+          alt={`Carousel image ${i + 1}`}
+          className={`block w-full h-auto max-h-[600px] object-contain transition-opacity duration-700 ease-in-out ${i === currentIndex ? "opacity-100 relative z-10" : "opacity-0 absolute inset-0 z-0"}`}
+          style={i !== currentIndex ? { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" } : {}}
+        />
+      ))}
+      {images.length > 1 && (
+        <>
+          <div className="absolute inset-0 z-20 flex items-center justify-between p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <button onClick={prev} aria-label="Previous image" className="grid h-12 w-12 place-items-center rounded-full bg-black/50 text-white/90 backdrop-blur transition-colors hover:bg-black/70 hover:text-white">
+              <ChevronLeft size={24} />
+            </button>
+            <button onClick={next} aria-label="Next image" className="grid h-12 w-12 place-items-center rounded-full bg-black/50 text-white/90 backdrop-blur transition-colors hover:bg-black/70 hover:text-white">
+              <ChevronRight size={24} />
+            </button>
+          </div>
+          <div className="absolute bottom-6 left-0 right-0 z-20 flex justify-center gap-2">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentIndex(i)}
+                aria-label={`Go to image ${i + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 ${i === currentIndex ? "w-8 bg-pink" : "w-2 bg-white/50 hover:bg-white/80"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -112,15 +165,29 @@ function ProjectDetails() {
                   {project.description}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-3 flex-wrap">
                 <a
-                  href="#overview"
+                  href={project.liveLink || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-pink px-5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+                >
+                  Live Link
+                  <ExternalLink
+                    size={16}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+                <a
+                  href={project.githubLink || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-page transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
                 >
-                  Explore the project
-                  <ArrowDown
-                    size={15}
-                    className="transition-transform group-hover:translate-y-0.5"
+                  GitHub
+                  <Github
+                    size={16}
+                    className="transition-transform group-hover:scale-110"
                   />
                 </a>
                 <button
@@ -183,16 +250,13 @@ function ProjectDetails() {
                   <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 font-mono text-[.62rem] uppercase tracking-[.12em] text-white/80 backdrop-blur">
                     Selected case study
                   </span>
-                  <span className="font-mono text-xs text-white/60">
-                    {String(projectIndex + 1).padStart(2, "0")} /{" "}
-                    {String(projects.length).padStart(2, "0")}
-                  </span>
+             
                 </div>
                 <div className="max-w-[650px]">
                   <p className="font-mono text-[.68rem] uppercase tracking-[.16em] text-white/60">
                     {story.label}
                   </p>
-                  <p className="mt-4 font-serif text-[clamp(2.4rem,7vw,6rem)] leading-[.96] text-white">
+                  <p className="mt-4 font-serif text-[clamp(2rem,5vw,4rem)] leading-[.96] text-white">
                     {project.title.split(" — ")[0]}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-2">
@@ -220,17 +284,9 @@ function ProjectDetails() {
             </p>
           </StorySection>
 
-          <figure className="relative mx-3 overflow-hidden rounded-[16px] border border-line2 sm:mx-5">
-            <img
-              src={story.detailImage}
-              alt={`${project.name} in context`}
-              loading="lazy"
-              className="h-[clamp(260px,48vw,600px)] w-full object-cover"
-            />
-            <figcaption className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[.62rem] uppercase tracking-[.12em] text-white/75 backdrop-blur sm:bottom-6 sm:left-6">
-              {project.name} / In context
-            </figcaption>
-          </figure>
+          <div className="mx-3 sm:mx-5">
+            <ImageCarousel images={project.carouselImages || [story.detailImage, story.image, project.image]} />
+          </div>
 
           <StorySection number="02" label="The experience" title="How it works">
             <p>{story.how}</p>

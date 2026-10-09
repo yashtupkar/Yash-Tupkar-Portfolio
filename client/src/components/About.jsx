@@ -18,10 +18,10 @@ export default function About() {
           <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
             More about me
           </span>
-          <h2 className="mb-6 mt-5 max-w-[13ch] text-5xl font-normal leading-[.98] sm:text-6xl lg:text-7xl">
+          <h2 className="mb-6 mt-5 font-serif max-w-[19ch] text-5xl font-normal leading-[.98] sm:text-6xl lg:text-7xl">
             <span className="block">I’m {firstName}, a</span>
             <span className="bg-accent bg-clip-text font-serif italic text-transparent">
-              creative engineer
+              FullStack Developer
             </span>
           </h2>
           <p className="mb-5 max-w-[58ch] text-[1.02rem] leading-[1.8] text-muted">

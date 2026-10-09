@@ -446,7 +446,7 @@ export const projects = [
     name: "Callify",
     slug: "callify",
     image:
-      "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=1600&q=85",
+      "/assets/projects/callify-img.png",
     title:
       "Real-time AI voice service integrated with WhatsApp and telecommunications",
     description:
@@ -460,6 +460,13 @@ export const projects = [
     color: "#FB64B6",
     shade: "#A82466",
     type: "voice",
+    "carouselImages": [
+      "/assets/projects/callify-img.png",
+      "/assets/projects/callify-img1.png",
+        "/assets/projects/callify-img2.png",
+         "/assets/projects/callify-img3.png",
+
+  ],
     caseStudy: {
       label: "AI-driven communication",
       image: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=2200&q=90",
@@ -486,13 +493,20 @@ export const projects = [
   {
   "name": "Sequential AI",
   "slug": "sequential-ai",
-  "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85",
+  "image": "/assets/projects/sequential-img.png",
   "title": "Parallel web-research API platform built for AI agents",
   "description": "Fan a single research query out across a pool of parallel workers—each independently searching and extracting content—then synthesize everything into a single cited answer.",
   "highlights": [
     "Task API for high-throughput, fan-out search and content extraction across parallel workers",
     "Monitor API providing a real-time trace of every task step via Server-Sent Events (SSE)",
     "Robust Monorepo setup including an Express API, a React dashboard, and a published SDK"
+  ],
+    "carouselImages": [
+    "/assets/projects/sequential.png",
+    "/assets/projects/sequential-img1.png",
+    "/assets/projects/sequential-img2.png",
+    "/assets/projects/sequential-img3.png",
+    "/assets/projects/sequential-img4.png"
   ],
   "tags": [
     "Node.js",
@@ -514,8 +528,8 @@ export const projects = [
   "type": "infrastructure",
   "caseStudy": {
     "label": "Solving the sequential bottleneck",
-    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=90",
-    "detailImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=90",
+    "image": "/assets/projects/sequential-img2.png",
+    "detailImage": "/assets/projects/sequential-img3.png",
     "why": "Current AI agents research the web one URL at a time, resulting in high latency, coverage gaps (like JS-rendered SPAs), and opaque operations. Sequential AI overcomes this bottleneck by parallelizing the research process.",
     "how": "Using a Node.js/Express server backed by BullMQ and Redis, Sequential fans out search (Serper API) and scrape (Playwright) jobs to a worker pool. An LLM synthesizes the gathered data into a single cited response, while users track the progress live over an SSE stream.",
     "decisions": [
@@ -538,13 +552,19 @@ export const projects = [
 {
   "name": "Devplex AI",
   "slug": "devplex-ai",
-  "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85",
+  "image": "/assets/projects/devplex-img.png",
   "title": "AI-powered full-stack application and website generator platform",
   "description": "An intelligent MVP generator platform that builds production-ready full-stack applications and websites in under 60 seconds using streaming LLMs, live in-browser WebContainer previews, and real-time Monaco editor orchestration.",
   "highlights": [
     "Instant full-stack app generation streaming from Claude 3.7 Sonnet & Gemini Pro via OpenRouter",
     "In-browser live preview execution using WebContainers, Sandpack, and Xterm terminal integration",
     "Complete authentication suite with Google/GitHub OAuth, token-based usage metering, and Cloudinary storage"
+  ],
+  "carouselImages": [
+     "/assets/projects/devplex-img.png",
+    "/assets/projects/devplex-img1.png",
+    "/assets/projects/devplex-img2.png",
+    "/assets/projects/devplex-img3.png"
   ],
   "tags": [
     "React",
@@ -570,8 +590,8 @@ export const projects = [
   "type": "ai-platform",
   "caseStudy": {
     "label": "Instant MVP generation at scale",
-    "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2200&q=90",
-    "detailImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1800&q=90",
+    "image": "/assets/projects/devplex-img2.png",
+    "detailImage": "/assets/projects/devplex-img3.png",
     "why": "Building custom full-stack web applications from scratch is a time-consuming process for developers and startup teams. Devplex AI collapses the prompt-to-production lifecycle into under 60 seconds by generating frontend code, API endpoints, database schemas, and running them live in the browser.",
     "how": "Devplex AI utilizes a modern MERN architecture integrated with OpenRouter for multi-model AI inference. The React frontend combines WebContainers, Sandpack, and Monaco Editor for real-time live preview and editing. The Express/MongoDB backend handles prompt processing, web scraping website cloning, user token accounting, and multi-gateway payments.",
     "decisions": [
@@ -594,7 +614,7 @@ export const projects = [
  {
   "name": "PlaceMate AI",
   "slug": "placemate-ai",
-  "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85",
+  "image": "/assets/projects/placemateai-img.png",
   "title": "Your ultimate AI companion for interview preparation and assessment",
   "description": "An AI-powered interview preparation platform offering realistic voice interviews, ATS resume parsing, collaborative group discussions, and live AI proctoring.",
   "highlights": [
@@ -620,7 +640,14 @@ export const projects = [
   ],
   "color": "#4F46E5",
   "shade": "#3730A3",
-  "type": "education",
+   "type": "education",
+      "carouselImages": [
+    "/assets/projects/placemateai-img.png",
+    "/assets/projects/placemateai-img1.png",
+    "/assets/projects/placemateai-img2.png",
+    "/assets/projects/placemateai-img3.png",
+    
+  ],
   "caseStudy": {
     "label": "Mastering the interview",
     "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2200&q=90",
@@ -648,13 +675,24 @@ export const projects = [
 {
   "name": "EVSync",
   "slug": "evsync",
-  "image": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=85",
+  "image": "/assets/projects/evsync-img1.png",
   "title": "EV Charging Station Locator & Slot Booking System",
   "description": "A comprehensive mobility application to locate nearby EV charging stations, check real-time availability, book charging slots, and plan trips with optimal charging stops.",
   "highlights": [
     "Interactive map integration for station discovery and trip route planning",
     "Slot booking backend engine to reserve time slots and prevent double-booking",
     "Real-time charger status updates (Available/In-use/Offline) via WebSockets"
+  ],
+  "carouselImages": [
+    "/assets/projects/evsync-img.png",
+    "/assets/projects/evsync-img1.png",
+    "/assets/projects/evsync-img2.png",
+    "/assets/projects/evsync-img3.png",
+    "/assets/projects/evsync-img4.png",
+    "/assets/projects/evsync-img5.png",
+    "/assets/projects/evsync-img6.png",
+    "/assets/projects/evsync-img7.png",
+    "/assets/projects/evsync-img8.png"
   ],
   "tags": [
     "Node.js",
@@ -674,8 +712,8 @@ export const projects = [
   "type": "application",
   "caseStudy": {
     "label": "Streamlining EV charging infrastructure",
-    "image": "https://images.unsplash.com/photo-1620804473855-4672e399583b?auto=format&fit=crop&w=2200&q=90",
-    "detailImage": "https://images.unsplash.com/photo-1560790671-b76ca4de55ef?auto=format&fit=crop&w=1800&q=90",
+    "image": "/assets/projects/evsync-img2.png",
+    "detailImage": "/assets/projects/evsync-img3.png",
     "why": "EV owners frequently experience 'range anxiety' and unpredictable waiting times at charging stations. A unified platform is necessary to discover stations, verify real-time availability, and secure charging slots in advance to optimize the travel experience.",
     "how": "EVSync leverages a modern MERN stack architecture with React and Vite on the frontend, and Node.js with Express on the backend. It integrates Leaflet for interactive mapping and trip routing, and uses Socket.io for pushing real-time hardware status updates to users.",
     "decisions": [
@@ -698,13 +736,21 @@ export const projects = [
 {
   "name": "Learnexa",
   "slug": "learnexa",
-  "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85",
+  "image": "/assets/projects/learnexa-img1.png",
   "title": "AI-Powered Quiz & Learning Platform",
   "description": "An intelligent learning management platform that dynamically generates quizzes from PDF documents using AI, supports interactive coding challenges, and tracks user progress.",
   "highlights": [
     "Automated quiz generation from uploaded PDF documents using OCR and AI",
     "Integrated code editor for programming-based assessments",
     "Comprehensive user authentication and dashboard with progress tracking"
+  ],
+  "carouselImages": [
+    "/assets/projects/learnexa-img.png",
+    "/assets/projects/learnexa-img1.png",
+    "/assets/projects/learnexa-img2.png",
+    "/assets/projects/learnexa-img3.png",
+    "/assets/projects/learnexa-img4.png",
+    "/assets/projects/learnexa-img5.png"
   ],
   "tags": [
     "Node.js",
@@ -726,8 +772,8 @@ export const projects = [
   "type": "application",
   "caseStudy": {
     "label": "Revolutionizing learning with AI",
-    "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2200&q=90",
-    "detailImage": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=90",
+    "image": "/assets/projects/learnexa-img2.png",
+    "detailImage": "/assets/projects/learnexa-img3.png",
     "why": "Creating effective assessments from study materials is often a time-consuming manual process for educators and students. A platform that can automatically analyze content and generate relevant questions accelerates learning and improves retention.",
     "how": "Learnexa utilizes a MERN stack architecture, employing React and Vite on the frontend alongside Framer Motion for a fluid UI. The backend integrates advanced document parsing tools (PDF-parse, Tesseract OCR) to extract text, which is then processed to dynamically generate interactive quizzes and coding challenges via the Monaco Editor.",
     "decisions": [
@@ -952,8 +998,8 @@ export const footerGroups = [
       { label: "Book a call", href: "#contact" },
       { label: "Links", href: "#" },
       { label: "RSS", href: "#" },
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
     ],
   },
 ];
@@ -974,3 +1020,217 @@ export const heroPortraits = [
     rotation: "8deg",
   },
 ];
+
+export const privacyPolicy = {
+  title: "Privacy Policy",
+  lastUpdated: "October 9, 2026",
+  content: [
+    {
+      heading: "Introduction",
+      text: "Thank you for visiting my portfolio. I respect your privacy and am committed to protecting any personal data you may provide while using this website."
+    },
+    {
+      heading: "Information We Collect",
+      text: "The only personal information collected on this website is the data you voluntarily submit through the Contact Form. This may include your name, email address, and the content of your message."
+    },
+    {
+      heading: "How We Use Your Information",
+      text: "The information you provide via the Contact Form is strictly used for the purpose of communicating with you regarding your inquiry, freelance opportunities, or project discussions. We do not use your information for marketing purposes without your explicit consent."
+    },
+    {
+      heading: "Data Sharing and Security",
+      text: "Your personal information is not sold, traded, or rented to third parties. We take reasonable precautions to protect your data from unauthorized access or disclosure."
+    },
+    {
+      heading: "Contact Us",
+      text: "If you have any questions about this Privacy Policy, please contact me directly via the provided email or contact form on this website."
+    }
+  ]
+};
+
+export const educationItems = [
+  {
+    period: "2022 — 2026",
+    organization: "Sagar Institute Of Science, Technology & Research, Bhopal(MP)",
+    role: "Bachelor of Engineering — Computer Engineering",
+    location: "Bhopal, Madhya Pradesh",
+    arrangement: "On Campus",
+    mark: "education",
+    grade: "CGPA: 7.85 / 10",
+    points: [
+      {
+        title: "Core specialization",
+        detail:
+          "Studied Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, and Software Engineering.",
+      },
+      {
+        title: "Final Year Project",
+        detail:
+          "Built a full-stack AI-powered placement preparation platform with real-time coding assessment and peer collaboration.",
+      },
+    ],
+    subjects: [
+      "Data Structures",
+      "Algorithms",
+      "Operating Systems",
+      "DBMS",
+      "Computer Networks",
+      "Software Engineering",
+      "Web Development",
+      "Machine Learning",
+      "Cloud Computing",
+    ],
+    activities: [
+      { label: "Hackathons", detail: "Participated in 5+ national-level hackathons" },
+      { label: "Open Source", detail: "Active contributor to open-source repositories" },
+      { label: "Tech Club", detail: "Core member of the college tech & coding club" },
+    ],
+  },
+  {
+    period: "2020 — 2022",
+    organization: "Govt. Excellence Higher Secondary School, Sausar",
+    role: "Higher Secondary Certificate (HSC) — Science (PCM)",
+    location: "Sausar, Madhya Pradesh",
+    arrangement: "On Campus",
+    mark: "education",
+    grade: "Percentage: 68.8%",
+    points: [
+      {
+        title: "Stream",
+        detail:
+          "Physics, Chemistry, Mathematics with Computer Science as an optional subject.",
+      },
+    ],
+    subjects: [
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Computer Science",
+      "English",
+    ],
+    activities: [
+      { label: "Science Exhibition", detail: "Represented school at district-level science fair" },
+    ],
+  },
+];
+
+export const awardsItems = [
+
+  {
+    title: "SISTec Innovation Hackathon Winner",
+    issuer: "SISTec Ratibad, Bhopal, MP",
+    year: "2025",
+    description:
+      `We did it! 🥳 Excited to share that our team secured the shared third prize at the SISTec Innovation Hackathon 2025! 🚀 It was an incredible journey filled with creativity, collaboration, and innovation — from brainstorming unique ideas to turning them into a working prototype under pressure. 💡💻🔥
+This event truly tested our problem-solving skills and pushed us to think beyond the ordinary. A huge thanks to my amazing teammates for their dedication and teamwork — we made it happen together! 🙌
+Granted to the organizers, mentors, and judges for providing such a motivating platform for young innovators to bring their ideas to life. 🌟
+This recognition inspires me to keep building, learning, and innovating for real-world impact. 💪
+#Hackathon #Innovation #TechCommunity #Teamwork #Learning #Creativity #GrowthMindset #SISTec #Technology`,
+    images: [
+      "/assets/awards/sih1.jpg",
+      "/assets/awards/sih2.jpg",
+      "/assets/awards/sih3.jpg",
+          "/assets/awards/sih4.jpg",
+    ],
+    color: "#46ECD5",
+  },
+  {
+    title: "National Science Day Project Expo 2025",
+    issuer: "GitHub India",
+    year: "2025",
+    description:`🎉 Team CodeX Wins at National Science Day Project Expo 2025! 🚀🏆
+Excited to share that Team CodeX from the CSE branch emerged victorious at the National Science Day Project Expo 2025, organized by Sagar Institute of Science, Technology & Research (SISTec-R) on February 28!
+This journey was an incredible learning experience, filled with innovation, teamwork, and problem-solving. Winning alongside my amazing teammates Lucky Paswan and Sultan Alam made it even more special! Grateful for the recognition and the monetary reward—it’s a huge motivation to keep pushing the boundaries of technology.
+A big thank you to everyone who supported us! Looking forward to more opportunities to innovate and grow. 🚀💡
+#TeamCodeX #NationalScienceDay #SISTecR #Innovation #TechForFuture #Gratitude #WinningMoment`,
+    images: [
+      "/assets/awards/science-day1.jpg",
+       "/assets/awards/science-day2.jpg",
+    ],
+    color: "#FB64B6",
+  },
+];
+
+export const certificatesItems = [
+  {
+    title: "CCNA: Introduction to Networks",
+    issuer: "Cisco Networking Academy",
+    year: "2024",
+    description: "Completed the first course of the Cisco CCNA curriculum — covering networking fundamentals, IP addressing, Ethernet, and routing concepts.",
+    file: "/assets/certificates/ccna1.png",
+    type: "pdf",
+    color: "#60A5FA",
+  },
+  {
+    title: "CCNA: Switching, Routing & Wireless Essentials",
+    issuer: "Cisco Networking Academy",
+    year: "2024",
+    description: "Covered VLANs, inter-VLAN routing, STP, EtherChannel, DHCPv4, SLAAC, and wireless LAN configuration.",
+    file: "/assets/certificates/ccna2.png",
+    type: "image",
+    color: "#38BDF8",
+  },
+  {
+    title: "CCNA: Enterprise Networking, Security & Automation",
+    issuer: "Cisco Networking Academy",
+    year: "2024",
+    description: "Advanced topics including OSPF, network security concepts, ACLs, NAT, QoS, network management, and automation fundamentals.",
+    file: "/assets/certificates/ccna3.png",
+    type: "image",
+    color: "#818CF8",
+  },
+  {
+    title: "NCC Certificate",
+    issuer: "National Cadet Corps (NCC), India",
+    year: "2022",
+    description: "Awarded NCC certificate for active participation and training in the National Cadet Corps, demonstrating discipline, teamwork, and leadership.",
+    file: "/assets/certificates/ncc.png",
+    type: "image",
+    color: "#34D399",
+  },
+  {
+    title: "Cyber Security Essentials",
+    issuer: "Cisco Networking Academy",
+    year: "2024",
+    description: "Gained foundational knowledge in cybersecurity — threat landscape, attack methodologies, cryptography, firewalls, and security best practices.",
+    file: "/assets/certificates/cybersecurity-essentials.png",
+    type: "image",
+    color: "#FBBF24",
+  },
+  {
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    year: "2023",
+    description: "Introductory course on cybersecurity awareness — online safety, privacy, organisational security, and the global implications of cyber threats.",
+    file: "/assets/certificates/cybersecurity.png",
+    type: "image",
+    color: "#F472B6",
+  },
+];
+
+export const termsOfService = {
+  title: "Terms of Service",
+  lastUpdated: "October 9, 2026",
+  content: [
+    {
+      heading: "Acceptance of Terms",
+      text: "By accessing and using this portfolio website, you accept and agree to be bound by the terms and provisions of this agreement."
+    },
+    {
+      heading: "Use of the Website",
+      text: "This website is for informational and portfolio display purposes. The content provided here, including text, graphics, and code, is owned by Yash Tupkar unless otherwise noted."
+    },
+    {
+      heading: "User Submissions",
+      text: "When you use the Contact Form, you agree to provide accurate information and not to use the form for spam, harassment, or any illegal activities."
+    },
+    {
+      heading: "Intellectual Property",
+      text: "All case studies, project details, and code snippets shown are either my personal property or shared with permission. You may not reproduce or use them for commercial purposes without prior consent."
+    },
+    {
+      heading: "Modifications",
+      text: "I reserve the right to modify these Terms at any time. Your continued use of the website following any changes signifies your acceptance of the revised Terms."
+    }
+  ]
+};

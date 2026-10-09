@@ -109,10 +109,10 @@ export default function Explore() {
   return (
     <section id="explore" className="pb-20">
       <div className="mx-auto w-[min(100%-40px,1180px)]">
-        <SectionTitle eyebrow="Explore">
-          Find your way{" "}
+        <SectionTitle eyebrow="Navigate">
+          Dive{" "}
           <span className="font-serif italic text-transparent bg-accent bg-clip-text">
-            around
+            deeper
           </span>
         </SectionTitle>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">

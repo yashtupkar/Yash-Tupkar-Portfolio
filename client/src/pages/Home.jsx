@@ -14,6 +14,7 @@ import Oneko from "react-cursor-cat";
 import GitHubContributions from "@/components/GitHubContributions.jsx";
 import BentoGrid from "@/components/BentoGrid.jsx";
 import PageFrame from "../components/PageFrame.jsx";
+import { StackShowcase } from "./About.jsx";
 
 export default function Home() {
   const [theme, setTheme] = usePortfolioTheme();
@@ -82,7 +83,7 @@ export default function Home() {
           <About />
           <GitHubContributions />
           <Work />
-
+<StackShowcase/>
           <Testimonials />
 
           <ContactForm />

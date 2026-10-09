@@ -12,7 +12,7 @@ const themes = {
     "--muted": "#A1A1A1",
     "--faint": "#737373",
     "--accent-grad":
-      "linear-gradient(100deg,#FDA5D5 0%,#FB64B6 50%,#46ECD5 100%)",
+      "linear-gradient(100deg, #8B5CF6 0%, #FB64B6 50%, #FF4545 100%)",
     "--glow": "rgba(251,100,182,.22)",
     "--nav-bg": "rgba(23,23,23,.72)",
   },
@@ -26,7 +26,7 @@ const themes = {
     "--text": "#171717",
     "--muted": "#737373",
     "--faint": "#A1A1A1",
-    "--accent-grad": "linear-gradient(100deg,#FB64B6 0%,#1447E6 100%)",
+    "--accent-grad": "linear-gradient(100deg, #8B5CF6 0%, #FB64B6 50%, #FF4545 100%)",
     "--glow": "rgba(251,100,182,.15)",
     "--nav-bg": "rgba(255,255,255,.8)",
   },
