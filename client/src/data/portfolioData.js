@@ -942,31 +942,31 @@ export const testimonials = [
 export const socialLinks = [
   {
     label: "Instagram",
-    icon: "skill-icons:instagram.svg",
+    icon: "skill-icons:instagram",
     url: "https://www.instagram.com/_yash_tupkar_/?hl=en",
     size: 22,
   },
   {
     label: "LinkedIn",
-    icon: "logos:linkedin-icon.svg",
+    icon: "logos:linkedin-icon",
     url: "https://www.linkedin.com/in/yash-tupkar/",
     size: 22,
   },
   {
     label: "GitHub",
-    icon: "mdi:github.svg?color=white",
+    icon: "mdi:github",
     url: "https://github.com/yashtupkar",
     size: 26,
   },
   {
     label: "WhatsApp",
-    icon: "logos:whatsapp-icon.svg",
+    icon: "logos:whatsapp-icon",
     url: "https://wa.me/917898297769",
     size: 22,
   },
   {
     label: "Email",
-    icon: "logos:google-gmail.svg",
+    icon: "logos:google-gmail",
     url: "mailto:yashtupkar6@gmail.com",
     size: 22,
   },
