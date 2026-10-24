@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Yash Tupkar",
   profileImage:
-    "/assets/yash.jpg",
+    "/assets/yash.webp",
   title: "Full Stack Engineer",
   availability: "Remote from India · 2+ years building",
   launch: "PlaceMateAI",
@@ -450,7 +450,7 @@ export const projects = [
     status:"in-progress",
     githubLink: "https://github.com/yashtupkar/Callify.git",
     image:
-      "/assets/projects/callify-img.png",
+      "/assets/projects/callify-img.webp",
     title:
       "Real-time AI voice service integrated with WhatsApp and telecommunications",
     description:
@@ -465,16 +465,16 @@ export const projects = [
     shade: "#A82466",
     type: "voice",
     "carouselImages": [
-      "/assets/projects/callify-img.png",
-      "/assets/projects/callify-img1.png",
-        "/assets/projects/callify-img2.png",
-         "/assets/projects/callify-img3.png",
+      "/assets/projects/callify-img.webp",
+      "/assets/projects/callify-img1.webp",
+        "/assets/projects/callify-img2.webp",
+         "/assets/projects/callify-img3.webp",
 
   ],
     caseStudy: {
       label: "AI-driven communication",
-      image: "/assets/projects/callify-img.png",
-      detailImage: "/assets/projects/callify-img1.png",
+      image: "/assets/projects/callify-img.webp",
+      detailImage: "/assets/projects/callify-img1.webp",
       why: "Traditional voice and text bots are rigid and unnatural. Callify brings real-time, low-latency conversational AI to the channels where users already are, like WhatsApp and phone calls.",
       how: "By orchestrating multiple AI services—OpenAI for reasoning, Deepgram for transcription, and ElevenLabs for voice—Callify creates a fluid interaction loop. The backend manages WebSockets and telephony integrations to ensure minimal latency.",
       decisions: [
@@ -501,7 +501,7 @@ export const projects = [
     githubLink: "https://github.com/sequential-ai/sequential.git",
     year:"2026",
   "slug": "sequential-ai",
-  "image": "/assets/projects/sequential-img.png",
+  "image": "/assets/projects/sequential.webp",
   "title": "Parallel web-research API platform built for AI agents",
   "description": "Fan a single research query out across a pool of parallel workers—each independently searching and extracting content—then synthesize everything into a single cited answer.",
   "highlights": [
@@ -510,11 +510,11 @@ export const projects = [
     "Robust Monorepo setup including an Express API, a React dashboard, and a published SDK"
   ],
     "carouselImages": [
-    "/assets/projects/sequential.png",
-    "/assets/projects/sequential-img1.png",
-    "/assets/projects/sequential-img2.png",
-    "/assets/projects/sequential-img3.png",
-    "/assets/projects/sequential-img4.png"
+    "/assets/projects/sequential.webp",
+    "/assets/projects/sequential-img1.webp",
+    "/assets/projects/sequential-img2.webp",
+    "/assets/projects/sequential-img3.webp",
+    "/assets/projects/sequential-img4.webp"
   ],
   "tags": [
     "Node.js",
@@ -536,8 +536,8 @@ export const projects = [
   "type": "infrastructure",
   "caseStudy": {
     "label": "Solving the sequential bottleneck",
-    "image": "/assets/projects/sequential.png",
-    "detailImage": "/assets/projects/sequential-img1.png",
+    "image": "/assets/projects/sequential.webp",
+    "detailImage": "/assets/projects/sequential-img1.webp",
     "why": "Current AI agents research the web one URL at a time, resulting in high latency, coverage gaps (like JS-rendered SPAs), and opaque operations. Sequential AI overcomes this bottleneck by parallelizing the research process.",
     "how": "Using a Node.js/Express server backed by BullMQ and Redis, Sequential fans out search (Serper API) and scrape (Playwright) jobs to a worker pool. An LLM synthesizes the gathered data into a single cited response, while users track the progress live over an SSE stream.",
     "decisions": [
@@ -565,7 +565,7 @@ export const projects = [
     status:"completed",
     githubLink: "https://github.com/devplex-ai/Devplex-AI.git",
 
-  "image": "/assets/projects/devplex-img.png",
+  "image": "/assets/projects/devplex-img.webp",
   "title": "AI-powered full-stack application and website generator platform",
   "description": "An intelligent MVP generator platform that builds production-ready full-stack applications and websites in under 60 seconds using streaming LLMs, live in-browser WebContainer previews, and real-time Monaco editor orchestration.",
   "highlights": [
@@ -574,10 +574,10 @@ export const projects = [
     "Complete authentication suite with Google/GitHub OAuth, token-based usage metering, and Cloudinary storage"
   ],
   "carouselImages": [
-     "/assets/projects/devplex-img.png",
-    "/assets/projects/devplex-img1.png",
-    "/assets/projects/devplex-img2.png",
-    "/assets/projects/devplex-img3.png"
+     "/assets/projects/devplex-img.webp",
+    "/assets/projects/devplex-img1.webp",
+    "/assets/projects/devplex-img2.webp",
+    "/assets/projects/devplex-img3.webp"
   ],
   "tags": [
     "React",
@@ -603,8 +603,8 @@ export const projects = [
   "type": "ai-platform",
   "caseStudy": {
     "label": "Instant MVP generation at scale",
-    "image": "/assets/projects/devplex-img.png",
-    "detailImage": "/assets/projects/devplex-img2.png",
+    "image": "/assets/projects/devplex-img.webp",
+    "detailImage": "/assets/projects/devplex-img2.webp",
     "why": "Building custom full-stack web applications from scratch is a time-consuming process for developers and startup teams. Devplex AI collapses the prompt-to-production lifecycle into under 60 seconds by generating frontend code, API endpoints, database schemas, and running them live in the browser.",
     "how": "Devplex AI utilizes a modern MERN architecture integrated with OpenRouter for multi-model AI inference. The React frontend combines WebContainers, Sandpack, and Monaco Editor for real-time live preview and editing. The Express/MongoDB backend handles prompt processing, web scraping website cloning, user token accounting, and multi-gateway payments.",
     "decisions": [
@@ -632,7 +632,7 @@ export const projects = [
     status:"completed",
     githubLink: "https://github.com/yashtupkar/InterviewMate.git",
 
-  "image": "/assets/projects/placemateai-img.png",
+  "image": "/assets/projects/placemateai-img.webp",
   "title": "Your ultimate AI companion for interview preparation and assessment",
   "description": "An AI-powered interview preparation platform offering realistic voice interviews, ATS resume parsing, collaborative group discussions, and live AI proctoring.",
   "highlights": [
@@ -660,16 +660,16 @@ export const projects = [
   "shade": "#3730A3",
    "type": "education",
       "carouselImages": [
-    "/assets/projects/placemateai-img.png",
-    "/assets/projects/placemateai-img1.png",
-    "/assets/projects/placemateai-img2.png",
-    "/assets/projects/placemateai-img3.png",
+    "/assets/projects/placemateai-img.webp",
+    "/assets/projects/placemateai-img1.webp",
+    "/assets/projects/placemateai-img2.webp",
+    "/assets/projects/placemateai-img3.webp",
     
   ],
   "caseStudy": {
     "label": "Mastering the interview",
-    "image": "/assets/projects/placemateai-img.png",
-    "detailImage": "/assets/projects/placemateai-img1.png",
+    "image": "/assets/projects/placemateai-img.webp",
+    "detailImage": "/assets/projects/placemateai-img1.webp",
     "why": "Preparing for interviews often lacks realistic feedback and environment simulation. PlaceMate AI bridges this gap by providing an immersive, AI-driven environment that evaluates both technical skills and behavioral responses.",
     "how": "Using a robust Node.js backend integrated with OpenAI for conversational intelligence, and a React frontend utilizing TensorFlow.js for live proctoring, it delivers real-time, actionable feedback across multiple interview formats.",
     "decisions": [
@@ -697,7 +697,7 @@ export const projects = [
     status:"completed",
     githubLink: "https://github.com/yashtupkar/EVSync.git",
 
-  "image": "/assets/projects/evsync-img1.png",
+  "image": "/assets/projects/evsync-img1.webp",
   "title": "EV Charging Station Locator & Slot Booking System",
   "description": "A comprehensive mobility application to locate nearby EV charging stations, check real-time availability, book charging slots, and plan trips with optimal charging stops.",
   "highlights": [
@@ -706,15 +706,15 @@ export const projects = [
     "Real-time charger status updates (Available/In-use/Offline) via WebSockets"
   ],
   "carouselImages": [
-    "/assets/projects/evsync-img.png",
-    "/assets/projects/evsync-img1.png",
-    "/assets/projects/evsync-img2.png",
-    "/assets/projects/evsync-img3.png",
-    "/assets/projects/evsync-img4.png",
-    "/assets/projects/evsync-img5.png",
-    "/assets/projects/evsync-img6.png",
-    "/assets/projects/evsync-img7.png",
-    "/assets/projects/evsync-img8.png"
+    "/assets/projects/evsync-img.webp",
+    "/assets/projects/evsync-img1.webp",
+    "/assets/projects/evsync-img2.webp",
+    "/assets/projects/evsync-img3.webp",
+    "/assets/projects/evsync-img4.webp",
+    "/assets/projects/evsync-img5.webp",
+    "/assets/projects/evsync-img6.webp",
+    "/assets/projects/evsync-img7.webp",
+    "/assets/projects/evsync-img8.webp"
   ],
   "tags": [
     "Node.js",
@@ -734,8 +734,8 @@ export const projects = [
   "type": "application",
   "caseStudy": {
     "label": "Streamlining EV charging infrastructure",
-    "image": "/assets/projects/evsync-img.png",
-    "detailImage": "/assets/projects/evsync-img1.png",
+    "image": "/assets/projects/evsync-img.webp",
+    "detailImage": "/assets/projects/evsync-img1.webp",
     "why": "EV owners frequently experience 'range anxiety' and unpredictable waiting times at charging stations. A unified platform is necessary to discover stations, verify real-time availability, and secure charging slots in advance to optimize the travel experience.",
     "how": "EVSync leverages a modern MERN stack architecture with React and Vite on the frontend, and Node.js with Express on the backend. It integrates Leaflet for interactive mapping and trip routing, and uses Socket.io for pushing real-time hardware status updates to users.",
     "decisions": [
@@ -762,7 +762,7 @@ export const projects = [
       liveLink: "https://learnexa.xyz",
   status: "completed",
     githubLink:"https://github.com/yashtupkar/Learnexa-AI-Powered-Learning-Platform.git",
-  "image": "/assets/projects/learnexa-img1.png",
+  "image": "/assets/projects/learnexa-img1.webp",
   "title": "AI-Powered Quiz & Learning Platform",
   "description": "An intelligent learning management platform that dynamically generates quizzes from PDF documents using AI, supports interactive coding challenges, and tracks user progress.",
   "highlights": [
@@ -771,12 +771,12 @@ export const projects = [
     "Comprehensive user authentication and dashboard with progress tracking"
   ],
   "carouselImages": [
-    "/assets/projects/learnexa-img.png",
-    "/assets/projects/learnexa-img1.png",
-    "/assets/projects/learnexa-img2.png",
-    "/assets/projects/learnexa-img3.png",
-    "/assets/projects/learnexa-img4.png",
-    "/assets/projects/learnexa-img5.png"
+    "/assets/projects/learnexa-img.webp",
+    "/assets/projects/learnexa-img1.webp",
+    "/assets/projects/learnexa-img2.webp",
+    "/assets/projects/learnexa-img3.webp",
+    "/assets/projects/learnexa-img4.webp",
+    "/assets/projects/learnexa-img5.webp"
   ],
   "tags": [
     "Node.js",
@@ -798,8 +798,8 @@ export const projects = [
   "type": "application",
   "caseStudy": {
     "label": "Revolutionizing learning with AI",
-    "image": "/assets/projects/learnexa-img.png",
-    "detailImage": "/assets/projects/learnexa-img1.png",
+    "image": "/assets/projects/learnexa-img.webp",
+    "detailImage": "/assets/projects/learnexa-img1.webp",
     "why": "Creating effective assessments from study materials is often a time-consuming manual process for educators and students. A platform that can automatically analyze content and generate relevant questions accelerates learning and improves retention.",
     "how": "Learnexa utilizes a MERN stack architecture, employing React and Vite on the frontend alongside Framer Motion for a fluid UI. The backend integrates advanced document parsing tools (PDF-parse, Tesseract OCR) to extract text, which is then processed to dynamically generate interactive quizzes and coding challenges via the Monaco Editor.",
     "decisions": [
@@ -1126,10 +1126,10 @@ Granted to the organizers, mentors, and judges for providing such a motivating p
 This recognition inspires me to keep building, learning, and innovating for real-world impact. 💪
 #Hackathon #Innovation #TechCommunity #Teamwork #Learning #Creativity #GrowthMindset #SISTec #Technology`,
     images: [
-      "/assets/awards/sih1.jpg",
-      "/assets/awards/sih2.jpg",
-      "/assets/awards/sih3.jpg",
-          "/assets/awards/sih4.jpg",
+      "/assets/awards/sih1.webp",
+      "/assets/awards/sih2.webp",
+      "/assets/awards/sih3.webp",
+          "/assets/awards/sih4.webp",
     ],
     color: "#46ECD5",
   },
@@ -1143,8 +1143,8 @@ This journey was an incredible learning experience, filled with innovation, team
 A big thank you to everyone who supported us! Looking forward to more opportunities to innovate and grow. 🚀💡
 #TeamCodeX #NationalScienceDay #SISTecR #Innovation #TechForFuture #Gratitude #WinningMoment`,
     images: [
-      "/assets/awards/science-day1.jpg",
-       "/assets/awards/science-day2.jpg",
+      "/assets/awards/science-day1.webp",
+       "/assets/awards/science-day2.webp",
     ],
     color: "#FB64B6",
   },
@@ -1156,7 +1156,7 @@ export const certificatesItems = [
     issuer: "Cisco Networking Academy",
     year: "2024",
     description: "Completed the first course of the Cisco CCNA curriculum — covering networking fundamentals, IP addressing, Ethernet, and routing concepts.",
-    file: "/assets/certificates/ccna1.png",
+    file: "/assets/certificates/ccna1.webp",
     type: "pdf",
     color: "#60A5FA",
   },
@@ -1165,7 +1165,7 @@ export const certificatesItems = [
     issuer: "Cisco Networking Academy",
     year: "2024",
     description: "Covered VLANs, inter-VLAN routing, STP, EtherChannel, DHCPv4, SLAAC, and wireless LAN configuration.",
-    file: "/assets/certificates/ccna2.png",
+    file: "/assets/certificates/ccna2.webp",
     type: "image",
     color: "#38BDF8",
   },
@@ -1174,7 +1174,7 @@ export const certificatesItems = [
     issuer: "Cisco Networking Academy",
     year: "2024",
     description: "Advanced topics including OSPF, network security concepts, ACLs, NAT, QoS, network management, and automation fundamentals.",
-    file: "/assets/certificates/ccna3.png",
+    file: "/assets/certificates/ccna3.webp",
     type: "image",
     color: "#818CF8",
   },
@@ -1183,7 +1183,7 @@ export const certificatesItems = [
     issuer: "National Cadet Corps (NCC), India",
     year: "2022",
     description: "Awarded NCC certificate for active participation and training in the National Cadet Corps, demonstrating discipline, teamwork, and leadership.",
-    file: "/assets/certificates/ncc.png",
+    file: "/assets/certificates/ncc.webp",
     type: "image",
     color: "#34D399",
   },
@@ -1192,7 +1192,7 @@ export const certificatesItems = [
     issuer: "Cisco Networking Academy",
     year: "2024",
     description: "Gained foundational knowledge in cybersecurity — threat landscape, attack methodologies, cryptography, firewalls, and security best practices.",
-    file: "/assets/certificates/cybersecurity-essentials.png",
+    file: "/assets/certificates/cybersecurity-essentials.webp",
     type: "image",
     color: "#FBBF24",
   },
@@ -1201,7 +1201,7 @@ export const certificatesItems = [
     issuer: "Cisco Networking Academy",
     year: "2023",
     description: "Introductory course on cybersecurity awareness — online safety, privacy, organisational security, and the global implications of cyber threats.",
-    file: "/assets/certificates/cybersecurity.png",
+    file: "/assets/certificates/cybersecurity.webp",
     type: "image",
     color: "#F472B6",
   },

@@ -8,7 +8,7 @@
 @tailwind utilities;
 
 #oneko {
-  background-image: url("/oneko-realistic.png") !important;
+  background-image: url("/oneko-realistic.webp") !important;
   background-size: 256px 128px;
   filter: none;
   mix-blend-mode: normal;

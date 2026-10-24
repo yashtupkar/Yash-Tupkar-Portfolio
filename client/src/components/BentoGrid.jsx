@@ -483,7 +483,7 @@ export default function BentoGrid() {
           Clean code, pixel-perfect UI, deployed &amp; scaling
         </BentoHeading>
         <img
-          src="/assets/code.png"
+          src="/assets/code.webp"
           alt="Codebase deployed to a live, scalable web product"
           loading="lazy"
           decoding="async"
