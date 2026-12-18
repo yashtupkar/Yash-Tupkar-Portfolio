@@ -8,7 +8,7 @@ const clientDir = path.resolve(__dirname, "..");
 const distDir = path.join(clientDir, "dist");
 const templatePath = path.join(distDir, "index.html");
 
-const SITE_URL = "https://yashtupkar.online";
+const SITE_URL = "https://www.yashtupkar.online";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-card.jpg`;
 
 function escapeHtml(value) {

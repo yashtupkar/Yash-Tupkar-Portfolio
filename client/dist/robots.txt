@@ -43,4 +43,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://yashtupkar.online/sitemap.xml
+Sitemap: https://www.yashtupkar.online/sitemap.xml

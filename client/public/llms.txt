@@ -2,8 +2,8 @@
 
 > Full-stack engineer based in India, available worldwide. Building fast, polished web & AI products with React, Next.js, Node.js, TypeScript, and PostgreSQL.
 
-- Website: https://yashtupkar.online
-- Full Dossier: https://yashtupkar.online/llms-full.txt
+- Website: https://www.yashtupkar.online
+- Full Dossier: https://www.yashtupkar.online/llms-full.txt
 - Email: yashtupkar6@gmail.com
 - X (Twitter): https://x.com/YashTupkar78
 - GitHub: https://github.com/yashtupkar
@@ -11,15 +11,15 @@
 - Instagram: https://www.instagram.com/_yash_tupkar_/?hl=en
 
 ## Core Pages
-- [Home](https://yashtupkar.online/): Portfolio overview, hero, availability, curated work, tech stack, and testimonials.
-- [About](https://yashtupkar.online/about): Work experience, open-source contributions, awards, certifications, and tech stack.
-- [Projects](https://yashtupkar.online/projects): Full gallery of shipped full-stack and AI applications.
-- [Contact](https://yashtupkar.online/contact): Direct contact form, WhatsApp, and email links.
+- [Home](https://www.yashtupkar.online/): Portfolio overview, hero, availability, curated work, tech stack, and testimonials.
+- [About](https://www.yashtupkar.online/about): Work experience, open-source contributions, awards, certifications, and tech stack.
+- [Projects](https://www.yashtupkar.online/projects): Full gallery of shipped full-stack and AI applications.
+- [Contact](https://www.yashtupkar.online/contact): Direct contact form, WhatsApp, and email links.
 
 ## Flagship Projects
-- [Callify](https://yashtupkar.online/project/callify): Real-time AI voice service integrated with WhatsApp and telecommunications (Deepgram, ElevenLabs, Node.js, PostgreSQL, Prisma).
-- [Sequential AI](https://yashtupkar.online/project/sequential-ai): AI-powered workflow and automation platform.
-- [Devplex AI](https://yashtupkar.online/project/devplex-ai): Prompt-to-production full-stack web application generator with WebContainer live preview, OAuth, and token metering.
-- [PlaceMate AI](https://yashtupkar.online/project/placemate-ai): AI interview preparation and placement readiness platform ([placemateai.com](https://placemateai.com)).
-- [EVSync](https://yashtupkar.online/project/evsync): EV charging and route synchronization web application ([ev-sync.vercel.app](https://ev-sync.vercel.app/)).
-- [Learnexa](https://yashtupkar.online/project/learnexa): AI-powered learning platform ([learnexa.xyz](https://learnexa.xyz)).
+- [Callify](https://www.yashtupkar.online/project/callify): Real-time AI voice service integrated with WhatsApp and telecommunications (Deepgram, ElevenLabs, Node.js, PostgreSQL, Prisma).
+- [Sequential AI](https://www.yashtupkar.online/project/sequential-ai): AI-powered workflow and automation platform.
+- [Devplex AI](https://www.yashtupkar.online/project/devplex-ai): Prompt-to-production full-stack web application generator with WebContainer live preview, OAuth, and token metering.
+- [PlaceMate AI](https://www.yashtupkar.online/project/placemate-ai): AI interview preparation and placement readiness platform ([placemateai.com](https://placemateai.com)).
+- [EVSync](https://www.yashtupkar.online/project/evsync): EV charging and route synchronization web application ([ev-sync.vercel.app](https://ev-sync.vercel.app/)).
+- [Learnexa](https://www.yashtupkar.online/project/learnexa): AI-powered learning platform ([learnexa.xyz](https://learnexa.xyz)).

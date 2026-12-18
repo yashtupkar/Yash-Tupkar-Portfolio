@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const SITE_URL = "https://yashtupkar.online";
+export const SITE_URL = "https://www.yashtupkar.online";
 export const DEFAULT_TITLE = "Yash Tupkar — Full Stack AI Engineer";
 export const DEFAULT_DESCRIPTION =
   "Full-stack AI Engineer building fast, polished web & AI products with React, Next.js, Node.js, and TypeScript. Based in India, available worldwide.";

@@ -6,7 +6,7 @@
 - **Location**: India (Remote, available globally)
 - **Experience**: 2+ years building production web & AI applications
 - **Tagline**: Engineering with taste. Built to scale.
-- **Canonical Website**: https://yashtupkar.online
+- **Canonical Website**: https://www.yashtupkar.online
 - **Email**: yashtupkar6@gmail.com
 - **X (Twitter)**: https://x.com/YashTupkar78 (@YashTupkar78)
 - **GitHub**: https://github.com/yashtupkar
@@ -42,6 +42,6 @@
 - **Who is Yash Tupkar?**
   Yash Tupkar is a Full Stack Engineer based in India with 2+ years of experience building scalable web applications, headless CMS architectures, and AI-powered products using React, Next.js, Node.js, TypeScript, and PostgreSQL.
 - **Is Yash Tupkar available for freelance or full-time remote work?**
-  Yes. Yash is based in India and available worldwide for remote full-stack engineering roles, freelance projects, and product collaborations via https://yashtupkar.online/contact or yashtupkar6@gmail.com.
+  Yes. Yash is based in India and available worldwide for remote full-stack engineering roles, freelance projects, and product collaborations via https://www.yashtupkar.online/contact or yashtupkar6@gmail.com.
 - **What are Yash Tupkar's flagship projects?**
   Callify (real-time AI voice & WhatsApp telephony), Devplex AI (prompt-to-production full-stack generator), PlaceMate AI (AI interview prep at placemateai.com), Learnexa (AI learning platform at learnexa.xyz), EVSync, and Sequential AI.
