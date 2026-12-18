@@ -76,13 +76,13 @@ function ProjectMock({ project }) {
   const image = (project.carouselImages && project.carouselImages[0]) || project.image;
   if (!image) return null;
   return (
-    <div className="absolute bottom-0 left-1/2 w-full max-w-[740px] h-full -translate-x-1/2 overflow-hidden rounded-t-[10px] sm:rounded-t-[14px] border-2 border-b-0 border-white/70 shadow-[0_-8px_48px_6px_rgba(0,0,0,.55),0_30px_60px_-10px_rgba(0,0,0,.7)] ring-1 ring-white/10">
+    <div className="h-full w-full overflow-hidden rounded-t-[10px] border-2 border-b-0 border-white/70 shadow-[0_-8px_48px_6px_rgba(0,0,0,.55),0_30px_60px_-10px_rgba(0,0,0,.7)] ring-1 ring-white/10 sm:rounded-t-[14px]">
       <img
         src={image}
         alt={`${project.name} preview`}
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover object-top"
       />
     </div>
   );
@@ -102,19 +102,19 @@ function GalleryProjectCard({ project, index, activeKey }) {
 
   return (
     <article className="min-w-0">
-      <div className="mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-3 font-mono text-[.62rem] uppercase tracking-[.14em] text-white/65">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="mb-3 flex items-center justify-between gap-2 border-b border-line pb-2.5 font-mono text-[.6rem] uppercase tracking-[.14em] text-muted sm:mb-4 sm:gap-3 sm:pb-3 sm:text-[.62rem]">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <span className="text-faint">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-          <span>{category}</span>
+          <span className="h-px w-6 bg-line2 sm:w-8" aria-hidden="true" />
+          <span className="truncate">{category}</span>
         </div>
-        <span className="shrink-0 rounded-full border border-white/10 bg-white/[.03] px-3 py-1.5 text-[.58rem] tracking-[.08em] text-white/65">
+        <span className="shrink-0 rounded-full border border-line2 bg-surface2 px-2.5 py-1 text-[.56rem] tracking-[.08em] text-muted sm:px-3 sm:py-1.5 sm:text-[.58rem]">
           {project.year || "2024"}
         </span>
       </div>
-      <h3 className="mb-5 font-serif text-[clamp(2rem,8vw,2.65rem)] leading-[.98] text-white min-[900px]:text-ink">
+      <h3 className="mb-4 font-serif text-[clamp(1.6rem,7vw,2.65rem)] leading-[1.02] text-ink sm:mb-5">
         <Link
           to={`/project/${project.slug}`}
           className="transition-colors hover:text-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
@@ -122,30 +122,30 @@ function GalleryProjectCard({ project, index, activeKey }) {
           {project.name}
         </Link>
       </h3>
-      <div className="project-card-frame rounded-[22px] border border-line2 p-1.5">
+      <div className="project-card-frame rounded-xl border border-line2 p-1 sm:rounded-[22px] sm:p-1.5">
         <Link
           to={`/project/${project.slug}`}
           aria-label={`Read the ${project.name} case study`}
-          className="group/project relative flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[linear-gradient(145deg,var(--project-shade)_0%,var(--project-color)_78%,var(--project-color))] shadow-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+          className="group/project relative flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-[linear-gradient(145deg,var(--project-shade)_0%,var(--project-color)_78%,var(--project-color))] shadow-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink sm:rounded-[18px]"
           style={{
             "--project-shade": project.shade,
             "--project-color": project.color,
           }}
         >
-          <div className="relative flex h-full flex-col px-4 pt-4 sm:px-6 sm:pt-6">
-            <p className="relative z-[2] max-w-[42ch] pr-8 text-[clamp(.95rem,3.5vw,1.15rem)] leading-[1.45] text-white/90">
+          <div className="relative flex flex-col px-3.5 pt-3.5 sm:px-6 sm:pt-6">
+            <p className="relative z-[2] max-w-[42ch] pr-7 text-[clamp(.88rem,3.6vw,1.15rem)] leading-[1.45] text-white/90 sm:pr-8">
               {project.title}
             </p>
-            <span className="absolute right-5 top-5 z-[2] text-white/80 transition-transform group-hover/project:translate-x-1">
+            <span className="absolute right-3.5 top-3.5 z-[2] text-white/80 transition-transform group-hover/project:translate-x-1 sm:right-5 sm:top-5">
               <ArrowRight aria-hidden="true" size={15} />
             </span>
-            <div className="relative mt-6 min-h-[200px] w-full flex-1 sm:min-h-[340px]">
+            <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden sm:mt-6">
               <ProjectMock project={project} activeKey={activeKey} />
             </div>
           </div>
         </Link>
       </div>
-      <div className="mt-4 flex  flex-wrap gap-2 overflow-hidden">
+      <div className="mt-3.5 flex flex-wrap gap-1.5 overflow-hidden sm:mt-4 sm:gap-2">
         {project.tags.slice(0, 8).map((tag) => (
           <TechBadge
             key={tag}
@@ -159,24 +159,82 @@ function GalleryProjectCard({ project, index, activeKey }) {
   );
 }
 
+function MobileHomeProjectCard({ project, index }) {
+  const category = project.type === "wallet" ? "Mobile app" : "Web app";
+  const image = (project.carouselImages && project.carouselImages[0]) || project.image;
+
+  return (
+    <article className="min-w-0">
+      {image && (
+        <Link
+          to={`/project/${project.slug}`}
+          aria-label={`Read the ${project.name} case study`}
+          className="group/project relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-line2 bg-surface shadow-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink sm:rounded-2xl"
+        >
+          <img
+            src={image}
+            alt={`${project.name} preview`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/project:scale-[1.02]"
+          />
+          <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-transform group-hover/project:-rotate-45">
+            <ArrowRight aria-hidden="true" size={14} />
+          </span>
+        </Link>
+      )}
+
+      <div className="mt-3">
+        <div className="flex items-center justify-between gap-2 font-mono text-[.58rem] uppercase tracking-[.12em] text-muted">
+          <span className="truncate">
+            {String(index + 1).padStart(2, "0")} · {category}
+          </span>
+          <span className="shrink-0 text-faint">{project.year || "2024"}</span>
+        </div>
+
+        <h3 className="mt-1 font-serif text-[clamp(1.4rem,6vw,1.9rem)] leading-[1.08] text-ink">
+          <Link
+            to={`/project/${project.slug}`}
+            className="transition-colors hover:text-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+          >
+            {project.name}
+          </Link>
+        </h3>
+
+        <p className="mt-1.5 text-[.88rem] leading-[1.48] text-muted line-clamp-2">
+          {project.title}
+        </p>
+
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {project.tags.slice(0, 6).map((tag) => (
+            <TechBadge
+              key={tag}
+              name={tag}
+              iconClassName="h-3.5 w-3.5"
+              labelClassName="text-[10px]"
+            />
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function ProjectGallery({ activeKey }) {
   return (
-    <section id="work" className="py-[clamp(70px,10vw,130px)]">
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+    <section id="work" className="py-12 sm:py-[clamp(56px,10vw,130px)]">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Masterpieces">
           Projects I'm deeply{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
             proud of
           </span>
         </SectionTitle>
-        <div className="flex flex-col gap-12 min-[900px]:hidden">
+        <div className="flex flex-col divide-y divide-line min-[900px]:hidden">
           {projects.map((project, index) => (
-            <GalleryProjectCard
-              key={project.name}
-              project={project}
-              index={index}
-              activeKey={activeKey}
-            />
+            <div key={project.name} className="py-5 first:pt-0 last:pb-0">
+              <MobileHomeProjectCard project={project} index={index} />
+            </div>
           ))}
         </div>
         <div className="hidden grid-cols-2 items-start gap-6 min-[900px]:grid">
@@ -307,15 +365,15 @@ export default function Work({ variant = "showcase" }) {
   }
 
   return (
-    <section id="work" className="py-[clamp(70px,10vw,130px)]">
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+    <section id="work" className="py-12 sm:py-[clamp(56px,10vw,130px)]">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Masterpieces">
           Projects I'm deeply{" "}
           <span className="font-serif italic text-transparent bg-accent bg-clip-text">
             proud of
           </span>
         </SectionTitle>
-        <div className="grid grid-cols-1 gap-10 min-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(280px,.75fr)] min-[900px]:gap-[clamp(44px,6vw,90px)] min-[900px]:[--project-card-height:clamp(360px,48vw,500px)]">
+        <div className="grid grid-cols-1 gap-2 sm:gap-6 min-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(280px,.75fr)] min-[900px]:gap-[clamp(44px,6vw,90px)] min-[900px]:[--project-card-height:clamp(360px,48vw,500px)]">
           {projects.map((project, index) => (
             <Fragment key={project.title}>
               {/* Desktop Spacer to ensure row height fits card */}
@@ -349,16 +407,12 @@ export default function Work({ variant = "showcase" }) {
                 }}
                 data-project-index={index}
                 aria-current={activeIndex === index ? "step" : undefined}
-                className="flex flex-col justify-center border-t border-line py-8 first:border-t-0 min-[900px]:min-h-[calc(var(--project-card-height)+28px)] min-[900px]:py-6 min-[900px]:[grid-column:2]"
+                className="flex flex-col justify-center border-t border-line py-4 first:border-t-0 first:pt-0 sm:py-6 min-[900px]:min-h-[calc(var(--project-card-height)+28px)] min-[900px]:py-6 min-[900px]:[grid-column:2]"
                 style={{ gridRow: index + 1 }}
               >
-                {/* Mobile View: Same as the image (GalleryProjectCard style) */}
-                <div className="block -mx-2 sm:-mx-4 min-[900px]:hidden">
-                  <GalleryProjectCard
-                    project={project}
-                    index={index}
-                    activeKey={activeKey}
-                  />
+                {/* Mobile View: Image card with text below */}
+                <div className="block min-[900px]:hidden">
+                  <MobileHomeProjectCard project={project} index={index} />
                 </div>
 
                 {/* Desktop View Details */}
@@ -429,7 +483,7 @@ export default function Work({ variant = "showcase" }) {
             </Fragment>
           ))}
         </div>
-        <div className="mt-[54px] text-center">
+        <div className="mt-8 text-center sm:mt-[54px]">
           <a
             href="#"
             className="group inline-flex items-center justify-between gap-3 rounded-full border border-line2 bg-surface2 py-1.5 pl-[22px] pr-1.5 text-[.95rem] transition-colors hover:border-pink"

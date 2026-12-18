@@ -38,24 +38,24 @@ export default function ContactForm({ id = "contact-form" }) {
   return (
     <section
       id={id}
-      className="border-t border-line py-[clamp(70px,10vw,120px)]"
+      className="border-t border-line py-12 sm:py-[clamp(70px,10vw,120px)]"
     >
-      <div className="mx-auto grid w-[min(100%-40px,1180px)] gap-12 min-[900px]:grid-cols-[.85fr_1.15fr] min-[900px]:gap-20">
+      <div className="mx-auto grid w-[min(100%-24px,1180px)] gap-8 sm:w-[min(100%-40px,1180px)] sm:gap-12 min-[900px]:grid-cols-[.85fr_1.15fr] min-[900px]:gap-20">
         <div>
           <span className="font-mono text-[.72rem] uppercase tracking-[.18em] text-muted">
             Start a conversation
           </span>
-          <h2 className="mt-4 max-w-[12ch] font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[.98] text-ink">
+          <h2 className="mt-3 max-w-[12ch] font-serif text-[clamp(2rem,8.5vw,4.5rem)] leading-[.98] text-ink sm:mt-4">
             Have something in mind?
           </h2>
-          <p className="mt-6 max-w-[42ch] text-[1.02rem] leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42ch] text-[.95rem] leading-relaxed text-muted sm:mt-6 sm:text-[1.02rem]">
             Tell me a little about what you're working on. I'll get back to you
             as soon as I can.
           </p>
           <SocialIcons className="mt-4 justify-start"/>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-7">
+        <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-7">
           {isSubmitted ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <div className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-teal/20 text-teal">
@@ -68,7 +68,7 @@ export default function ContactForm({ id = "contact-form" }) {
             </div>
           ) : (
             <>
-              <div className="grid gap-7 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-7">
                 <label className="block text-sm text-muted">
                   Your name
                   <input
@@ -130,7 +130,7 @@ export default function ContactForm({ id = "contact-form" }) {
               </label>
 
               <button
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-pink px-5 text-sm font-medium text-[#0D0D0F] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-pink px-5 text-sm font-medium text-[#0D0D0F] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 type="submit"
                 disabled={result === "Sending..."}
               >

@@ -14,8 +14,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 12px;
-  width: 100%;
-  max-width: 1180px;
+  width: min(100% - 40px, 1180px);
   margin-inline: auto;
   padding: 0;
   font-size: 16px;
@@ -176,6 +175,16 @@ html[data-theme="light"] .magic-bento-card::before {
 }
 
 @media (max-width: 620px) {
+  .card-grid {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .magic-bento-card {
+    min-height: 240px;
+    padding: 1.05em;
+    border-radius: 16px;
+  }
+
   .magic-bento-card--small {
     grid-column: span 12;
   }

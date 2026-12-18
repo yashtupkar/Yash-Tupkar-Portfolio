@@ -230,7 +230,7 @@
 //       as="section"
 //       className="border-y border-line py-[clamp(72px,9vw,120px)]"
 //     >
-//       <div className="mx-auto w-[min(100%-40px,1180px)]">
+//       <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
 //         <SectionTitle eyebrow="Open source">
 //           Code &amp;{" "}
 //           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
@@ -579,7 +579,7 @@ export default function GitHubContributions() {
       as="section"
       className="border-y border-line py-[clamp(56px,7vw,88px)]"
     >
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Open Source">
           Building in{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
@@ -639,7 +639,7 @@ export default function GitHubContributions() {
           </div>
 
           {/* Body */}
-          <div className="px-4 py-4 sm:px-5">
+          <div className="px-3 py-3 sm:px-5 sm:py-4">
             {activity ? (
               <>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

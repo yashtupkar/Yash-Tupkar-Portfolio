@@ -251,7 +251,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative overflow-hidden pt-24 sm:pt-28">
+    <section id="home" className="relative overflow-hidden pt-12 sm:pt-24 lg:pt-28">
       <style>{`
         @keyframes heroMarquee {
           from { transform: translateX(0); }
@@ -269,7 +269,13 @@ export default function Hero() {
         }
       `}</style>
 
-      <div className="relative mx-auto flex w-[min(100%-40px,1180px)] flex-col items-center text-center">
+      {/* Ambient hero spotlight for all screen sizes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[340px] w-[min(100%,760px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_20%,rgba(251,100,182,0.16),rgba(70,236,213,0.08)_45%,transparent_72%)] blur-2xl"
+      />
+
+      <div className="relative mx-auto flex w-[min(100%-24px,1180px)] flex-col items-center text-center sm:w-[min(100%-40px,1180px)]">
         {/* Floating doodles (desktop only, decorative) */}
         <div
           aria-hidden="true"
@@ -329,61 +335,71 @@ export default function Hero() {
         </div>
 
         {/* Availability badge */}
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-line2 bg-surface px-3 py-1.5 font-mono text-[.6rem] uppercase tracking-[.1em] text-muted">
-          <span className="h-[7px] w-[7px] animate-pingSoft rounded-full bg-teal" />
-          {personalInfo.availability}
+        <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="truncate">Available for opportunities</span>
         </div>
 
         {/* Heading */}
         <h1 className="max-w-[900px] font-normal leading-tight">
-          <span className="block font-serif text-2xl sm:text-3xl lg:text-4xl">
+          <span className="block font-serif text-[clamp(1.2rem,4.8vw,2.25rem)] text-ink/90">
             Hi 👋, I&rsquo;m a Full Stack Developer
           </span>
           <span className="relative mt-1 inline-flex flex-col items-center">
-            <span className="bg-accent bg-clip-text font-serif text-4xl italic text-transparent sm:text-5xl lg:text-6xl">
+            <span className="bg-accent bg-clip-text font-serif text-[clamp(2.4rem,11vw,4.5rem)] italic leading-[1.06] text-transparent">
               Yash Tupkar
             </span>
-            <SquiggleDoodle className="mt-1 h-3 w-40 text-pink/70" />
-            <SparkleDoodle className="absolute -right-8 -top-1 hidden h-7 w-7 text-pink sm:block" />
+            <SquiggleDoodle className="mt-1.5 h-3 w-28 text-pink/75 min-[380px]:w-36 sm:w-44" />
+            <SparkleDoodle className="absolute -right-7 -top-1 hidden h-6 w-6 text-pink sm:block sm:h-7 sm:w-7" />
           </span>
         </h1>
 
-        <p className="mt-3 max-w-[560px] font-serif text-lg italic leading-6 text-muted sm:text-xl">
+        <p className="mt-3 max-w-[560px] font-serif text-[clamp(.98rem,3.8vw,1.25rem)] italic leading-relaxed text-muted">
           {personalInfo.tagline}
         </p>
 
         {/* CTAs */}
         <div
-          className={`mt-5 flex flex-wrap items-center justify-center gap-3 opacity-0 ${entered ? "animate-[fadein_.9s_.5s_forwards]" : ""
+          className={`mt-5 flex w-full max-w-[340px] flex-col items-center justify-center gap-2.5 opacity-0 min-[400px]:w-auto min-[400px]:max-w-none min-[400px]:flex-row min-[400px]:gap-3 ${entered ? "animate-[fadein_.9s_.5s_forwards]" : ""
             } motion-reduce:opacity-100`}
         >
           <Link
             to="/projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-page transition-transform hover:-translate-y-0.5"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-page shadow-[0_8px_24px_-6px_rgba(251,100,182,0.35)] transition-all hover:-translate-y-0.5 min-[400px]:w-auto"
           >
             Explore my work
-         
+            <ArrowRight
+              size={15}
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-1"
+            />
           </Link>
           <a
             href="/assets/resume/resume.pdf"
             download="Yash-Tupkar-Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-full border border-line2 bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-pink hover:text-ink"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line2 bg-surface/80 px-5 py-3 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:border-pink hover:text-ink min-[400px]:w-auto"
           >
+            <ArrowDownToLine size={15} aria-hidden="true" />
             My Resume
           </a>
         </div>
 
         <SocialIcons className="mt-4 justify-center" />
 
-        {/* Quick stats */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+        {/* Quick stats bar */}
+        <div className="mt-6 grid w-full max-w-[440px] grid-cols-3 divide-x divide-line rounded-2xl border border-line2 bg-surface/75 backdrop-blur-md">
           {quickStats.map((s) => (
             <div
               key={s.label}
-              className="flex items-baseline gap-2 rounded-2xl border border-line2 bg-surface px-4 py-2"
+              className="flex flex-col items-center justify-center px-2 py-2.5 sm:px-4 sm:py-3"
             >
-              <span className="font-serif text-xl  italic font-bold text-emerald-500">{s.value}</span>
-              <span className="font-mono text-[.6rem] uppercase tracking-[.1em] text-muted">
+              <span className="font-serif text-lg font-bold italic text-emerald-500 sm:text-xl">
+                {s.value}
+              </span>
+              <span className="mt-0.5 text-center font-mono text-[.54rem] uppercase leading-tight tracking-[.08em] text-muted sm:text-[.6rem]">
                 {s.label}
               </span>
             </div>
@@ -394,7 +410,7 @@ export default function Hero() {
   
 
       {/* Gallery */}
-      <div className="relative mx-auto mt-4 h-[250px] w-full max-w-[1440px] overflow-hidden sm:h-[320px] lg:h-[360px]">
+      <div className="relative mx-auto mt-4 h-[210px] w-full max-w-[1440px] overflow-hidden min-[380px]:h-[250px] sm:h-[320px] lg:h-[360px]">
         <CircularGallery
           items={galleryItems}
           showLabels={false}

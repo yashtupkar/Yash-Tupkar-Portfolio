@@ -76,9 +76,9 @@ function ExperienceTimeline() {
   return (
     <section
       id="work"
-      className="border-y border-line py-[clamp(72px,9vw,120px)]"
+      className="border-y border-line py-12 sm:py-[clamp(72px,9vw,120px)]"
     >
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="My Path">
           Milestones that defined my{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
@@ -88,7 +88,7 @@ function ExperienceTimeline() {
         <div ref={timelineRef} className="relative mx-auto max-w-[1180px]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-[11px] z-0 w-[3px] -translate-x-1/2 bg-line2 md:left-[324px]"
+            className="pointer-events-none absolute inset-y-0 left-[16px] z-0 w-[3px] -translate-x-1/2 bg-line2 sm:left-[11px] md:left-[324px]"
           >
             <span
               ref={progressFillRef}
@@ -99,13 +99,13 @@ function ExperienceTimeline() {
           <div
             ref={avatarRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-[11px] top-0 z-[2] will-change-transform md:left-[324px]"
+            className="pointer-events-none absolute left-[16px] top-0 z-[2] will-change-transform sm:left-[11px] md:left-[324px]"
             style={{ transform: "translate3d(-50%, 0, 0)" }}
           >
             <img
               src={personalInfo.profileImage}
               alt=""
-              className="h-10 w-10 rounded-full border-2 border-page object-cover shadow-[0_0_18px_var(--glow)]"
+              className="h-8 w-8 rounded-full border-2 border-page object-cover shadow-[0_0_18px_var(--glow)] sm:h-10 sm:w-10"
             />
           </div>
           {allItems.map((item, index) => (
@@ -113,7 +113,7 @@ function ExperienceTimeline() {
               as="article"
               key={`${item.organization}-${index}`}
               delay={index * 100}
-              className="relative grid grid-cols-[24px_minmax(0,1fr)] gap-x-5 pb-12 last:pb-0 md:grid-cols-[280px_24px_minmax(0,1fr)] md:gap-x-8"
+              className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-3.5 pb-8 last:pb-0 sm:grid-cols-[24px_minmax(0,1fr)] sm:gap-x-5 sm:pb-12 md:grid-cols-[280px_24px_minmax(0,1fr)] md:gap-x-8"
             >
               {/* ── Left column (desktop) ── */}
               <div className="hidden min-w-0 pt-1.5 md:block">
@@ -167,10 +167,10 @@ function ExperienceTimeline() {
               {/* ── Timeline dot ── (mobile: col 1, desktop: col 2 implicit via grid) */}
 
               {/* ── Right column ── */}
-              <div className="col-start-2 min-w-0 border-b border-line pb-8 last:border-0 md:col-start-3">
+              <div className="col-start-2 min-w-0 border-b border-line pb-6 last:border-0 sm:pb-8 md:col-start-3">
                 {/* Mobile header */}
-                <div className="mb-4 md:hidden">
-                  <div className="flex items-center gap-2">
+                <div className="mb-3 sm:mb-4 md:hidden">
+                  <div className="flex flex-wrap items-center gap-2">
                     <p className="font-mono text-[.68rem] uppercase tracking-[.12em] text-muted">
                       {item.period}
                     </p>
@@ -210,7 +210,7 @@ function ExperienceTimeline() {
                 </div>
 
                 {/* Role / degree title */}
-                <h3 className="font-serif text-[1.65rem] leading-tight text-ink">
+                <h3 className="font-serif text-[1.35rem] leading-tight text-ink sm:text-[1.65rem]">
                   {item.role}
                 </h3>
 
@@ -225,7 +225,7 @@ function ExperienceTimeline() {
                 )}
 
                 {/* Bullet points */}
-                <ul className="mt-5 space-y-4">
+                <ul className="mt-3.5 space-y-2.5 text-[.9rem] sm:mt-5 sm:space-y-4 sm:text-base">
                   {item.points.map((point) => (
                     <li
                       key={point.title}
@@ -304,33 +304,62 @@ function ExperienceTimeline() {
 }
 
 export function StackShowcase() {
+  const half = Math.ceil(stack.length / 2);
+  const topRow = stack.slice(0, half);
+  const bottomRow = stack.slice(half);
+
+  const renderPill = (item, key) => (
+    <div
+      key={key}
+      className="group flex shrink-0 cursor-default items-center gap-2 rounded-full border border-line bg-page/50 px-3.5 py-2 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface hover:shadow-[0_4px_20px_rgba(251,100,182,0.12)] sm:px-4 sm:py-2.5"
+    >
+      <Icon
+        icon={item.icon}
+        aria-hidden="true"
+        color="currentColor"
+        className="h-4 w-4 shrink-0 object-contain text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-ink"
+      />
+      <span className="whitespace-nowrap text-[.8rem] font-medium text-ink transition-colors duration-300 group-hover:text-accent sm:text-[.85rem]">
+        {item.name}
+      </span>
+    </div>
+  );
+
   return (
-    <section className="py-[clamp(72px,9vw,120px)]">
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+    <section className="py-12 sm:py-[clamp(72px,9vw,120px)]">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Arsenal">
           Powering the{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
             craft
           </span>
         </SectionTitle>
-        <div className="rounded-portfolio ">
-          <div className="flex flex-wrap justify-center gap-3">
-            {stack.map((item) => (
+        <div className="rounded-portfolio">
+          {/* Mobile (< 640px): 2-row horizontal marquee instead of a tall vertical stack */}
+          <div className="space-y-2.5 sm:hidden">
+            {[
+              { items: topRow, duration: "36s", reverse: false },
+              { items: bottomRow, duration: "40s", reverse: true },
+            ].map((row, rowIdx) => (
               <div
-                key={item.name}
-                className="group flex cursor-default items-center gap-2 rounded-full border border-line bg-page/50 px-4 py-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface hover:shadow-[0_4px_20px_rgba(251,100,182,0.12)]"
+                key={rowIdx}
+                className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
               >
-                <Icon
-                  icon={item.icon}
-                  aria-hidden="true"
-                  color="currentColor"
-                  className="h-4 w-4 shrink-0 object-contain text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-ink"
-                />
-                <span className="text-[.85rem] font-medium text-ink transition-colors duration-300 group-hover:text-accent">
-                  {item.name}
-                </span>
+                <div
+                  className={`flex w-max gap-2.5 animate-scroll motion-reduce:animate-none ${row.reverse ? "[animation-direction:reverse]" : ""}`}
+                  style={{ "--dur": row.duration }}
+                >
+                  {[...row.items, ...row.items].map((item, idx) =>
+                    renderPill(item, `${rowIdx}-${item.name}-${idx}`),
+                  )}
+                </div>
               </div>
             ))}
+          </div>
+
+          {/* Tablet & Desktop (>= 640px): centered wrap */}
+          <div className="hidden sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
+            {stack.map((item) => renderPill(item, item.name))}
           </div>
         </div>
       </div>

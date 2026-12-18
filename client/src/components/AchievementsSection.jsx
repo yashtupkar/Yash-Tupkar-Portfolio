@@ -270,25 +270,25 @@ function AchievementCard({ item, onClick }) {
   return (
     <button
       onClick={() => onClick(item)}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_20px_60px_rgba(0,0,0,.4)]"
+      className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-surface text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_20px_60px_rgba(0,0,0,.4)] sm:rounded-2xl"
       aria-label={`View ${item.title}`}
     >
       {/* Carousel thumbnail */}
       <CardCarousel item={item} />
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
         <p
-          className="mb-1 font-mono text-[.63rem] uppercase tracking-[.14em]"
+          className="mb-1 font-mono text-[.6rem] uppercase tracking-[.14em] sm:text-[.63rem]"
           style={{ color: item.color }}
         >
           {item.issuer || item.organization}
         </p>
-        <h3 className="flex-1 font-serif text-[1.05rem] leading-snug text-ink">
+        <h3 className="flex-1 font-serif text-[.98rem] leading-snug text-ink sm:text-[1.05rem]">
           {item.title}
         </h3>
         {item.description && (
-          <p className="mt-2 line-clamp-2 text-[.82rem] leading-relaxed text-muted">
+          <p className="mt-1.5 line-clamp-2 text-[.8rem] leading-relaxed text-muted sm:mt-2 sm:text-[.82rem]">
             {item.description}
           </p>
         )}
@@ -309,7 +309,7 @@ function CertificateCard({ item, onClick }) {
   return (
     <button
       onClick={() => onClick(item)}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_15px_40px_rgba(0,0,0,.3)]"
+      className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-surface text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_15px_40px_rgba(0,0,0,.3)]"
       aria-label={`View ${item.title}`}
     >
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-black/30">
@@ -327,17 +327,17 @@ function CertificateCard({ item, onClick }) {
           />
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
         <p
-          className="mb-1.5 font-mono text-[.55rem] uppercase tracking-[.14em]"
+          className="mb-1 font-mono text-[.54rem] uppercase tracking-[.12em] sm:mb-1.5 sm:text-[.55rem] sm:tracking-[.14em]"
           style={{ color: item.color }}
         >
           {item.issuer}
         </p>
-        <h3 className="font-serif text-[.95rem] leading-snug text-ink line-clamp-2">
+        <h3 className="font-serif text-[.85rem] leading-snug text-ink line-clamp-2 sm:text-[.95rem]">
           {item.title}
         </h3>
-        <p className="mt-auto pt-3 font-mono text-[.6rem] text-muted">
+        <p className="mt-auto pt-2 font-mono text-[.58rem] text-muted sm:pt-3 sm:text-[.6rem]">
           {item.year}
         </p>
       </div>
@@ -355,9 +355,9 @@ export default function AchievementsSection() {
   return (
     <section
       id="achievements"
-      className="border-t border-line py-[clamp(72px,9vw,120px)]"
+      className="border-t border-line py-12 sm:py-[clamp(72px,9vw,120px)]"
     >
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Wins">
           Proof of{" "}
           <span className="bg-accent bg-clip-text font-serif italic text-transparent">
@@ -367,13 +367,13 @@ export default function AchievementsSection() {
 
         {/* Awards Section */}
         {awardsItems.length > 0 && (
-          <div className="mb-20">
-            <div className="mb-8 flex items-center justify-center gap-2 text-ink">
+          <div className="mb-12 sm:mb-20">
+            <div className="mb-5 flex items-center justify-center gap-2 text-ink sm:mb-8">
               <Award size={18} className="text-muted" />
-              <h3 className="font-serif text-2xl">Awards &amp; Recognitions</h3>
+              <h3 className="font-serif text-xl sm:text-2xl">Awards &amp; Recognitions</h3>
             </div>
             {/* Flex grid — centers items if fewer than 3 */}
-            <div className="flex flex-wrap justify-center gap-5">
+            <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5">
               {awardsItems.map((item, i) => (
                 <div key={`award-${i}`} className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]">
                   <ScrollReveal delay={i * 80}>
@@ -388,14 +388,14 @@ export default function AchievementsSection() {
         {/* Certificates Section */}
         {certificatesItems.length > 0 && (
           <div>
-            <div className="mb-8 flex items-center justify-center gap-2 text-ink">
+            <div className="mb-5 flex items-center justify-center gap-2 text-ink sm:mb-8">
               <ScrollText size={18} className="text-muted" />
-              <h3 className="font-serif text-2xl">Certifications</h3>
+              <h3 className="font-serif text-xl sm:text-2xl">Certifications</h3>
             </div>
             {/* Flex grid — cols-4, centers items if not enough to fill a row */}
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-2.5 sm:gap-4">
               {certificatesItems.map((item, i) => (
-                <div key={`cert-${i}`} className="w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)]">
+                <div key={`cert-${i}`} className="w-full min-[360px]:w-[calc(50%-5px)] sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)]">
                   <ScrollReveal delay={i * 60}>
                     <CertificateCard item={item} onClick={openLightbox} />
                   </ScrollReveal>

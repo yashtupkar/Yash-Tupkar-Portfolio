@@ -53,34 +53,34 @@ const destinations = [
 function ExploreCard({ item }) {
   const Icon = item.icon;
   const className =
-    "explore-card group relative isolate flex min-h-[220px] min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-accent)] sm:min-h-[240px] sm:p-6";
+    "explore-card group relative isolate flex min-h-[155px] min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--card-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-accent)] sm:min-h-[240px] sm:p-6";
   const cardContents = (
     <>
       <div className="flex items-center justify-between">
         <span
-          className="grid h-11 w-11 place-items-center rounded-lg border border-line2 bg-surface2"
+          className="grid h-9 w-9 place-items-center rounded-lg border border-line2 bg-surface2 sm:h-11 sm:w-11"
           style={{ color: item.accent }}
         >
-          <Icon size={19} aria-hidden="true" />
+          <Icon size={17} aria-hidden="true" />
         </span>
         <ArrowUpRight
-          size={18}
+          size={16}
           aria-hidden="true"
           className="text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
         />
       </div>
-      <div className="mt-8">
-        <span className="font-mono text-[.65rem] uppercase tracking-[.12em] text-faint">
+      <div className="mt-4 sm:mt-8">
+        <span className="font-mono text-[.58rem] uppercase tracking-[.12em] text-faint sm:text-[.65rem]">
           {item.label}
         </span>
-        <h3 className="mt-2 font-serif text-2xl leading-tight text-ink">
+        <h3 className="mt-1.5 font-serif text-lg leading-tight text-ink sm:mt-2 sm:text-2xl">
           {item.title}
         </h3>
-        <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-muted">
+        <p className="mt-1.5 max-w-[34ch] text-xs leading-relaxed text-muted line-clamp-2 sm:mt-2 sm:text-sm sm:line-clamp-none">
           {item.description}
         </p>
       </div>
-      <span className="mt-5 text-xs text-muted">{item.detail}</span>
+      <span className="mt-3 text-[.7rem] text-muted sm:mt-5 sm:text-xs">{item.detail}</span>
     </>
   );
 
@@ -107,15 +107,15 @@ function ExploreCard({ item }) {
 
 export default function Explore() {
   return (
-    <section id="explore" className="pb-20">
-      <div className="mx-auto w-[min(100%-40px,1180px)]">
+    <section id="explore" className="pb-12 sm:pb-20">
+      <div className="mx-auto w-[min(100%-24px,1180px)] sm:w-[min(100%-40px,1180px)]">
         <SectionTitle eyebrow="Navigate">
           Dive{" "}
           <span className="font-serif italic text-transparent bg-accent bg-clip-text">
             deeper
           </span>
         </SectionTitle>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:gap-3 xl:grid-cols-4">
           {destinations.map((item) => (
             <ExploreCard key={item.label} item={item} />
           ))}

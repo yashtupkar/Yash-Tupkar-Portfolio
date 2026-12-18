@@ -171,7 +171,7 @@ function Globe() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -bottom-[155px] left-1/2 z-0 h-[400px] w-[400px] -translate-x-1/2"
+      className="pointer-events-none absolute -bottom-[92px] left-1/2 z-0 h-[240px] w-[240px] -translate-x-1/2 min-[380px]:-bottom-[110px] min-[380px]:h-[290px] min-[380px]:w-[290px] sm:-bottom-[155px] sm:h-[400px] sm:w-[400px]"
     >
       <svg viewBox="0 0 420 420" className="h-full w-full overflow-visible">
         <defs>
@@ -338,9 +338,9 @@ function OrbitPortraits() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 bottom-[70px] grid place-items-center overflow-hidden"
+      className="pointer-events-none absolute inset-x-0 top-0 bottom-[64px] grid place-items-center overflow-hidden sm:bottom-[70px]"
     >
-      <div className="relative h-[270px] w-full max-w-[560px]">
+      <div className="relative h-[270px] w-full max-w-[560px] origin-center scale-[0.58] min-[360px]:scale-[0.68] min-[420px]:scale-[0.8] sm:scale-95 md:scale-100">
         {Object.entries(orbitSettings).map(([ring, settings]) => {
           const ringPortraits = orbitingPortraits.filter(
             (portrait) => portrait.ring === ring,
@@ -458,7 +458,7 @@ export default function BentoGrid() {
 
   return (
     <MagicBento className={`mt-4 ${reveal}`} glowColor="251, 100, 182">
-      <MagicBentoCard className="magic-bento-card--wide flex min-h-[280px] sm:min-h-[340px] flex-col items-center justify-end p-[26px] text-center">
+      <MagicBentoCard className="magic-bento-card--wide flex min-h-[260px] flex-col items-center justify-end p-5 text-center sm:min-h-[340px] sm:p-[26px]">
         <OrbitPortraits />
         <BentoHeading
           label="How I work"
@@ -468,17 +468,17 @@ export default function BentoGrid() {
           Clear communication, fast iterations, no surprises
         </BentoHeading>
       </MagicBentoCard>
-      <MagicBentoCard className="magic-bento-card--stack min-h-[340px] p-[26px]">
+      <MagicBentoCard className="magic-bento-card--stack min-h-[260px] p-5 sm:min-h-[340px] sm:p-[26px]">
         <BentoHeading label="Tech stack">
           The stack behind everything I ship
         </BentoHeading>
-        <div className="mt-7 h-full justify-around flex flex-col  gap-6">
+        <div className="mt-5 flex min-w-0 flex-1 flex-col justify-around gap-4 sm:mt-7 sm:gap-6">
           <TechMarquee items={firstRow} duration="96s" />
           <TechMarquee items={secondRow} duration="92s" reverse />
           <TechMarquee items={stack} duration="98s" />
         </div>
       </MagicBentoCard>
-      <MagicBentoCard className="magic-bento-card--small min-h-[300px] p-[26px]">
+      <MagicBentoCard className="magic-bento-card--small min-h-[260px] p-5 sm:min-h-[300px] sm:p-[26px]">
         <BentoHeading label="What you get">
           Clean code, pixel-perfect UI, deployed &amp; scaling
         </BentoHeading>
@@ -487,10 +487,10 @@ export default function BentoGrid() {
           alt="Codebase deployed to a live, scalable web product"
           loading="lazy"
           decoding="async"
-          className="mt-2 h-[190px] w-full flex-1 object-contain"
+          className="mt-2 h-[160px] w-full flex-1 object-contain sm:h-[190px]"
         />
       </MagicBentoCard>
-      <MagicBentoCard className="magic-bento-card--small relative min-h-[300px] p-[26px]">
+      <MagicBentoCard className="magic-bento-card--small relative min-h-[260px] p-5 sm:min-h-[300px] sm:p-[26px]">
         <BentoHeading label="Flexible with timelines">
           Based in India, available globally
         </BentoHeading>
@@ -499,16 +499,16 @@ export default function BentoGrid() {
         </span>
         <Globe />
       </MagicBentoCard>
-      <MagicBentoCard className="magic-bento-card--last min-h-[300px] p-[26px]">
+      <MagicBentoCard className="magic-bento-card--last min-h-[260px] p-5 sm:min-h-[300px] sm:p-[26px]">
         <BentoHeading label="Uses">Check my favorite tools</BentoHeading>
-        <div className="mt-6 grid grid-cols-3 gap-3">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 min-[380px]:grid-cols-3 sm:mt-6 sm:gap-3">
           {tools.map((tool) => (
             <div
               key={tool.name}
-              className="flex flex-col items-center justify-center gap-2 rounded-xl border border-line2 bg-surface2 p-3 text-center transition-colors hover:border-pink"
+              className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-line2 bg-surface2 p-2.5 text-center transition-colors hover:border-pink sm:p-3"
             >
-              <Icon icon={tool.icon} className="h-7 w-7 text-ink" />
-              <span className="text-[.68rem] font-medium text-muted whitespace-nowrap">
+              <Icon icon={tool.icon} className="h-6 w-6 shrink-0 text-ink sm:h-7 sm:w-7" />
+              <span className="max-w-full truncate text-[.68rem] font-medium text-muted">
                 {tool.name}
               </span>
             </div>

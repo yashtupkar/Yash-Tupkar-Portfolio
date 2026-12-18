@@ -18,7 +18,7 @@
 export default function PageFrame({ children, className = "" }) {
   return (
     <div
-      className={`relative mx-auto w-[min(100%-24px,1320px)] md:border-x md:border-line2 sm:w-[min(100%-48px,1320px)] ${className}`}
+      className={`relative mx-auto w-[min(100%-16px,1320px)] md:border-x md:border-line2 sm:w-[min(100%-48px,1320px)] ${className}`}
     >
       <div
         aria-hidden="true"
