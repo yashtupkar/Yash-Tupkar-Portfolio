@@ -5,8 +5,14 @@ import Navbar from "../components/Navbar.jsx";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import PageFrame from "../components/PageFrame.jsx";
 import { privacyPolicy } from "../data/portfolioData.js";
+import { usePageSeo } from "../lib/seo.js";
 
 export default function PrivacyPolicyPage() {
+  usePageSeo({
+    title: "Privacy Policy — Yash Tupkar",
+    description: "Privacy policy for yashtupkar.online, portfolio of Full Stack Engineer Yash Tupkar.",
+    path: "/privacy",
+  });
   const [theme, setTheme] = usePortfolioTheme();
 
   useEffect(() => {

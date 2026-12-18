@@ -5,8 +5,14 @@ import Navbar from "../components/Navbar.jsx";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import PageFrame from "../components/PageFrame.jsx";
 import { termsOfService } from "../data/portfolioData.js";
+import { usePageSeo } from "../lib/seo.js";
 
 export default function TermsPage() {
+  usePageSeo({
+    title: "Terms of Service — Yash Tupkar",
+    description: "Terms of service for yashtupkar.online, portfolio of Full Stack Engineer Yash Tupkar.",
+    path: "/terms",
+  });
   const [theme, setTheme] = usePortfolioTheme();
 
   useEffect(() => {

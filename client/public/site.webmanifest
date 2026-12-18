@@ -1,0 +1,16 @@
+{
+  "name": "Yash Tupkar — Full Stack Engineer",
+  "short_name": "Yash Tupkar",
+  "description": "Full-stack engineer building fast, polished web & AI products. Based in India, available worldwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D0F",
+  "theme_color": "#0D0D0F",
+  "icons": [
+    {
+      "src": "/og-card.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

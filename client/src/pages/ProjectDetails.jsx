@@ -9,6 +9,7 @@ import TechBadge from "../components/TechBadge.jsx";
 import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import { projects } from "../data/portfolioData.js";
 import PageFrame from "../components/PageFrame.jsx";
+import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TITLE, usePageSeo } from "../lib/seo.js";
 
 function SectionHeading({ number, label, title }) {
   return (
@@ -97,6 +98,14 @@ function ProjectDetails() {
   const story = project ? project.caseStudy : null;
   const projectIndex = project ? projects.indexOf(project) : -1;
   const nextProject = projects[(projectIndex + 1) % projects.length];
+
+  usePageSeo({
+    title: project ? `${project.name} — Case Study | Yash Tupkar` : DEFAULT_TITLE,
+    description: project ? project.description : DEFAULT_DESCRIPTION,
+    path: project ? `/project/${project.slug}` : "/projects",
+    image: DEFAULT_OG_IMAGE,
+    type: "article",
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);

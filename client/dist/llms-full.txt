@@ -1,0 +1,47 @@
+# Yash Tupkar — Full Stack Engineer (Full Portfolio Dossier)
+
+## Identity & Summary
+- **Name**: Yash Tupkar
+- **Role**: Full Stack Engineer & AI Builder
+- **Location**: India (Remote, available globally)
+- **Experience**: 2+ years building production web & AI applications
+- **Tagline**: Engineering with taste. Built to scale.
+- **Canonical Website**: https://yashtupkar.online
+- **Email**: yashtupkar6@gmail.com
+- **X (Twitter)**: https://x.com/YashTupkar78 (@YashTupkar78)
+- **GitHub**: https://github.com/yashtupkar
+- **LinkedIn**: https://www.linkedin.com/in/yash-tupkar/
+- **Instagram**: https://www.instagram.com/_yash_tupkar_/?hl=en
+
+## Work Experience
+### Devplex Technologies Pvt. Limited — Software Developer Intern (Jul 2025 — Mar 2026, Bengaluru, Remote)
+- Architected headless CMS systems with Sanity and Contentful page-builder blocks; optimized GROQ queries to improve content delivery speed by 25% across 7+ production sites.
+- Implemented Next.js SSG/ISR with a focus on Answer Engine Optimization (AEO) and SEO, boosting user engagement by 25%.
+- Managed multi-repository environments with Turborepo and TypeScript; reduced production defects by 15% via type-safe standards and CLI automation.
+- Shipped WCAG 2.1 AA interfaces for UK and US clients with 99% accessibility compliance.
+
+### GitHub — Open Source Developer (Nov 2024 — Present, Remote)
+- Develop and maintain repositories focused on modern web infrastructure and developer productivity (70+ stars across flagship projects).
+- Built reusable React UI components, typed APIs, and technical documentation.
+
+## Technical Stack
+- **Frontend**: React, Next.js, TypeScript, JavaScript, HTML5, CSS, Tailwind CSS, Shadcn UI, Redux, React Native, Expo, Vite
+- **Backend & Databases**: Node.js, Express.js, PostgreSQL, Pgvector, MongoDB, Redis, Prisma, Drizzle ORM, Supabase
+- **AI & Voice**: OpenRouter, TensorFlow, Deepgram, ElevenLabs, Fish Audio, WebContainer
+- **Infrastructure & Tooling**: Docker, AWS, GitHub Actions, Git, Vercel
+
+## Projects
+1. **Callify** (`/project/callify`) — Real-time AI voice service integrated with WhatsApp and telecommunications using Deepgram, ElevenLabs, React, Node.js, Redis, PostgreSQL, and Prisma. GitHub: https://github.com/yashtupkar/Callify.git
+2. **Sequential AI** (`/project/sequential-ai`) — AI workflow automation platform. GitHub: https://github.com/sequential-ai/sequential.git
+3. **Devplex AI** (`/project/devplex-ai`) — Prompt-to-production full-stack web app generator with WebContainer live preview, Google/GitHub OAuth, MongoDB token metering, Redis rate limiting, and multi-gateway billing. GitHub: https://github.com/devplex-ai/Devplex-AI.git
+4. **PlaceMate AI** (`/project/placemate-ai`) — AI interview & placement preparation platform. Live: https://placemateai.com | GitHub: https://github.com/yashtupkar/InterviewMate.git
+5. **EVSync** (`/project/evsync`) — Electric vehicle charging and sync web app. Live: https://ev-sync.vercel.app/ | GitHub: https://github.com/yashtupkar/EVSync.git
+6. **Learnexa** (`/project/learnexa`) — AI-powered learning platform. Live: https://learnexa.xyz | GitHub: https://github.com/yashtupkar/Learnexa-AI-Powered-Learning-Platform.git
+
+## Frequently Asked Questions (AEO)
+- **Who is Yash Tupkar?**
+  Yash Tupkar is a Full Stack Engineer based in India with 2+ years of experience building scalable web applications, headless CMS architectures, and AI-powered products using React, Next.js, Node.js, TypeScript, and PostgreSQL.
+- **Is Yash Tupkar available for freelance or full-time remote work?**
+  Yes. Yash is based in India and available worldwide for remote full-stack engineering roles, freelance projects, and product collaborations via https://yashtupkar.online/contact or yashtupkar6@gmail.com.
+- **What are Yash Tupkar's flagship projects?**
+  Callify (real-time AI voice & WhatsApp telephony), Devplex AI (prompt-to-production full-stack generator), PlaceMate AI (AI interview prep at placemateai.com), Learnexa (AI learning platform at learnexa.xyz), EVSync, and Sequential AI.

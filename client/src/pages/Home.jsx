@@ -15,8 +15,10 @@ import GitHubContributions from "@/components/GitHubContributions.jsx";
 import BentoGrid from "@/components/BentoGrid.jsx";
 import PageFrame from "../components/PageFrame.jsx";
 import { StackShowcase } from "./About.jsx";
+import { usePageSeo } from "../lib/seo.js";
 
 export default function Home() {
+  usePageSeo({ path: "/" });
   const [theme, setTheme] = usePortfolioTheme();
   const [activeSection, setActiveSection] = useState("home");
   const progress = useRef(null);

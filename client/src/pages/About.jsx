@@ -15,6 +15,7 @@ import { SectionTitle } from "../components/Visuals.jsx";
 import PageFrame from "../components/PageFrame.jsx";
 import TechBadge from "@/components/TechBadge.jsx";
 import AchievementsSection from "../components/AchievementsSection.jsx";
+import { usePageSeo } from "../lib/seo.js";
 
 
 
@@ -338,6 +339,12 @@ export function StackShowcase() {
 }
 
 export default function AboutPage() {
+  usePageSeo({
+    title: "About Yash Tupkar — Experience, Skills & Achievements",
+    description:
+      "Learn about Yash Tupkar's journey as a Full Stack Engineer, experience at Devplex Technologies, open-source contributions, awards, and core tech stack.",
+    path: "/about",
+  });
   const [theme, setTheme] = usePortfolioTheme();
 
   useEffect(() => {

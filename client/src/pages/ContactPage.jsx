@@ -7,8 +7,15 @@ import usePortfolioTheme from "../lib/usePortfolioTheme.js";
 import Explore from "@/components/Explore.jsx";
 import Contact from "@/components/Contact.jsx";
 import PageFrame from "../components/PageFrame.jsx";
+import { usePageSeo } from "../lib/seo.js";
 
 export default function ContactPage() {
+  usePageSeo({
+    title: "Contact Yash Tupkar — Full Stack Engineer",
+    description:
+      "Get in touch with Yash Tupkar for remote full-stack engineering roles, freelance projects, or product collaborations.",
+    path: "/contact",
+  });
   const [theme, setTheme] = usePortfolioTheme();
 
   useEffect(() => {
