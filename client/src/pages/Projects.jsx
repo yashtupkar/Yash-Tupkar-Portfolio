@@ -12,7 +12,7 @@ export default function Projects() {
   usePageSeo({
     title: "Projects — Yash Tupkar",
     description:
-      "Explore full-stack and AI products built by Yash Tupkar, including Callify, Devplex AI, PlaceMate AI, Learnexa, EVSync, and Sequential AI.",
+      "Explore full-stack and AI products built by Yash Tupkar, including Callify, Aavira, PlaceMate AI, Learnexa, EVSync, and Sequential AI.",
     path: "/projects",
   });
   const [theme, setTheme] = usePortfolioTheme();

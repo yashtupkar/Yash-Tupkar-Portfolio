@@ -207,44 +207,36 @@ export const statusItems = [
 
 export const galleryItems = [
   {
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85",
-    text: "Product dashboards",
+    image: "/assets/projects/aavira.webp",
+    text: "Aavira",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85",
-    text: "Data visualization",
+    image: "/assets/projects/sequential.webp",
+    text: "Sequential AI",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=85",
-    text: "Visual identity",
+    image: "/assets/projects/callify-img.webp",
+    text: "Callify",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1600&q=85",
-    text: "Web experiences",
+    image: "/assets/projects/placemateai-img.webp",
+    text: "PlaceMate AI",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85",
-    text: "Code and craft",
+    image: "/assets/projects/evsync-img.webp",
+    text: "EVSync",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85",
-    text: "Collaborative design",
+    image: "/assets/projects/learnexa-img.webp",
+    text: "Learnexa",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1600&q=85",
-    text: "Mobile products",
+    image: "/assets/projects/aavira1.webp",
+    text: "Aavira Workspace",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1600&q=85",
-    text: "Design studio",
+    image: "/assets/projects/sequential1.webp",
+    text: "Sequential Monitor",
   },
 ];
 
@@ -442,7 +434,137 @@ export const tools = [
 ];
 
 export const projects = [
+ {
+  "name": "Aavira",
+  "slug": "aavira",
+  "year":"2026",
+    liveLink: "https://aavira-ai.vercel.app",
+    status:"completed",
+    githubLink: "https://github.com/yashtupkar/Aavira---AI-Full-Stack-Agent.git",
+
+  "image": "/assets/projects/aavira.webp",
+  "title": "AI-powered full-stack application and website generator platform",
+  "description": "An intelligent MVP generator platform that builds production-ready full-stack applications and websites in under 60 seconds using streaming LLMs, live in-browser WebContainer & Sandpack previews, and real-time Monaco editor orchestration.",
+  "highlights": [
+    "Multi-mode AI workspace featuring Builder, Search, Cloner, and Chat modes powered by Claude Sonnet & Gemini",
+    "In-browser live preview execution using WebContainers, Sandpack, and Xterm terminal integration with one-click Netlify publishing",
+    "Complete authentication suite with Google/GitHub OAuth, token-based usage metering, and Cloudinary storage"
+  ],
+  "carouselImages": [
+    "/assets/projects/aavira.webp",
+    "/assets/projects/aavira1.webp",
+    "/assets/projects/aavira2.webp",
+    "/assets/projects/aavira3.webp"
+  ],
+  "tags": [
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Vite",
+    "Tailwind",
+    "Redux",
+    "WebContainers",
+    "Monaco Editor",
+    "OpenRouter",
+    "Google AI",
+    "Puppeteer",
+    "Firecrawl",
+    "JWT",
+    "OAuth",
+    "Cloudinary",
+    "Redis"
+  ],
+  color: "#FDA5D5",
+    shade: "#BE185D",
+  "type": "ai-platform",
+  "caseStudy": {
+    "label": "Instant MVP generation at scale",
+    "image": "/assets/projects/aavira.webp",
+    "detailImage": "/assets/projects/aavira1.webp",
+    "why": "Building custom full-stack web applications from scratch is a time-consuming process for developers and startup teams. Aavira collapses the prompt-to-production lifecycle into under 60 seconds by generating frontend code, API endpoints, database schemas, and running them live in the browser.",
+    "how": "Aavira utilizes a modern MERN architecture integrated with OpenRouter for multi-model AI inference. The React frontend combines WebContainers, Sandpack, and Monaco Editor for real-time live preview, editing, and one-click publishing. The Express/MongoDB backend handles prompt processing, web scraping website cloning, user token accounting, and multi-gateway payments.",
+    "decisions": [
+      [
+        "In-Browser Live Execution with WebContainers & Monaco",
+        "Integrated WebContainers (@webcontainer/api) alongside Monaco Editor to allow users to run Node.js code and preview web applications live in the browser with no local setup required."
+      ],
+      [
+        "Multi-Model Streaming Architecture",
+        "Utilized OpenRouter to dynamically route code generation prompts across Claude 3.7 Sonnet and Gemini Pro, streaming responses to the frontend for low-latency feedback."
+      ],
+      [
+        "Token Metering & Multi-Gateway Auth",
+        "Built custom token metering in MongoDB backed by Redis rate-limiting, supporting dual Google/GitHub OAuth and multi-gateway billing (PhonePe, Razorpay, Stripe)."
+      ]
+    ],
+    "lesson": "Orchestrating live code generation alongside in-browser runtime execution requires real-time streaming state management and robust sandboxing to deliver a seamless, zero-config IDE experience."
+  }
+  },
   {
+    "name": "Sequential AI",
+    liveLink: "https://sequential-ai.vercel.app",
+    status:"completed",
+    githubLink: "https://github.com/sequential-ai/sequential.git",
+    year:"2026",
+  "slug": "sequential-ai",
+  "image": "/assets/projects/sequential.webp",
+  "title": "Parallel web-research API platform built for AI agents",
+  "description": "Fan a single research query out across a pool of parallel workers—each independently searching and extracting content—then synthesize everything into a single cited answer.",
+  "highlights": [
+    "Task API for high-throughput, fan-out search and content extraction across parallel workers",
+    "Monitor API providing a real-time trace of every task step via Server-Sent Events (SSE)",
+    "Robust Monorepo setup including an Express API, a React dashboard, and a published SDK"
+  ],
+    "carouselImages": [
+    "/assets/projects/sequential.webp",
+    "/assets/projects/sequential1.webp",
+    "/assets/projects/sequential2.webp",
+    "/assets/projects/sequential3.webp"
+  ],
+  "tags": [
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Pgvector",
+    "Redis",
+    "BullMQ",
+    "React",
+    "Tailwind",
+    "Shadcn UI",
+    "Clerk",
+    "Playwright",
+    "OpenAI",
+    "Turborepo"
+  ],
+  color: "#46ECD5",
+    shade: "#0F766E",
+  "type": "infrastructure",
+  "caseStudy": {
+    "label": "Solving the sequential bottleneck",
+    "image": "/assets/projects/sequential.webp",
+    "detailImage": "/assets/projects/sequential1.webp",
+    "why": "Current AI agents research the web one URL at a time, resulting in high latency, coverage gaps (like JS-rendered SPAs), and opaque operations. Sequential AI overcomes this bottleneck by parallelizing the research process.",
+    "how": "Using a Node.js/Express server backed by BullMQ and Redis, Sequential fans out search (Serper API) and scrape (Playwright) jobs to a worker pool. An LLM synthesizes the gathered data into a single cited response, while users track the progress live over an SSE stream.",
+    "decisions": [
+      [
+        "Unified database approach",
+        "Utilizing PostgreSQL with the pgvector extension allowed for storing both relational data and vector embeddings in one place, avoiding the complexity of managing a separate vector database."
+      ],
+      [
+        "Dual authentication architecture",
+        "Implemented Clerk for robust dashboard user sessions, while building a custom, Postgres-backed API key system for SDK and agent access, keeping platform usage secure and measurable."
+      ],
+      [
+        "Monorepo orchestration",
+        "Leveraging pnpm workspaces and Turborepo enabled seamless type sharing between the API and the published SDK, allowing for parallel builds and a streamlined developer experience."
+      ]
+    ],
+    "lesson": "Managing massive parallel fan-out tasks across distributed workers requires highly reliable queueing (BullMQ) and clean separation of concerns, ensuring high throughput without compromising real-time observability for the end user."
+  }
+  },
+
+ {
     name: "Callify",
     slug: "callify",
     year:"2026",
@@ -494,136 +616,6 @@ export const projects = [
       lesson: "Real-time AI is an orchestration challenge as much as a machine learning one. Minimizing latency across multiple external APIs is the key to a convincing conversational experience.",
     },
   },
-  {
-    "name": "Sequential AI",
-    liveLink: "",
-    status:"in-progress",
-    githubLink: "https://github.com/sequential-ai/sequential.git",
-    year:"2026",
-  "slug": "sequential-ai",
-  "image": "/assets/projects/sequential.webp",
-  "title": "Parallel web-research API platform built for AI agents",
-  "description": "Fan a single research query out across a pool of parallel workers—each independently searching and extracting content—then synthesize everything into a single cited answer.",
-  "highlights": [
-    "Task API for high-throughput, fan-out search and content extraction across parallel workers",
-    "Monitor API providing a real-time trace of every task step via Server-Sent Events (SSE)",
-    "Robust Monorepo setup including an Express API, a React dashboard, and a published SDK"
-  ],
-    "carouselImages": [
-    "/assets/projects/sequential.webp",
-    "/assets/projects/sequential-img1.webp",
-    "/assets/projects/sequential-img2.webp",
-    "/assets/projects/sequential-img3.webp",
-    "/assets/projects/sequential-img4.webp"
-  ],
-  "tags": [
-    "Node.js",
-    "Express.js",
-    "PostgreSQL",
-    "Pgvector",
-    "Redis",
-    "BullMQ",
-    "React",
-    "Tailwind",
-    "Shadcn UI",
-    "Clerk",
-    "Playwright",
-    "OpenAI",
-    "Turborepo"
-  ],
-  color: "#46ECD5",
-    shade: "#0F766E",
-  "type": "infrastructure",
-  "caseStudy": {
-    "label": "Solving the sequential bottleneck",
-    "image": "/assets/projects/sequential.webp",
-    "detailImage": "/assets/projects/sequential-img1.webp",
-    "why": "Current AI agents research the web one URL at a time, resulting in high latency, coverage gaps (like JS-rendered SPAs), and opaque operations. Sequential AI overcomes this bottleneck by parallelizing the research process.",
-    "how": "Using a Node.js/Express server backed by BullMQ and Redis, Sequential fans out search (Serper API) and scrape (Playwright) jobs to a worker pool. An LLM synthesizes the gathered data into a single cited response, while users track the progress live over an SSE stream.",
-    "decisions": [
-      [
-        "Unified database approach",
-        "Utilizing PostgreSQL with the pgvector extension allowed for storing both relational data and vector embeddings in one place, avoiding the complexity of managing a separate vector database."
-      ],
-      [
-        "Dual authentication architecture",
-        "Implemented Clerk for robust dashboard user sessions, while building a custom, Postgres-backed API key system for SDK and agent access, keeping platform usage secure and measurable."
-      ],
-      [
-        "Monorepo orchestration",
-        "Leveraging pnpm workspaces and Turborepo enabled seamless type sharing between the API and the published SDK, allowing for parallel builds and a streamlined developer experience."
-      ]
-    ],
-    "lesson": "Managing massive parallel fan-out tasks across distributed workers requires highly reliable queueing (BullMQ) and clean separation of concerns, ensuring high throughput without compromising real-time observability for the end user."
-  }
-  },
-{
-  "name": "Devplex AI",
-  "slug": "devplex-ai",
-  "year":"2025",
-    liveLink: "",
-    status:"completed",
-    githubLink: "https://github.com/devplex-ai/Devplex-AI.git",
-
-  "image": "/assets/projects/devplex-img.webp",
-  "title": "AI-powered full-stack application and website generator platform",
-  "description": "An intelligent MVP generator platform that builds production-ready full-stack applications and websites in under 60 seconds using streaming LLMs, live in-browser WebContainer previews, and real-time Monaco editor orchestration.",
-  "highlights": [
-    "Instant full-stack app generation streaming from Claude 3.7 Sonnet & Gemini Pro via OpenRouter",
-    "In-browser live preview execution using WebContainers, Sandpack, and Xterm terminal integration",
-    "Complete authentication suite with Google/GitHub OAuth, token-based usage metering, and Cloudinary storage"
-  ],
-  "carouselImages": [
-     "/assets/projects/devplex-img.webp",
-    "/assets/projects/devplex-img1.webp",
-    "/assets/projects/devplex-img2.webp",
-    "/assets/projects/devplex-img3.webp"
-  ],
-  "tags": [
-    "React",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "Vite",
-    "Tailwind",
-    "Redux",
-    "WebContainers",
-    "Monaco Editor",
-    "OpenRouter",
-    "Google AI",
-    "Puppeteer",
-    "Firecrawl",
-    "JWT",
-    "OAuth",
-    "Cloudinary",
-    "Redis"
-  ],
-  color: "#FDA5D5",
-    shade: "#BE185D",
-  "type": "ai-platform",
-  "caseStudy": {
-    "label": "Instant MVP generation at scale",
-    "image": "/assets/projects/devplex-img.webp",
-    "detailImage": "/assets/projects/devplex-img2.webp",
-    "why": "Building custom full-stack web applications from scratch is a time-consuming process for developers and startup teams. Devplex AI collapses the prompt-to-production lifecycle into under 60 seconds by generating frontend code, API endpoints, database schemas, and running them live in the browser.",
-    "how": "Devplex AI utilizes a modern MERN architecture integrated with OpenRouter for multi-model AI inference. The React frontend combines WebContainers, Sandpack, and Monaco Editor for real-time live preview and editing. The Express/MongoDB backend handles prompt processing, web scraping website cloning, user token accounting, and multi-gateway payments.",
-    "decisions": [
-      [
-        "In-Browser Live Execution with WebContainers & Monaco",
-        "Integrated WebContainers (@webcontainer/api) alongside Monaco Editor to allow users to run Node.js code and preview web applications live in the browser with no local setup required."
-      ],
-      [
-        "Multi-Model Streaming Architecture",
-        "Utilized OpenRouter to dynamically route code generation prompts across Claude 3.7 Sonnet and Gemini Pro, streaming responses to the frontend for low-latency feedback."
-      ],
-      [
-        "Token Metering & Multi-Gateway Auth",
-        "Built custom token metering in MongoDB backed by Redis rate-limiting, supporting dual Google/GitHub OAuth and multi-gateway billing (PhonePe, Razorpay, Stripe)."
-      ]
-    ],
-    "lesson": "Orchestrating live code generation alongside in-browser runtime execution requires real-time streaming state management and robust sandboxing to deliver a seamless, zero-config IDE experience."
-  }
-},
  {
   "name": "PlaceMate AI",
    "slug": "placemate-ai",

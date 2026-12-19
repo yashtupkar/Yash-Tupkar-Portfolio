@@ -182,12 +182,6 @@ const techStack = [
   "Figma",
 ];
 
-const quickStats = [
-  { value: "10+", label: "Projects built" },
-  { value: "100%", label: "Curiosity" },
-  { value: "∞", label: "Cups of chai" },
-];
-
 /* Small hand-drawn style doodles */
 function HeartDoodle({ className = "" }) {
   return (
@@ -388,29 +382,10 @@ export default function Hero() {
         </div>
 
         <SocialIcons className="mt-4 justify-center" />
-
-        {/* Quick stats bar */}
-        <div className="mt-6 grid w-full max-w-[440px] grid-cols-3 divide-x divide-line rounded-2xl border border-line2 bg-surface/75 backdrop-blur-md">
-          {quickStats.map((s) => (
-            <div
-              key={s.label}
-              className="flex flex-col items-center justify-center px-2 py-2.5 sm:px-4 sm:py-3"
-            >
-              <span className="font-serif text-lg font-bold italic text-emerald-500 sm:text-xl">
-                {s.value}
-              </span>
-              <span className="mt-0.5 text-center font-mono text-[.54rem] uppercase leading-tight tracking-[.08em] text-muted sm:text-[.6rem]">
-                {s.label}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
 
-  
-
       {/* Gallery */}
-      <div className="relative mx-auto mt-4 h-[210px] w-full max-w-[1440px] overflow-hidden min-[380px]:h-[250px] sm:h-[320px] lg:h-[360px]">
+      <div className="relative mx-auto mt-2 h-[210px] w-full max-w-[1440px] overflow-hidden min-[380px]:h-[250px] sm:h-[320px] lg:h-[360px]">
         <CircularGallery
           items={galleryItems}
           showLabels={false}

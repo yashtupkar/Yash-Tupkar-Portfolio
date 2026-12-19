@@ -415,7 +415,7 @@ class Media {
     this.plane.scale.y =
       (this.viewport.height * (900 * this.scale)) / this.screen.height;
     this.plane.scale.x =
-      (this.viewport.width * (700 * this.scale)) / this.screen.width;
+      (this.viewport.width * (1500 * this.scale)) / this.screen.width;
     this.plane.program.uniforms.uPlaneSizes.value = [
       this.plane.scale.x,
       this.plane.scale.y,
@@ -439,11 +439,15 @@ class App {
       font = "bold 30px Figtree",
       scrollSpeed = 2,
       scrollEase = 0.05,
+      autoScrollSpeed = 0.025,
     } = {},
   ) {
     document.documentElement.classList.remove("no-js");
     this.container = container;
     this.scrollSpeed = scrollSpeed;
+    this.autoScrollSpeed = autoScrollSpeed;
+    this.lastWheelTime = 0;
+    this.lastFrameTime = 0;
     this.scroll = { ease: scrollEase, current: 0, target: 0, last: 0 };
     this.onCheckDebounce = debounce(this.onCheck, 200);
     this.createRenderer();
@@ -587,13 +591,17 @@ class App {
   onTouchUp() {
     this.isDown = false;
     this.touchAxis = null;
-    this.onCheck();
   }
   onWheel(e) {
-    const delta = e.deltaY || e.wheelDelta || e.detail;
+    const rawDelta =
+      Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!rawDelta) return;
+    const modeMultiplier =
+      e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1;
+    const delta = rawDelta * modeMultiplier;
     this.scroll.target +=
-      (delta > 0 ? this.scrollSpeed : -this.scrollSpeed) * 0.2;
-    this.onCheckDebounce();
+      Math.sign(delta) * Math.min(Math.abs(delta), 160) * 0.015 * this.scrollSpeed;
+    this.lastWheelTime = performance.now();
   }
   onKeyDown(e) {
     switch (e.key) {
@@ -647,6 +655,14 @@ class App {
     }
   }
   update() {
+    const now = performance.now();
+    const dt = Math.min((now - (this.lastFrameTime || now)) / 16.667, 3);
+    this.lastFrameTime = now;
+
+    if (!this.isDown && now - this.lastWheelTime > 450 && this.autoScrollSpeed) {
+      this.scroll.target += this.autoScrollSpeed * dt;
+    }
+
     this.scroll.current = lerp(
       this.scroll.current,
       this.scroll.target,
@@ -669,8 +685,7 @@ class App {
     this.boundOnKeyDown = this.onKeyDown.bind(this);
 
     window.addEventListener("resize", this.boundOnResize);
-    window.addEventListener("mousewheel", this.boundOnWheel);
-    window.addEventListener("wheel", this.boundOnWheel);
+    window.addEventListener("wheel", this.boundOnWheel, { passive: true });
     window.addEventListener("mousedown", this.boundOnTouchDown);
     window.addEventListener("mousemove", this.boundOnTouchMove);
     window.addEventListener("mouseup", this.boundOnTouchUp);
@@ -687,7 +702,6 @@ class App {
   destroy() {
     window.cancelAnimationFrame(this.raf);
     window.removeEventListener("resize", this.boundOnResize);
-    window.removeEventListener("mousewheel", this.boundOnWheel);
     window.removeEventListener("wheel", this.boundOnWheel);
     window.removeEventListener("mousedown", this.boundOnTouchDown);
     window.removeEventListener("mousemove", this.boundOnTouchMove);
@@ -719,6 +733,7 @@ export default function CircularGallery({
   fontUrl,
   scrollSpeed = 2,
   scrollEase = 0.05,
+  autoScrollSpeed = 0.025,
 }) {
   const containerRef = useRef(null);
   useEffect(() => {
@@ -739,6 +754,7 @@ export default function CircularGallery({
         font: resolvedFont,
         scrollSpeed,
         scrollEase,
+        autoScrollSpeed,
       });
     });
 
@@ -756,6 +772,7 @@ export default function CircularGallery({
     fontUrl,
     scrollSpeed,
     scrollEase,
+    autoScrollSpeed,
   ]);
   return (
     <div
