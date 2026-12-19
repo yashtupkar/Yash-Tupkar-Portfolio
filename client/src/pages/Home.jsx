@@ -22,27 +22,43 @@ export default function Home() {
   const [theme, setTheme] = usePortfolioTheme();
   const [activeSection, setActiveSection] = useState("home");
   const progress = useRef(null);
+  const lastSectionRef = useRef("home");
 
   useEffect(() => {
     const sections = ["home", "about", "work", "blog"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
+    let rafId = 0;
+
     const updateScroll = () => {
+      rafId = 0;
       const root = document.documentElement;
       const maximum = root.scrollHeight - root.clientHeight || 1;
-      if (progress.current)
+      if (progress.current) {
         progress.current.style.transform = `scaleX(${root.scrollTop / maximum})`;
+      }
       const y = window.scrollY + window.innerHeight * 0.35;
       let current = "home";
       sections.forEach((section) => {
         if (section.offsetTop <= y) current = section.id;
       });
-      setActiveSection(current);
+      if (current !== lastSectionRef.current) {
+        lastSectionRef.current = current;
+        setActiveSection(current);
+      }
     };
-    window.addEventListener("scroll", updateScroll, { passive: true });
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     updateScroll();
     return () => {
-      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 

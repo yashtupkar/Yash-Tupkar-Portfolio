@@ -135,9 +135,17 @@ export default function Navbar({ theme, onToggleTheme }) {
     if (label !== "Home") return;
     if (path === "/") {
       event.preventDefault();
-      document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0);
+      } else {
+        document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
+      }
     } else {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
   }
 

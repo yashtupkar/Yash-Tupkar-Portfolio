@@ -8,6 +8,7 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.jsx";
 import TermsPage from "./pages/TermsPage.jsx";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { setupInteractionSounds } from "./lib/soundManager.js";
+import SmoothScroll from "./components/SmoothScroll.jsx";
 
 export default function App() {
   useEffect(() => {
@@ -16,7 +17,9 @@ export default function App() {
   }, []);
 
   return (
-    <Routes>
+    <>
+      <SmoothScroll />
+      <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
@@ -26,7 +29,8 @@ export default function App() {
       <Route path="/projects/:project_name" element={<ProjectDetails />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

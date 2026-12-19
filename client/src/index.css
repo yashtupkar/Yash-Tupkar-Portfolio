@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "lenis/dist/lenis.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
@@ -173,21 +174,16 @@ html[data-theme="light"] .project-card-frame--active {
     }
   }
   
-  /* GPU acceleration for animated elements */
+  /* GPU acceleration for continuously animated elements */
   .animate-bob,
   .animate-spin,
   .animate-scroll,
   .animate-pingSoft,
   .animate-pulse,
   .animate-float,
-  .animate-spinSlow,
-  .project-card-frame,
-  .testimonial-card,
-  .explore-card,
-  .magic-bento-card {
+  .animate-spinSlow {
     will-change: transform, opacity;
     backface-visibility: hidden;
-    perspective: 1000;
   }
 }
 
@@ -209,16 +205,6 @@ html[data-theme="light"] .project-card-frame--active {
   /* Improve performance on scroll-based animations */
   .scroll-link {
     will-change: transform, opacity;
-  }
-  
-  /* GPU acceleration for transformed elements */
-  .project-card-frame,
-  .testimonial-card,
-  .explore-card,
-  .magic-bento-card {
-    will-change: transform, box-shadow, filter;
-    backface-visibility: hidden;
-    perspective: 1000;
   }
   
   .testimonial-card {
